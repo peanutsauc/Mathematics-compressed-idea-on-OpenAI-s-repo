@@ -1,0 +1,7 @@
+name = "proofideas"
+version = "0.1.0"
+defaultTargets = ["Ideas"]
+
+[[lean_lib]]
+name = "Ideas"
+srcDir = "lean"
