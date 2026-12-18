@@ -106,6 +106,7 @@ theorem orbitTest {V K : Type} {T : V → V} {add : V → V → V} {scale : K �
   intro stable
   obtain ⟨v, built, seen⟩ := reach
   refine silent v ?_ seen
+  clear seen
   induction built with
   | seed => exact hx
   | step _ ih => exact stable _ ih
