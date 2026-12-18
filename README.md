@@ -1,2 +1,34 @@
-# Mathematics-compressed-idea-on-OpenAI-s-repo
-One proof idea at a time. Short, independent notes on mathematics from OpenAI and Anthropic’s Claude, with links to the original arguments.
+# One proof idea at a time
+
+[![Lean](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml)
+
+**[Browse the 15 ideas with their Lean proofs](CONTENTS.md)** · [Lean source](lean/Ideas.lean)
+
+### Why does sharing n bits across a triangle cost at least 3n/2?
+
+Each corner needs n bits across its cut. Add the three inequalities. Every edge appears twice.
+
+```lean
+theorem triangleCost (ab bc ca n : Nat)
+    (a : n ≤ ab + ca) (b : n ≤ ab + bc) (c : n ≤ bc + ca) :
+    3*n ≤ 2*(ab + bc + ca) := by omega
+```
+
+[From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
+
+## Read by question
+
+| Question | Notes |
+| --- | --- |
+| Why do repeated Taylor degrees kill a determinant? | [π and series](preprints/approximation.md) |
+| What does a walk reveal about where it began? | [Prime walks and sunflowers](preprints/combinatorics.md) |
+| How can a polynomial move a vector out of a subspace? | [Hilbert space operators](preprints/operators.md) |
+| How do you count zeros without locating them? | [Rank and divisibility](preprints/zeros.md) |
+| Why does a prime appearing exactly three times matter? | [Beal and Fermat](preprints/powers.md) |
+| What can two orthogonal vectors tell us about optimization? | [Geometry and topology](preprints/geometry.md) |
+
+## Scope
+
+Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md). The full research claims remain with the cited authors.
+
+[Verified build](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/runs/50225993177) · Lean 4.24.0 · Standard library only · Run `lake build`
