@@ -12,6 +12,8 @@
 
 [OpenAI · Gaussian moat, §1](https://github.com/openai/math/blob/main/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/build/main.tex)
 
+**Lean** · [excludedStart](../lean/Ideas.lean#L42) — If x + s never equals kp, then x cannot equal kp − s.
+
 ## 379 Sunflowers as words
 
 **Color the ground set.** Give each element one of k colors at random. A k-set sees all colors with probability k!/kᵏ. Some coloring therefore keeps at least that fraction of the family.
@@ -21,3 +23,5 @@
 **Try it.** The words `AXL`, `AYM` and `AZN` share only A. Change AZN to AXN. Now X belongs to exactly two sets, so the test fails.
 
 [OpenAI · Exponential sunflower bound](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md) · The coloring explains the reduction. The hard part is a bound independent of alphabet size.
+
+**Lean** · [sunflowerColumn](../lean/Ideas.lean#L50) — For arbitrary letters, the three pairwise equality tests agree exactly when all letters match or all differ.
