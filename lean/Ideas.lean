@@ -116,11 +116,18 @@ theorem orbitTest {V K : Type} {T : V → V} {add : V → V → V} {scale : K �
 -- The two indicator terms count a nonzero a and a positive b respectively.
 theorem rankCharge (a b : Int) (ha : 0 ≤ a) :
     2*a + 4*b ≤ (a+b)*(a+b) + (if a = 0 then 0 else 1) + (if 0 < b then 4 else 0) := by
+  have square (x : Int) : 0 ≤ x*x := by
+    by_cases h : 0 ≤ x
+    · exact Int.mul_nonneg h h
+    · have hn : 0 ≤ -x := by omega
+      have hsq := Int.mul_nonneg hn hn
+      rw [Int.neg_mul_neg] at hsq
+      exact hsq
   have q (x k : Int) : 0 ≤ x*x - x*k - (k*x - k*k) := by
-    have h := Int.mul_self_nonneg (x-k)
+    have h := square (x-k)
     rw [Int.sub_mul, Int.mul_sub, Int.mul_sub] at h
     exact h
-  have h₀ := Int.mul_self_nonneg (a+b)
+  have h₀ := square (a+b)
   have h₁ := q (a+b) 1
   have h₂ := q (a+b) 2
   split <;> split <;> omega
