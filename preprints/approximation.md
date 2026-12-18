@@ -12,6 +12,8 @@
 
 [OpenAI · Irrationality exponent of π, proof outline](https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/main.tex)
 
+**Lean** · [degreeCost](../lean/Ideas.lean#L15) — Sort the degrees. Induction gives twice their sum ≥ r(r−1).
+
 ## 017 From π to a series
 
 **Turn a near miss into a gap.** Plot the fractional parts of qπ for N ≤ q < 2N. A lower bound d on the distance of kπ to an integer for 1 ≤ k ≤ 2N also separates every pair. Subtract their indices.
@@ -21,3 +23,5 @@
 **Return to sine.** Group integers n by the nearest multiple qπ. At most four share it. Taking d proportional to $N^{-5/4}$ makes the block of $\sum 1/(n^3 \sin^2 n)$ cost $O(N^{-1/2})$. Doubling N makes that summable.
 
 [OpenAI · Flint–Hills series, dyadic spacing estimate](https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/sections/series.tex)
+
+**Lean** · [gaps](../lean/Ideas.lean#L33) — The integer model subtracts two shifted multiples. The distance bound applies to their difference.
