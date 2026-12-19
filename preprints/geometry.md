@@ -33,3 +33,17 @@
 [OpenAI · Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex)
 
 **Lean** · [triangleCost](../lean/Ideas.lean#L173) — Add the three cut inequalities in the integer model.
+
+## 156 How far can a label spread?
+
+Give each set a label. A point inherits that label if it lies within $r$ of a point carrying it.
+
+**Two endpoints, two costs.** If the original set has diameter at most $D$, any two points with the expanded label satisfy
+
+$$d(x,y)\le d(x,a)+d(a,b)+d(b,y)\le r+D+r.$$
+
+**Sharp.** On $\{0,1,3,4\}$, label only $1$ and $3$. Radius $1$ reaches both $0$ and $4$. Diameter doubles from $2$ to $4$.
+
+**Borsuk.** For unit vectors, $\|uu^\top-vv^\top\|_F^2=2-2(u^\top v)^2$. Orthogonal lines are farthest apart. With $D+2r<\sqrt{2}$, they still share no label. This leaves room to smooth the labels.
+
+[OpenAI · §2, The strict-gap reduction](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/build/sections/geometry.tex) · [Lean · thickeningBound](../lean/Ideas.lean#L181) proves the distance bound for natural-valued distances.
