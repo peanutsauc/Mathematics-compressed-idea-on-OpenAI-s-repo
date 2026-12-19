@@ -174,4 +174,21 @@ theorem triangleCost (ab bc ca n : Nat)
     (a : n ≤ ab + ca) (b : n ≤ ab + bc) (c : n ≤ bc + ca) :
     3*n ≤ 2*(ab + bc + ca) := by omega
 
+-- 156. A point inherits a label if it lies within r of a point carrying it.
+def thickening {X : Type} (d : X → X → Nat) (A : X → Prop) (r : Nat) (x : X) : Prop :=
+  ∃ a, A a ∧ d x a ≤ r
+
+theorem thickeningBound {X : Type} (d : X → X → Nat)
+    (symm : ∀ x y, d x y = d y x) (tri : ∀ x y z, d x z ≤ d x y + d y z)
+    (A : X → Prop) (D r : Nat) (small : ∀ a b, A a → A b → d a b ≤ D)
+    {x y : X} (hx : thickening d A r x) (hy : thickening d A r y) :
+    d x y ≤ D + 2*r := by
+  obtain ⟨a, ha, hxa⟩ := hx
+  obtain ⟨b, hb, hyb⟩ := hy
+  have hab := small a b ha hb
+  have h₁ := tri x a y
+  have h₂ := tri a b y
+  rw [symm y b] at hyb
+  omega
+
 end Ideas
