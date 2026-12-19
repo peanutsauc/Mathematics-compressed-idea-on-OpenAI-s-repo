@@ -2,7 +2,7 @@
 
 [![Lean](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml)
 
-**[Browse the 15 ideas with their Lean proofs](CONTENTS.md)** · [Lean source](lean/Ideas.lean)
+**[Browse the 16 ideas with their Lean proofs](CONTENTS.md)** · [Lean source](lean/Ideas.lean)
 
 ### Why does sharing n bits across a triangle cost at least 3n/2?
 
@@ -31,4 +31,4 @@ theorem triangleCost (ab bc ca n : Nat)
 
 Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md). The full research claims remain with the cited authors.
 
-[Verified build](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/runs/50225993177) · Lean 4.24.0 · Standard library only · Run `lake build`
+[Lean builds](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml) · Lean 4.24.0 · Standard library only · Run `lake build`
