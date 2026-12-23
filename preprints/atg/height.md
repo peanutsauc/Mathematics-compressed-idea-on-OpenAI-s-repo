@@ -195,8 +195,8 @@ Set $`z_i(C)=\log r_C(T_i)`$, $`q_i(C)=e^{z_i(C)}/\sum_j e^{z_j(C)}`$ and $`\rho
 \begin{aligned}
 R(\bigoplus_i T_i)-W\log\sum_i e^{R(T_i)/W}
  &=W\mathbb E_C D(\rho\Vert q(C))\\
- &=W\min_\gamma\mathbb E_C D(\gamma\Vert q(C)).\tag{6}
-\end{aligned}
+ &=W\min_\gamma\mathbb E_C D(\gamma\Vert q(C)).
+\end{aligned}\tag{6}
 ```
 
 In fact expanding the logarithm gives $`\mathbb E D(\gamma\Vert q)=D(\gamma\Vert\rho)+\mathbb E D(\rho\Vert q)`$ for any probability vector $`\gamma`$. This proves (6), with equality to zero exactly when the ratios of the cut ranks of the blocks are constant almost surely. If each block separately has $`R=H`$, the left side is precisely $`R(\bigoplus_i T_i)-H(\bigoplus_i T_i)`$. No assertion about the sign of $`R-H`$ on arbitrary tensors is required.
@@ -204,7 +204,7 @@ In fact expanding the logarithm gives $`\mathbb E D(\gamma\Vert q)=D(\gamma\Vert
 For two equally weighted cuts, put $`x_i=\sqrt{r_{C_1}(T_i)}`$ and $`y_i=\sqrt{r_{C_2}(T_i)}`$. Exponentiating twice the normalized excess gives $`\|x\|^2\|y\|^2/\langle x,y\rangle^2`$. The numerator minus the denominator is
 
 ```math
- \sum_{i<j}(x_i y_j-x_j y_i)^2 .
+ \sum_{i\lt j}(x_i y_j-x_j y_i)^2 .
 ```
 
 [TwoCuts.lean](TwoCuts.lean) proves this last identity for integer vectors presented as a list of pairs, including perfect-square cut ranks. In the collinear example of [[A], lines 561–581](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L561-L581), the rank lists are $`(d,1)`$ and $`(1,d)`$. Their squared minor is $`(d-1)^2`$. The excess in natural units is $`2\log(d+1)-\log d-2\log2`$.
