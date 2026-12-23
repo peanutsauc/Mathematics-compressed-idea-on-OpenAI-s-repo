@@ -43,7 +43,7 @@ Consider $`Y^{\otimes n}=Z_n+G_n+L_n`$ for a fixed product $`Y`$ of shared indic
 | --- | --- | --- |
 | $`Z_n`$ | A sum of $`2^{o(n)}`$ restrictions of wire products, with entries in $`2^{-b_n}\mathbb Z`$ | A putatively cheap description with controlled denominators |
 | $`G_n`$ | Every entry belongs to $`2^{q_n}\mathbb Z`$, $`q_n\ge1`$ | An error invisible at a specified congruence precision, possibly huge in ordinary norm |
-| $`L_n`$ | $`\|L_n\|_F/\|Y\|_F^n\to0`$ | An error small in ordinary norm with no imposed high divisibility |
+| $`L_n`$ | $`\lVert L_n\rVert_F/\lVert Y\rVert_F^n\to0`$ | An error small in ordinary norm with no imposed high divisibility |
 
 For $`b_n/q_n\to0`$, [the planar theorem and corollary](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L253-L287) put the largest wire cost at least $`n w(Y)-o(n)`$. A minor explains the interaction. If an $`s`$ by $`s`$ minor of $`Z+G`$ is nonzero and $`Z`$ has rank $`R\le s`$, expand by rows. At most $`R`$ rows can come from $`Z`$, giving the lower bound $`2^{q(s-R)-bR}`$ for the absolute value of that minor. Singular values bound it above. This [single-cut calculation](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L475-L518) is one component of the argument. The source develops a stronger comparison because a field trace adds terms.
 
