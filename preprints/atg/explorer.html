@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three sites, two primes · Arithmetic tensor geometry</title>
+<style>
+:root{--ink:#192f3d;--muted:#4a5e65;--bg:#f6f5ef;--paper:#fffefa;--line:#cfd7d2;--teal:#066f69;--rust:#b74824;--blue:#455597}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:0 auto;padding:30px 0}
+header,footer,.pair,.key,.title{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:0 0 13px;border-bottom:2px solid var(--ink)}
+small,.eyebrow,header,footer{font:600 12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase}
+h1,h2,p{margin:0}h1,h2,.big,.math{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{font-size:clamp(36px,4.5vw,58px);line-height:1.08;letter-spacing:-.038em;margin:18px 0 10px}
+h2{font-size:27px;line-height:1.25}p{color:var(--muted);max-width:780px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0}
+button,select{background:var(--paper);border:1px solid #93a5a5;border-radius:5px;color:var(--ink);font:600 14px system-ui;padding:9px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c85c2e;outline-offset:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+section{background:var(--paper);padding:23px 26px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.eyebrow{color:var(--teal);margin-bottom:6px}
+.math{font-size:22px;letter-spacing:.02em}
+svg{display:block;width:100%;background:#f1f5f2;border-radius:6px;margin:15px 0 6px;touch-action:none}
+#B{cursor:grab}#B:active{cursor:grabbing}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:14px 0}
+label,.key{font-size:14px;font-weight:600}
+output,.num,.pair strong,td,.big{font-variant-numeric:tabular-nums}
+output{float:right;font:500 14px/1.6 ui-monospace,monospace;color:var(--teal)}
+input{accent-color:var(--teal);margin:0}input[type=range]{width:100%;display:block;margin:10px 0 5px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin-right:7px}
+select{margin-left:6px;min-width:62px;padding:6px 8px}
+.rule{border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.big{font-size:48px;line-height:1.12;margin:12px 0 3px}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:19px 0 9px;background:#e6e8e2}
+.bar span{height:100%}
+.geo{background:var(--teal)}.inf{background:var(--rust)}.finite{background:var(--blue)}
+i.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.pair{padding:5px 0;font-size:15px}.pair strong{font-weight:600}
+aside{background:#eef4f1;padding:12px 14px;font-size:14px;border-left:3px solid var(--teal);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 0;text-align:right;border-bottom:1px solid #e4e8e4}
+th{color:var(--muted);font-size:12px}td:first-child,th:first-child{text-align:left}
+footer{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);letter-spacing:.025em;text-transform:none;font-weight:500}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{width:min(580px,94%);padding-top:16px}section{padding:19px}.row{gap:12px}h2{font-size:24px}}
+@media(max-width:400px){select{display:block;margin:5px 0 0}section{padding:15px}.math{font-size:19px}.pair{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Arithmetic tensor geometry</span><span>382.1 &nbsp; / &nbsp; Equation 4</span></header>
+<h1>Three sites, two primes</h1>
+<p>Move B to change who pays for a shared label. Change the coefficients to see how the same tensor looks in ordinary Euclidean norm and at each prime.</p>
+<nav aria-label="Examples">
+<button id="default">Paper example</button><button id="wide">Off the line</button><button id="pure">Equal factors</button><button id="eq">Equality</button>
+</nav>
+<div class="grid">
+<section>
+<div class="eyebrow">01 &nbsp; Construction</div>
+<h2>Two blocks in a direct sum</h2>
+<svg viewBox="0 0 460 222" aria-label="Planar sites. Drag point B or use the two sliders." role="img">
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".8" fill="#b9ccc4"/></pattern></defs>
+<rect width="460" height="222" fill="url(#dots)"/>
+<polygon id="hull" fill="#d8e9df" fill-opacity=".85" stroke="#455597" stroke-width="3" stroke-linejoin="round"/>
+<polyline id="first" fill="none" stroke="#066f69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#192f3d"><circle cx="50" cy="174" r="6"/><circle cx="410" cy="174" r="6"/></g>
+<g fill="#192f3d" font-size="17" font-family="Georgia" text-anchor="middle"><text x="50" y="201">A</text><text x="410" y="201">C</text></g>
+<g id="B"><circle r="19" fill="#b74824" fill-opacity=".16"/><circle r="9" stroke="#fffefa" stroke-width="3" fill="#b74824"/><text y="-19" text-anchor="middle" font-size="18" fill="#96391c" font-family="Georgia">B</text></g>
+</svg>
+<div class="key"><span>AB &nbsp;<span id="ab"></span></span><span>Half-perimeter &nbsp;<span id="width"></span></span></div>
+<div class="row">
+<label>Horizontal <output id="xv"></output><input id="x" type="range" min=".2" max="1.8" value="1" step=".01"></label>
+<label>Vertical <output id="yv"></output><input id="y" type="range" min="0" max=".76" value="0" step=".01"></label>
+</div>
+<div class="rule math" id="formula"></div>
+<p class="hint">The first label has four values, the second two. The green path marks the sites sharing the first label.</p>
+<div class="row">
+<label>Factor a <select id="a"></select></label>
+<label>Factor b <select id="b"></select></label>
+</div>
+<label><input id="all" type="checkbox">Share the first label with C too</label>
+<div class="rule"><label>Scale λ <output id="sv"></output><input id="scale" type="range" min=".1" max="6" step=".1" value="2"></label></div>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; Measurement</div>
+<h2>Where the gap comes from</h2>
+<div class="big" id="total" aria-live="polite"></div>
+<p class="hint">Corrected height budget minus total prime loss, in natural logarithms. Zero means equality.</p>
+<div class="bar" aria-hidden="true"><span class="geo"></span><span class="inf"></span><span class="finite"></span></div>
+<div class="pair"><span><i class="dot geo"></i>Missing geometric width</span><strong id="g"></strong></div>
+<div class="pair"><span><i class="dot inf"></i>Euclidean discrepancy</span><strong id="h"></strong></div>
+<div class="pair"><span><i class="dot finite"></i>Prime discrepancies</span><strong id="f"></strong></div>
+<aside id="message"></aside>
+<table><thead><tr><th>Distribution</th><th>Block 1</th><th>Block 2</th><th>Loss</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="rule">
+<div class="pair"><span>Geometric value H</span><strong id="H"></strong></div>
+<div class="pair"><span>Corrected budget</span><strong id="budget"></strong></div>
+<div class="pair"><span>Total prime loss</span><strong id="loss"></strong></div>
+</div>
+<p class="hint" style="margin-top:12px">The prime loss measures the change in tensor value. The blue term measures how much the proportions of the two blocks change. A common factor can produce loss with zero blue term.</p>
+</section>
+</div>
+<footer><span>All calculations run locally. Precision shown is rounded.</span><span>See height.md §§3–4 for derivations.</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const controls=['x','y','a','b','scale','all'];
+const presets={default:[1,0,2,3,2,false],wide:[1,.72,2,3,2,false],pure:[1,0,1,1,2,false],eq:[1,.6,2,2,2,true]};
+for(const id of ['a','b'])for(let j=1;j<=12;j++)el(id).add(new Option(String(j),j));
+const {log,exp,hypot}=Math;
+function val(n,p){let v=0;while(n%p===0){n/=p;v++}return v}
+const kl=(p,q)=>p*log(p/q)+(1-p)*log((1-p)/(1-q));
+const fix=(n,k=5)=>(Math.abs(n)<1e-11?0:n).toFixed(k);
+function row(name,p,loss){
+ const tr=document.createElement('tr');
+ for(const str of [name,fix(100*p,2)+'%',fix(100*(1-p),2)+'%',loss==null?'—':fix(loss)]){
+  const cell=document.createElement('td');cell.textContent=str;tr.append(cell)
+ }
+ el('rows').append(tr);
+}
+function draw(){
+ const [x,y,a,b,s,all]=controls.map(id=>id==='all'?el(id).checked:+el(id).value);
+ const ab=hypot(x,y), W=(2+ab+hypot(2-x,y))/2, d=all?W:ab;
+ const X=50+180*x, Y=174-180*y, poly='50,174 '+X+','+Y+' 410,174';
+ el('B').setAttribute('transform','translate('+X+' '+Y+')');
+ el('hull').setAttribute('points',poly);
+ el('first').setAttribute('points',all?poly+' 50,174':'50,174 '+X+','+Y);
+ put('ab',fix(ab,3));put('width',fix(W,3));put('xv',fix(x,2));put('yv',fix(y,2));put('sv',fix(s,1));
+ el('formula').innerHTML=a+' D<sub>'+(all?'ABC':'AB')+'</sub>(4) ⊕ '+b+' D<sub>ABC</sub>(2)';
+ const z=exp(log(4)*d/W), H=W*log(z+2), pi=z/(z+2), eta=4*a*a/(4*a*a+2*b*b);
+ const g=s/2*pi*(1-d/W)*log(4), h=s/2*kl(pi,eta);
+ let f=0,loss=0;
+ el('rows').replaceChildren();
+ row('Geometry π',pi);row('Euclidean η',eta);
+ for(const p of [2,3,5,7,11]){
+  if(a%p && b%p)continue;
+  const u=z*p**(-s*val(a,p)/W),v=2*p**(-s*val(b,p)/W),nu=u/(u+v);
+  const l=H-W*log(u+v);loss+=l;f+=W*kl(pi,nu);row('Prime '+p,nu,l);
+ }
+ const budget=s/2*(log(4*a*a+2*b*b)-H/W), gap=budget-loss;
+ if(Math.abs(gap-g-h-f)>1e-8)throw Error('The two evaluations disagree.');
+ for(const [id,n] of Object.entries({total:gap,H,g,h,f,budget,loss}))put(id,fix(n));
+ document.querySelectorAll('.bar span').forEach((v,i)=>v.style.width=(gap<1e-10?0:Math.max(0,[g,h,f][i])/gap*100)+'%');
+ put('message',all&&a===b?'Equality. Both labels span the hull and the coefficients agree. All distributions match.':
+  all?'Both labels reach every extreme point. Only the coefficients can create a gap.':
+  a===b?'Equal coefficients remove every prime discrepancy. The shorter label still misses C, changing both its width and its geometric weight.':
+  'Block 1 reaches only A and B. Share it with C to remove the width deficit, then equalize the coefficients to reach equality.');
+ for(const [key,values] of Object.entries(presets)){
+  el(key).setAttribute('aria-pressed',String(values.every((v,i)=>v===[x,y,a,b,s,all][i])));
+ }
+}
+function preset(key){controls.forEach((id,i)=>el(id)[id==='all'?'checked':'value']=presets[key][i]);draw()}
+for(const id of controls)el(id).addEventListener('input',draw);
+for(const key of Object.keys(presets))el(key).onclick=()=>preset(key);
+const point=el('B');
+point.onpointerdown=e=>point.setPointerCapture(e.pointerId);
+point.onpointermove=e=>{
+ if(!point.hasPointerCapture(e.pointerId))return;
+ const v=new DOMPoint(e.clientX,e.clientY).matrixTransform(point.ownerSVGElement.getScreenCTM().inverse());
+ el('x').value=(v.x-50)/180;el('y').value=(174-v.y)/180;draw();
+};
+preset('default');
+</script>
+</body>
+</html>
