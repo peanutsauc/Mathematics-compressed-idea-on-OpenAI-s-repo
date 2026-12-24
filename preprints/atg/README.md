@@ -3,6 +3,10 @@
 **Exploration 3 · 22 December 2026**  
 [Field guide](routes.md) · [Research paper](height.md) · [Interactive example](explorer.html) · [Python](checks.py) · [Lean](TwoCuts.lean) · [Repository](../../README.md)
 
+**Exploration 4 · 23 December 2026**
+
+[Can a sum over all primes determine the law at one prime?](recovery.md) · [Nine tests](recovery.py) · [Finite identities in Lean](Probe.lean) · [How the BSD argument uses tensor geometry](../bsd/roadmap.md)
+
 Start with three points on a line. A label shared at 0 and 1 has a geometric price of one unit per bit. Add a reader at 2 and the price doubles. Move the reader between the first two points and the price returns to one. Now multiply the tensor by 8. The diagram stays the same, but a measurement at the prime 2 detects three orders of divisibility.
 
 **How can one inequality see both the diagram and the integer?** The papers below approach this question from different directions.
