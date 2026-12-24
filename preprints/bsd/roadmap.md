@@ -4,7 +4,7 @@
 
 [All 177 results](atlas.html) · [Rebuild the index](atlas.py) · [Gram matrices](paper.md) · [Sampling](sampling.md) · [Tensor geometry](../atg/README.md)
 
-Let $`m=\operatorname{rank} E(\mathbb Q)`$ and $`r=\operatorname{ord}_{s=1}L(E,s)`$. The central problem in reading this paper is easy to miss. Even if one constructs a positive definite matrix of size $`r`$ out of prime counts, why should its vectors have **rational coordinates on a fixed cubic**? Chapters 13–15 have to produce those points. They also have to rule out relations among them.
+Let $`m=\mathrm{rank}\,E(\mathbb Q)`$ and $`r=\mathrm{ord}_{s=1}\,L(E,s)`$. The central problem in reading this paper is easy to miss. Even if one constructs a positive definite matrix of size $`r`$ out of prime counts, why should its vectors have **rational coordinates on a fixed cubic**? Chapters 13–15 have to produce those points. They also have to rule out relations among them.
 
 This guide traces [OpenAI's December 19 manuscript](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf) at a fixed revision. It reconstructs the principal implications and works out several transitions. The long existence, comparison and limit arguments cited below remain inputs. For the exact hypotheses follow the line links. If GitHub truncates the TeX, use **Raw** and the same line numbers. The [offline result finder](atlas.html) opens after downloading the raw HTML. Each result also has a page link into the 896-page PDF. Search by printed number or topic.
 
@@ -110,7 +110,7 @@ Assume $`r>0`$. Part II starts afresh. It needs the analytic order as a coeffici
 **A degree form.** A wave prescribes vanishing conditions over a range of frequencies. [I, Theorem 11.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L46959-L46973) compares the energy of a wave sum with $`r|q(P)|^2`$, up to an error controlled by its spread parameter. The letter $`q(P)`$ denotes a mixed degree here. In [Theorem 8.21](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L44651-L44780) the authors vary several pairs of variables together. With zero background and $`D\succeq0`$ their volume formula is
 
 ```math
-V(D)=[u_1\cdots u_n]\det(I+\operatorname{diag}(u_i)D)^r.
+V(D)=[u_1\cdots u_n]\det(I+\mathrm{diag}(u_i)D)^r.
 ```
 
 For a real two-by-two matrix with diagonal $`a,b`$ and off-diagonal $`c`$, the determinant polynomial is $`1+au+bv+(ab-c^2)uv`$. The coefficient of $`uv`$ in its $`r`$-th power is
@@ -129,13 +129,13 @@ A random rank-one projection, multiplied by the dimension and chosen uniformly a
 
 ```math
 \mathbb E_\epsilon(\epsilon^\top G\epsilon)^2
-=(\operatorname{tr}G)^2+2\|G\|_F^2-2\sum_iG_{ii}^2.
+=(\mathrm{tr}\,G)^2+2\|G\|_F^2-2\sum_iG_{ii}^2.
 ```
 
 The remaining estimates of that lemma bound the mixed and diagonal terms. For $`b`$ selected rows, pad the eigenvalues of $`G/b`$ with zeros to length $`d`$. The result is
 
 ```math
-\mathbb E\left[\left(\frac{\operatorname{tr}G}{b}-r\right)^2+
+\mathbb E\left[\left(\frac{\mathrm{tr}\,G}{b}-r\right)^2+
  2\sum_{j=1}^d(\lambda_j-1/4)^2\right]\le C/b .
 ```
 
@@ -200,7 +200,7 @@ The minimizer is $`-huT/(1+hu)`$. The [two bounds on the same slope](https://git
 
 ### 5.4 Close the second direction
 
-Set $`a=r`$. The first marks have $`\mu_i=c_i e_i`$ with orthonormal $`e_i`$. The common return sequence satisfies $`\min_i c_i^2/R\to\infty`$, so one stage satisfies all error thresholds and $`\operatorname{Gram}(\mu_i)\succeq200rR I`$. [Apply 15.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L61942-L61960) to obtain $`r`$ independent rational points. For $`r=0`$ the empty set suffices. This proves $`r\le m`$. Section 3 gave the reverse inequality.
+Set $`a=r`$. The first marks have $`\mu_i=c_i e_i`$ with orthonormal $`e_i`$. The common return sequence satisfies $`\min_i c_i^2/R\to\infty`$, so one stage satisfies all error thresholds and $`\mathrm{Gram}(\mu_i)\succeq200rR I`$. [Apply 15.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L61942-L61960) to obtain $`r`$ independent rational points. For $`r=0`$ the empty set suffices. This proves $`r\le m`$. Section 3 gave the reverse inequality.
 
 ## 6. Audit trail
 
