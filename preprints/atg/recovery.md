@@ -93,12 +93,12 @@ Put $`T_0=1`$, $`X_0=0`$. For $`y\in\mathbb R^{m+1}`$ define
 
 The difference $`F(0)-F(y)`$ is directly observable for $`y_i=-h a_i`$ with nonnegative rational $`a_i`$ by comparing the untwisted sum to the sum of $`p^{a_i}T_i`$. Such roots are algebraic integers, and their absolute values are fixed at every extension of a rational prime. A common translation adds its amount to $`F`$. Thus continuity determines all differences. The rational exponents are a convenience here. Theorem 1 needed only integer exponents.
 
-Write $`C(s)=\operatorname{diag}(s)-ss^\top`$ and $`\bar s=\mathbb E_p s`$. Conditional on the local realization, $`C(s)`$ is the Fisher information of the categorical distribution in logit coordinates. Differentiation gives
+Write $`C(s)=\mathrm{diag}(s)-ss^\top`$ and $`\bar s=\mathbb E_p s`$. Conditional on the local realization, $`C(s)`$ is the Fisher information of the categorical distribution in logit coordinates. Differentiation gives
 
 ```math
  \nabla F=\bar s,\qquad
  W\nabla^2F=\mathbb E_p C(s),\qquad
- C(\bar s)-W\nabla^2F=\operatorname{Cov}_p(s).
+ C(\bar s)-W\nabla^2F=\mathrm{Cov}_p(s).
 \tag{6}
 ```
 
@@ -162,7 +162,7 @@ With exact answers, take the coordinatewise grid ceiling of $`Z`$, shift down by
 For transport with cost $`\|x-y\|_\infty`$, we obtain
 
 ```math
- W_1(\widehat\mu,\operatorname{Law}(X))
+ W_1(\widehat\mu,\mathrm{Law}(X))
  \le \frac{kh/4+h/2+W(1+\log(2m))}{n}.
 \tag{11}
 ```
