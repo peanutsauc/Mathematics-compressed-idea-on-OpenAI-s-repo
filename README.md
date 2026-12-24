@@ -16,6 +16,15 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## Research notes
+
+| Question | Reading path |
+| --- | --- |
+| How does the proposed proof of the BSD rank conjecture work? | [Both rank inequalities](preprints/bsd/roadmap.md) · [Find any of the 177 results](preprints/bsd/atlas.html) |
+| Can a random Gram matrix produce a basis? | [Positive probability](preprints/bsd/paper.md) · [Sampling bounds](preprints/bsd/sampling.md) |
+| Why does an arithmetic tensor have a geometric value? | [Connections across fields](preprints/atg/routes.md) · [Height inequality](preprints/atg/height.md) |
+| Can global losses recover the joint law at one prime? | [Inverse problem and Fisher information](preprints/atg/recovery.md) |
+
 ## Read by question
 
 | Question | Notes |
