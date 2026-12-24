@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSD · Result finder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#172938;font:16px/1.5 system-ui}
+main{max-width:950px;margin:auto;padding:32px 5% 90px}h1{font:normal clamp(32px,5vw,50px)/1.1 Georgia;margin:.25em 0}
+h2{font:normal 27px Georgia;margin:1.4em 0 .35em}small,#total{color:#526772}
+a{color:#005d63;text-underline-offset:3px}p{max-width:74ch}
+nav{position:sticky;top:0;background:#faf9f4f5;padding:12px 0;border-bottom:2px solid #172938}
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+input,select,button{background:white;border:1px solid #a7b6b6;padding:10px;border-radius:5px;color:inherit;font:inherit;max-width:100%}
+button,summary{cursor:pointer}input{flex:2 1 190px;min-width:0}select{flex:1 1 135px}
+article{border-bottom:1px solid #d4dbd9;display:grid;grid-template-columns:152px 1fr;padding:15px 0;gap:4px 14px}
+article a{font-weight:600}details{grid-column:2;font-size:14px;color:#43616c}
+details a{padding:4px 9px 4px 0;display:inline-block;font-variant-numeric:tabular-nums}
+@media(max-width:620px){article{display:block}article>a{display:block;margin-bottom:4px}details{margin-top:6px}main{padding-top:18px}form{gap:5px}select,input,button{padding:7px}}
+</style><main>
+<small>READING NOTES &nbsp; / &nbsp; 386 &nbsp; / &nbsp; DECEMBER 2026</small>
+<h1>Where does the proof use this result?</h1>
+<p><a href="https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/preprints/bsd/roadmap.md">Proof guide</a> · <a href="https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">Paper · 896 pages</a> · <a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex">Pinned source</a> · <a href="https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex">Raw TeX</a></p>
+<p>Chapters 2–7 bound the rank from above. Chapters 8–15 construct points. Try <b>3.1</b>, <b>10.80</b> or <b>rational</b>. Each title links to the statement. The notes on the right describe what to look for.</p>
+<p><small>Line links count explicit ref, cref and Cref mentions of statement labels outside the statement. They include proof headings and forward pointers, and miss implicit uses. They do not establish logical dependence. If GitHub truncates the source, use the line numbers in the raw file. This index works offline. Source links require internet.</small></p>
+<nav><form id="filters"><input type="search" id="q" aria-label="Search by number or topic" placeholder="Number or topic">
+<select id="ch" aria-label="Chapter"><option value="">All chapters</option></select>
+<select id="kind" aria-label="Result type"><option value="">All types</option><option>Theorem</option><option>Lemma</option><option>Proposition</option><option>Corollary</option></select>
+<button type="reset">Reset</button></form><div id="total" role="status"></div></nav><div id="rows"></div></main>
+<script>
+const data=[{"c":1,"tag":"1.1","kind":"Theorem","a":273,"b":278,"cue":"The two opposite rank bounds imply equality","hits":[1194,44039,61992,62019,62126,62169],"page":1},
+{"c":1,"tag":"1.2","kind":"Theorem","a":285,"b":288,"cue":"Independent points force vanishing","hits":[924,1168,1225,1642,1982,62099],"page":2},
+{"c":1,"tag":"1.3","kind":"Theorem","a":290,"b":293,"cue":"Vanishing produces independent points","hits":[929,1165,1169,1186,44032,61426,61942,62076,62099],"page":2},
+{"c":2,"tag":"2.8","kind":"Theorem","a":1625,"b":1637,"cue":"Bound the score below for every layout","hits":[852,1644,1984,2055,2115,44023],"page":17},
+{"c":2,"tag":"2.10","kind":"Lemma","a":1686,"b":1693,"cue":"Identify correlations at nonzero trace","hits":[1775],"page":17},
+{"c":2,"tag":"2.13","kind":"Lemma","a":1763,"b":1772,"cue":"Average away the choice of origin at trace zero","hits":[1881],"page":18},
+{"c":2,"tag":"2.16","kind":"Proposition","a":1858,"b":1867,"cue":"Separate the mean into scalar and angular terms","hits":[916,1972,1985],"page":19},
+{"c":3,"tag":"3.1","kind":"Proposition","a":2085,"b":2113,"cue":"Compare two bounds for the very same gains","hits":[852,2133,2260,3230,30882,36263,43392,43436,43969,44016],"page":21},
+{"c":3,"tag":"3.7","kind":"Theorem","a":2445,"b":2513,"cue":"Transport evaluations on the elliptic torsion grid","hits":[2516,11396,11411,11940,19588,23155,23262],"page":25},
+{"c":3,"tag":"3.11","kind":"Lemma","a":3071,"b":3087,"cue":"Put the frames over a single Galois extension","hits":[3222,3328,3348,3497,26902,43419],"page":32},
+{"c":3,"tag":"3.19","kind":"Lemma","a":3602,"b":3634,"cue":"Bound the section factors introduced by translation","hits":[11346,29252,29259,29276,30438,39167,39201,39207,39905,40327],"page":38},
+{"c":3,"tag":"3.21","kind":"Lemma","a":3761,"b":3790,"cue":"Choose a subgroup for evaluation at division points","hits":[40423,40497,40533,40903],"page":40},
+{"c":3,"tag":"3.23","kind":"Lemma","a":3907,"b":3948,"cue":"Track how collisions affect the rows","hits":[40435,40916],"page":42},
+{"c":3,"tag":"3.24","kind":"Lemma","a":4092,"b":4113,"cue":"Compare balanced products in coordinates","hits":[3779,11444,11472,29821,39934],"page":44},
+{"c":3,"tag":"3.26","kind":"Theorem","a":4256,"b":4274,"cue":"Solve the selection constraints simultaneously","hits":[4505,5746,6357,8051,8349,9417,9439,30529],"page":46},
+{"c":3,"tag":"3.27","kind":"Lemma","a":4302,"b":4319,"cue":"Control the costs of feasible choices","hits":[4563],"page":46},
+{"c":3,"tag":"3.34","kind":"Theorem","a":4826,"b":4843,"cue":"Relate degrees to passage to local fibers","hits":[5062,5225,7941,9054,9973,29362,36465],"page":53},
+{"c":3,"tag":"3.38","kind":"Theorem","a":4979,"b":5002,"cue":"Control the error of tests on the data","hits":[9055,10023,32353,33216,36287],"page":54},
+{"c":3,"tag":"3.40","kind":"Theorem","a":5134,"b":5142,"cue":"Cut into slices while accounting for the prime two","hits":[5144,5239,5640,7882,7928],"page":56},
+{"c":3,"tag":"3.43","kind":"Proposition","a":5698,"b":5710,"cue":"Keep the tensor comparisons uniform as the field changes","hits":[4617,6175,6192,6315,7838,7853,8003,9412,9416,9442,9849,9859],"page":63},
+{"c":3,"tag":"3.45","kind":"Lemma","a":6173,"b":6185,"cue":"Make the field choices agree inside the limiting system","hits":[4619,6317,7880,7964,7982],"page":68},
+{"c":3,"tag":"3.50","kind":"Theorem","a":6487,"b":6507,"cue":"Transfer the optimization along with the cuts","hits":[6509,6813,6814,7715,7792,7811,7947,7971,8024,9057,9427,10070,11554,11871,11947,11961,11976,12031,13007,13013,13109,13357,14048,14785,15052,15514,15516,15594,15609,15643,15673,15676,15695,16074,16700,17976,21910,21916,22206,22618,24568,30209,30554],"page":72},
+{"c":3,"tag":"3.65","kind":"Theorem","a":7837,"b":7875,"cue":"Match the bounds on one interval","hits":[7879,9038,9056,9076,9402,9419,9553,9813,9857],"page":88},
+{"c":3,"tag":"3.75","kind":"Theorem","a":8524,"b":8586,"cue":"Optimize while moving along nested paths","hits":[9039,9060,9082,9143,9443,9582,9864],"page":96},
+{"c":3,"tag":"3.80","kind":"Theorem","a":9037,"b":9065,"cue":"Supply the final form of the restriction maps","hits":[4620,9075,9423,9865,10041,10067,10165,10282],"page":102},
+{"c":3,"tag":"3.82","kind":"Theorem","a":9410,"b":9430,"cue":"Preserve the optimizing data through restriction","hits":[2271,2914,10036,30522,30529,30553,31446],"page":107},
+{"c":3,"tag":"3.85","kind":"Theorem","a":9977,"b":10033,"cue":"Make all restrictions in the same arithmetic system","hits":[2269,10463,30522,31166,36465],"page":113},
+{"c":3,"tag":"3.87","kind":"Lemma","a":10175,"b":10185,"cue":"Measure the overlap when two frequencies cross","hits":[865,2172,2272,31045,35810,36656,43220,43304],"page":115},
+{"c":4,"tag":"4.14","kind":"Theorem","a":10871,"b":11027,"cue":"Realize the vertical restrictions at compatible scales","hits":[11031,11058,11113,11132,11268,26007,27441,27496,27512,27780,27906,28481,29188,29209,29245,29295,29330,29538,29620,30184,30575,31198,31515,32145,32171],"page":123},
+{"c":4,"tag":"4.16","kind":"Theorem","a":11093,"b":11190,"cue":"Move many filtrations together on one stage","hits":[2274,10452,25951,29199,29248,29303,29331,29533,30521,30583,30671,30930,31167,31511,31617,31628,31682,31691,31700,31705,31727,31807,31864,32171,32267,32298,32993,33000,33662,33846,35284,36303,36305,37341,37357,41594,41645,41721,41772,41784,43409],"page":125},
+{"c":4,"tag":"4.20","kind":"Lemma","a":11460,"b":11469,"cue":"Bound what escapes in products with balanced factors","hits":[29491,30476,31614],"page":129},
+{"c":4,"tag":"4.25","kind":"Theorem","a":11677,"b":11812,"cue":"Control evaluation from sparse samples","hits":[11816,13869,14459,14944,18112,18459,18889,23376,23384,24324,24629,24709,24846,24969,25487,25707,30219,30368],"page":132},
+{"c":4,"tag":"4.45","kind":"Theorem","a":15161,"b":15304,"cue":"Compute how a change of covariance moves a flag","hits":[15025,15369,15477,15671,17442,17980,18458,19014,19640,20139,22931],"page":171},
+{"c":4,"tag":"4.47","kind":"Lemma","a":15324,"b":15360,"cue":"Encode the permutations used by the calculation","hits":[15032,23548,23581],"page":173},
+{"c":4,"tag":"4.63","kind":"Theorem","a":17485,"b":17518,"cue":"Supply integral coordinates for the construction","hits":[17981,18041,18109,18509,22931,23022],"page":198},
+{"c":4,"tag":"4.74","kind":"Theorem","a":18224,"b":18361,"cue":"Stabilize the joint distribution for two rows","hits":[11260,17950,18370,18454,18487,18884,20990,21079,21407,22994,23060,23293,23613,23621,24879,25344,25393,25496,25608,25630,25662,25697,25720,25757,25813,25832,25842,25848,29777,29913,29927,29998,30057,30227,30285],"page":207},
+{"c":4,"tag":"4.75","kind":"Theorem","a":18368,"b":18450,"cue":"Compute the cost at a stationary level","hits":[2276,11261,17956,18496,19110,21686,21748,21875,22995,24880,24886,24898,25853,25912,25927,29722,30231,30251,30264,30277,30341,30345],"page":209},
+{"c":4,"tag":"4.101","kind":"Theorem","a":22126,"b":22145,"cue":"Transport a penalized minimum","hits":[22189,22263,22290,22842,22886,23071,23334,27638,27785,27868,28249,30375],"page":254},
+{"c":4,"tag":"4.102","kind":"Theorem","a":22147,"b":22176,"cue":"Represent coupled minimizers and their averages","hits":[22187,22837,22843,23108,23285],"page":255},
+{"c":4,"tag":"4.103","kind":"Lemma","a":22306,"b":22316,"cue":"Insert an offset while retaining invariance","hits":[23334,28536],"page":257},
+{"c":4,"tag":"4.105","kind":"Lemma","a":22523,"b":22553,"cue":"Propagate the weighted error through operations on cuts","hits":[22702,22767,22835,22854],"page":259},
+{"c":4,"tag":"4.108","kind":"Proposition","a":23409,"b":23422,"cue":"Compare the minimum after adding labels","hits":[22897,25413,25626],"page":270},
+{"c":4,"tag":"4.113","kind":"Theorem","a":23807,"b":23843,"cue":"Interpolate after lifting the grid","hits":[23866,24276,24396],"page":274},
+{"c":4,"tag":"4.118","kind":"Theorem","a":24368,"b":24383,"cue":"Control errors of local multiplication","hits":[24387,24838,24970,25347,25555,25564,25573,29699,29782,29839,30420,30461],"page":280},
+{"c":4,"tag":"4.121","kind":"Theorem","a":24875,"b":24942,"cue":"Test stationarity under the Frobenius shear","hits":[11264,24945,25928,29721,29758],"page":286},
+{"c":5,"tag":"5.3","kind":"Lemma","a":26099,"b":26109,"cue":"Bound the total size of overlaps in the quotients","hits":[28019],"page":300},
+{"c":5,"tag":"5.12","kind":"Proposition","a":27556,"b":27590,"cue":"Transfer the data between the anchor and remote pool","hits":[22005,27779,30545,30560],"page":317},
+{"c":5,"tag":"5.14","kind":"Proposition","a":27610,"b":27654,"cue":"Choose a minimizing lift with a well-defined reduction","hits":[27779,27795,29210,29553,29576,29945,30001,30163,30545],"page":318},
+{"c":5,"tag":"5.16","kind":"Proposition","a":27676,"b":27693,"cue":"Penalize displacement by squared distance","hits":[27779,28586,30545],"page":318},
+{"c":5,"tag":"5.18","kind":"Theorem","a":27726,"b":27770,"cue":"Recognize the required near-minimum by a variational test","hits":[27779,28784,29127,29210,29312,29628,30515,30545],"page":319},
+{"c":5,"tag":"5.20","kind":"Proposition","a":29328,"b":29334,"cue":"Control the projected height after insertion","hits":[30574],"page":338},
+{"c":5,"tag":"5.21","kind":"Proposition","a":29664,"b":29672,"cue":"Select insertion parameters on a single stage","hits":[30573],"page":342},
+{"c":6,"tag":"6.2","kind":"Theorem","a":30714,"b":30724,"cue":"Supply the distribution of auxiliary prime angles","hits":[],"page":354},
+{"c":6,"tag":"6.8","kind":"Theorem","a":30929,"b":31075,"cue":"Turn flag displacement into shared local velocity laws","hits":[2278,30678,31181,32390,32899,34691,34860,35129,35134,35194,36205,37461,37605,41595,43410,43430,43464,43545,43566,43573,43673,43733,43864],"page":356},
+{"c":6,"tag":"6.10","kind":"Proposition","a":31221,"b":31273,"cue":"Bring information from distant frequencies","hits":[31307,31329,31744,32333,32351,32355,32458,32588,32809,32855,33379,41690],"page":359},
+{"c":6,"tag":"6.12","kind":"Lemma","a":31294,"b":31323,"cue":"Average the data after changing a marker","hits":[31551,32308,32408,32548,32591,32840,32851,33066,33546,33602,33662,33756,35504,42380,42546],"page":360},
+{"c":6,"tag":"6.15","kind":"Lemma","a":31820,"b":31827,"cue":"Cancel the digit-level contribution","hits":[32068,32074],"page":366},
+{"c":6,"tag":"6.16","kind":"Proposition","a":32399,"b":32429,"cue":"Express the displacement in another gauge","hits":[30764,32884,33795,41966,41985],"page":373},
+{"c":6,"tag":"6.17","kind":"Proposition","a":32431,"b":32450,"cue":"Match initial cuts before interpolation","hits":[26057,35282,35851,41697,42693],"page":373},
+{"c":6,"tag":"6.21","kind":"Lemma","a":32562,"b":32579,"cue":"Interpolate a pair of local packets","hits":[32895,32938,33424,33572,33599,33675],"page":375},
+{"c":6,"tag":"6.33","kind":"Lemma","a":33806,"b":33822,"cue":"Pass low frequency bands to the local fiber","hits":[35397,35706],"page":389},
+{"c":6,"tag":"6.38","kind":"Lemma","a":34168,"b":34173,"cue":"Detect a Euclidean flat in the flag metric","hits":[34240,35724],"page":393},
+{"c":6,"tag":"6.39","kind":"Proposition","a":34203,"b":34211,"cue":"Realize the scores on the flat together","hits":[34385],"page":393},
+{"c":6,"tag":"6.44","kind":"Corollary","a":34376,"b":34381,"cue":"Make the velocity distribution independent of representation","hits":[35726],"page":395},
+{"c":6,"tag":"6.50","kind":"Lemma","a":34605,"b":34615,"cue":"Project a single layer of a moving flag","hits":[34645,36022],"page":398},
+{"c":6,"tag":"6.55","kind":"Lemma","a":34957,"b":34964,"cue":"Bound the error after reordering labels","hits":[34990],"page":402},
+{"c":7,"tag":"7.7","kind":"Proposition","a":36598,"b":36643,"cue":"Descend paired degrees to the shared quotients","hits":[36443,36647,37315,37326,37369,37474,37663,37976,38642,38693,39686,40116,41679,42747,42748,42782,43277,43293,43529,43559,43698],"page":421},
+{"c":7,"tag":"7.9","kind":"Proposition","a":37379,"b":37407,"cue":"Evaluate the calibrated minimum","hits":[41589,41748,42433,43485],"page":430},
+{"c":7,"tag":"7.12","kind":"Theorem","a":37496,"b":37572,"cue":"Obtain a nonnegative error for interpolation","hits":[2285,36281,36457,37581,37601,37620,37631,37700,37748,38037,38399,38600,39071,41592,42109,42434,42522,42534,42629,42637,42716,43009,43172,43186,43197,43209,43227,43249,43333,43495,43505,43669,43908],"page":432},
+{"c":7,"tag":"7.13","kind":"Lemma","a":37597,"b":37621,"cue":"Bound the last shear in a slot","hits":[2282,36268,43602],"page":433},
+{"c":7,"tag":"7.29","kind":"Theorem","a":39212,"b":39244,"cue":"Insert a point and control the new height","hits":[37409,39086,39262,39340,39911,41274,41306,41458,41618,41755,41778,41788,41835],"page":452},
+{"c":7,"tag":"7.32","kind":"Corollary","a":39283,"b":39303,"cue":"Compute the height after shifting a calibrated family","hits":[798,39088,41286,41578,41839,41862],"page":452},
+{"c":7,"tag":"7.51","kind":"Proposition","a":42697,"b":42721,"cue":"Pass from moment control to stability of the minimum","hits":[2288,37467,43541,43720,43738,43771],"page":491},
+{"c":7,"tag":"7.52","kind":"Proposition","a":43239,"b":43273,"cue":"Insert the local velocities in the defect inequality","hits":[2289],"page":497},
+{"c":8,"tag":"8.21","kind":"Theorem","a":44651,"b":44780,"cue":"Compute joint volumes and the determinant coefficient","hits":[44110,45820,45951,46282,46786,46936,47107,47507,48208,48391,48444,48564,48606,49526,49630,55136],"page":513},
+{"c":8,"tag":"8.26","kind":"Lemma","a":44872,"b":44910,"cue":"Read joint scores from intersections of flags","hits":[45071,50160,50192,50263],"page":516},
+{"c":8,"tag":"8.32","kind":"Lemma","a":45142,"b":45157,"cue":"Represent regular graphs by maps between cuts","hits":[49262,51232,51236,52214,52229],"page":519},
+{"c":8,"tag":"8.36","kind":"Lemma","a":45288,"b":45315,"cue":"Pass degree identities through products and relaxation","hits":[48336,48365,48597,49233,49246,49283,49316,49320,49496,49516],"page":521},
+{"c":8,"tag":"8.38","kind":"Lemma","a":45601,"b":45623,"cue":"Change conditions at a single vertex","hits":[46047,46214],"page":525},
+{"c":8,"tag":"8.39","kind":"Proposition","a":45802,"b":45823,"cue":"Evaluate the volume one section at a time","hits":[46256,46604,46886,47439,47911],"page":527},
+{"c":8,"tag":"8.42","kind":"Lemma","a":46315,"b":46332,"cue":"Measure the effect of projecting to one layer","hits":[46454,46708,47086,47156,47164,47190,47551],"page":534},
+{"c":8,"tag":"8.43","kind":"Lemma","a":46414,"b":46429,"cue":"Compare volumes at changed widths","hits":[],"page":535},
+{"c":8,"tag":"8.45","kind":"Lemma","a":46673,"b":46697,"cue":"Bound two effects of projecting before taking differences","hits":[46955,47421,47937],"page":538},
+{"c":8,"tag":"8.46","kind":"Proposition","a":46782,"b":46795,"cue":"Define the limiting centered volume","hits":[47001,47359],"page":539},
+{"c":8,"tag":"8.47","kind":"Proposition","a":46936,"b":46937,"cue":"Identify the derivative by letting a width grow","hits":[47368,47378,47831,48202,48587],"page":541},
+{"c":8,"tag":"8.48","kind":"Lemma","a":47115,"b":47119,"cue":"Relate the integral to a Hermitian perturbation","hits":[47451],"page":543},
+{"c":8,"tag":"8.49","kind":"Lemma","a":47859,"b":47868,"cue":"Adjoin repeated indices to compute a pivot","hits":[48026],"page":553},
+{"c":8,"tag":"8.50","kind":"Lemma","a":48013,"b":48020,"cue":"Control the probe error uniformly in the parameters","hits":[48117],"page":555},
+{"c":9,"tag":"9.6","kind":"Theorem","a":48275,"b":48347,"cue":"Turn volume variations into simultaneous degree tests","hits":[44143,48365,49614,49655,49657,49839,49868,49942,50086,50150,50158,50162,50243,50253,50275,50402,50452,50461,50475,50479,50566,50593,50614,50616,50618,50648,50655,50661,50679,50694,50700,50706,50718,50720,55136],"page":559},
+{"c":9,"tag":"9.12","kind":"Lemma","a":48422,"b":48431,"cue":"Identify threshold lengths for the auxiliary indices","hits":[48405,48484,48869,48877,48879,48985,48987,49093,49408,49567],"page":565},
+{"c":9,"tag":"9.14","kind":"Lemma","a":48479,"b":48480,"cue":"Track rank under changes in the data","hits":[48528,48543,48617,48625,48934],"page":567},
+{"c":9,"tag":"9.19","kind":"Lemma","a":48566,"b":48569,"cue":"Show the query costs negligible rank in fixed tests","hits":[48597,48615,48654,49157,49161,49246,49494],"page":570},
+{"c":9,"tag":"9.20","kind":"Proposition","a":48608,"b":48609,"cue":"Remove dependence on the query from the pressure","hits":[48728,48784,49248,49653,49717],"page":572},
+{"c":9,"tag":"9.22","kind":"Lemma","a":48660,"b":48669,"cue":"Identify the endpoints under a penalty","hits":[49248,49289,49318,49324,49352,49377,49383,49385,49653],"page":574},
+{"c":9,"tag":"9.26","kind":"Lemma","a":48765,"b":48770,"cue":"Bound losses accumulated in approximating a cut","hits":[48950,49048],"page":578},
+{"c":9,"tag":"9.28","kind":"Proposition","a":48936,"b":48943,"cue":"Relate derivatives to degrees for kernel tests","hits":[49016,49037,49467,49659],"page":582},
+{"c":9,"tag":"9.30","kind":"Proposition","a":49041,"b":49044,"cue":"Recover a Hermitian form from rank derivatives","hits":[49255,49271,49302,49698],"page":585},
+{"c":9,"tag":"9.31","kind":"Lemma","a":49138,"b":49146,"cue":"Choose representatives of projected cuts","hits":[49302,49308],"page":589},
+{"c":9,"tag":"9.35","kind":"Proposition","a":49266,"b":49267,"cue":"Keep the vertical optimization stable","hits":[49316],"page":594},
+{"c":9,"tag":"9.36","kind":"Lemma","a":49395,"b":49396,"cue":"Transfer the tests back to the original parameter","hits":[49771,49779],"page":600},
+{"c":9,"tag":"9.40","kind":"Proposition","a":49679,"b":49683,"cue":"Average the variation before taking its limit","hits":[49834,49846,49868],"page":610},
+{"c":10,"tag":"10.6","kind":"Lemma","a":49930,"b":49940,"cue":"Realize objects by interval diagrams","hits":[50118,50778,50829,50831,50837,53018,55160,55187,55331,55333,55345,55489,55493,55544,55548,55549,55551],"page":618},
+{"c":10,"tag":"10.8","kind":"Theorem","a":50015,"b":50022,"cue":"Evaluate elliptic families and their maps on the base","hits":[50068,50075,50953,50955,50963,51047,51049,51187,51351,52146,52227,53014,53024,55160,55185,55187,55247,55302],"page":621},
+{"c":10,"tag":"10.10","kind":"Lemma","a":50066,"b":50069,"cue":"Control degree and spread together","hits":[50150,51286,51290,52231,55210,55212,55245,55247,55264],"page":623},
+{"c":10,"tag":"10.14","kind":"Theorem","a":50127,"b":50148,"cue":"Produce a real basis of dimension four times the analytic rank","hits":[44201,49880,50086,50154,50928,52176,52997,53029,53042,53059,54630,54649,55136,55160,55162,55173,55179,55181,55284,55292],"page":625},
+{"c":10,"tag":"10.17","kind":"Lemma","a":50202,"b":50210,"cue":"Compare data on intervals of slopes","hits":[50509],"page":628},
+{"c":10,"tag":"10.20","kind":"Proposition","a":50338,"b":50357,"cue":"Relate visible cuts to vertical ones","hits":[50452,50537,50679,50685],"page":631},
+{"c":10,"tag":"10.21","kind":"Proposition","a":50452,"b":50459,"cue":"Correct the comparison by a small additive term","hits":[50542,50568,50685,50718],"page":635},
+{"c":10,"tag":"10.23","kind":"Lemma","a":50563,"b":50564,"cue":"Control the energy of the real data","hits":[50685],"page":639},
+{"c":10,"tag":"10.25","kind":"Lemma","a":50595,"b":50612,"cue":"Center the data for the permutation action","hits":[51365,51404,51410,51880,51885,51894,51905],"page":640},
+{"c":10,"tag":"10.28","kind":"Lemma","a":50730,"b":50735,"cue":"Compare expectations of positive parts","hits":[50839,50916,51396,51637,52735,53031],"page":645},
+{"c":10,"tag":"10.29","kind":"Lemma","a":50766,"b":50776,"cue":"Preserve simultaneous realization under finite operations","hits":[50866,50878,50890,50892,51359,51385,51398,53012],"page":647},
+{"c":10,"tag":"10.30","kind":"Lemma","a":50816,"b":50827,"cue":"Keep all required choices through one limit","hits":[50923,53014,53042],"page":649},
+{"c":10,"tag":"10.32","kind":"Proposition","a":50863,"b":50876,"cue":"Repeat the data and restrict the resulting family","hits":[50928,51299,51329,51353,51357,51361,51413,51419,52570,52735,53004,53006,53010],"page":651},
+{"c":10,"tag":"10.37","kind":"Theorem","a":51001,"b":51007,"cue":"Interpolate sections on the auxiliary elliptic curve","hits":[50930,51251,51318,51345,51349,52135,52171,52625],"page":656},
+{"c":10,"tag":"10.41","kind":"Lemma","a":51227,"b":51230,"cue":"Preserve exact sequences in degree coordinates","hits":[51329,51357,53010],"page":665},
+{"c":10,"tag":"10.43","kind":"Lemma","a":51249,"b":51252,"cue":"Lift from transverse tests to a family","hits":[51297,51325,51351,52206,52225,52233,52870],"page":667},
+{"c":10,"tag":"10.45","kind":"Proposition","a":51322,"b":51327,"cue":"Pass the graded data to the limit","hits":[52135,52174,52180,52360,52375,52570,52592,52811,52820,52830,52932,53004,53006],"page":670},
+{"c":10,"tag":"10.47","kind":"Lemma","a":51377,"b":51383,"cue":"Control variance on a regular filtration","hits":[52026,52028,52063,52119],"page":673},
+{"c":10,"tag":"10.49","kind":"Lemma","a":51446,"b":51453,"cue":"Calculate the degree of a constrained section","hits":[51538,51728,51844,51873,51907,51915,52104],"page":675},
+{"c":10,"tag":"10.52","kind":"Lemma","a":51520,"b":51521,"cue":"Read the limiting rank through random evaluations","hits":[51608,51627,51629,51724,52035,52039],"page":678},
+{"c":10,"tag":"10.53","kind":"Lemma","a":51619,"b":51625,"cue":"Impose conditions between nested endpoints","hits":[52127,52165],"page":682},
+{"c":10,"tag":"10.57","kind":"Lemma","a":51666,"b":51679,"cue":"Bound charges by a surface estimate","hits":[51795],"page":683},
+{"c":10,"tag":"10.59","kind":"Proposition","a":51780,"b":51785,"cue":"Combine two degrees in one system","hits":[51891,52013,52155],"page":686},
+{"c":10,"tag":"10.60","kind":"Lemma","a":51891,"b":51892,"cue":"Choose one filtration for both blocks","hits":[51970],"page":690},
+{"c":10,"tag":"10.61","kind":"Lemma","a":51974,"b":51987,"cue":"Refine two filtrations along a subsequence","hits":[52024,52072,52121],"page":693},
+{"c":10,"tag":"10.62","kind":"Lemma","a":52028,"b":52029,"cue":"Form products of the section conditions","hits":[52119],"page":695},
+{"c":10,"tag":"10.63","kind":"Lemma","a":52066,"b":52070,"cue":"Group letters and round the stopped tests","hits":[52129,52135,52169,52171],"page":696},
+{"c":10,"tag":"10.65","kind":"Lemma","a":52135,"b":52136,"cue":"Realize all the required section tests","hits":[52174,52426],"page":699},
+{"c":10,"tag":"10.69","kind":"Lemma","a":52216,"b":52223,"cue":"Twist invariant bundles by a line","hits":[52368,52410,52870],"page":702},
+{"c":10,"tag":"10.71","kind":"Lemma","a":52274,"b":52275,"cue":"Optimize the test on one column","hits":[52315,52323,52325,52408],"page":704},
+{"c":10,"tag":"10.72","kind":"Lemma","a":52308,"b":52313,"cue":"Separate the optimizers according to mass","hits":[52358,52377],"page":706},
+{"c":10,"tag":"10.75","kind":"Proposition","a":52401,"b":52406,"cue":"Identify the distribution of slopes on an event","hits":[52455,52590,52592,52874],"page":709},
+{"c":10,"tag":"10.76","kind":"Proposition","a":52440,"b":52441,"cue":"Cap the complex rank of a rank-one test at twice the analytic rank","hits":[52807],"page":710},
+{"c":10,"tag":"10.78","kind":"Proposition","a":52559,"b":52565,"cue":"Bound the second moment using a mixed term and a determinant","hits":[44177,52633,52724,52773,52892,52904],"page":714},
+{"c":10,"tag":"10.80","kind":"Lemma","a":52894,"b":52901,"cue":"Control the squared deviations of the Gram eigenvalues","hits":[1023,44177,52953],"page":725},
+{"c":11,"tag":"11.16","kind":"Theorem","a":53423,"b":53465,"cue":"Extend the family while respecting restriction maps","hits":[53504,53515,54626,54644,57905,57917,57930,57956,57961,57990,58063],"page":735},
+{"c":11,"tag":"11.22","kind":"Lemma","a":53766,"b":53781,"cue":"Track degrees along nested refinements","hits":[53958,54206,54224,54596],"page":740},
+{"c":12,"tag":"12.1","kind":"Theorem","a":54640,"b":54645,"cue":"Align four real marks on each quaternionic axis","hits":[1035,55132,55538,55560,55734,55888,57906,57918,58112],"page":756},
+{"c":12,"tag":"12.6","kind":"Theorem","a":54690,"b":54691,"cue":"Split compact group cocycles under the closure hypotheses","hits":[54651,54657,55094,55127,55158,55173],"page":758},
+{"c":12,"tag":"12.7","kind":"Lemma","a":54715,"b":54716,"cue":"Represent the limiting cocycle in diagrams","hits":[55089,55094,55098],"page":759},
+{"c":12,"tag":"12.12","kind":"Lemma","a":55140,"b":55141,"cue":"Approximate a cut by one visible to the construction","hits":[55166],"page":776},
+{"c":12,"tag":"12.15","kind":"Lemma","a":55240,"b":55243,"cue":"Identify slopes for repeated letters","hits":[55294,55310,55317],"page":780},
+{"c":12,"tag":"12.17","kind":"Lemma","a":55379,"b":55382,"cue":"Use the diagonal constraint to obtain semistability","hits":[55438,55478,55497,55534,55548],"page":785},
+{"c":12,"tag":"12.18","kind":"Lemma","a":55415,"b":55416,"cue":"Transfer the family between curves","hits":[55485,55489,55532,55534],"page":786},
+{"c":13,"tag":"13.6","kind":"Theorem","a":55886,"b":55998,"cue":"Control translations in multiple variables with common positions","hits":[1074,55616,57902,58491,58511,58556,60204,60241,60257,60298,60312,60346,61195,61223,61309,61336,61407,61944,61948],"page":796},
+{"c":13,"tag":"13.12","kind":"Theorem","a":56279,"b":56315,"cue":"Bound the price of moving the center","hits":[56002,56089,58021,58067,58164,58449],"page":801},
+{"c":13,"tag":"13.18","kind":"Theorem","a":56757,"b":56795,"cue":"Amplify constraints by multiplying pencil sections","hits":[56009,57659,57897,57903,58445],"page":807},
+{"c":14,"tag":"14.3","kind":"Theorem","a":58555,"b":58601,"cue":"Obtain both recurrence and a uniform Frobenius comparison","hits":[1089,55642,58884,61062,61209,61215,61365,61401,61416,61945],"page":828},
+{"c":14,"tag":"14.10","kind":"Lemma","a":58779,"b":58790,"cue":"Add a fresh factor and use convexity","hits":[60990,61037],"page":831},
+{"c":14,"tag":"14.12","kind":"Proposition","a":58913,"b":58952,"cue":"Select a cut separating the two conditions","hits":[58615,59393,60132,60244,60474,60903,61034,61046,61070,61145],"page":833},
+{"c":14,"tag":"14.13","kind":"Corollary","a":59377,"b":59382,"cue":"Bound the effect of an infrequent shift","hits":[60477,61016],"page":838},
+{"c":14,"tag":"14.16","kind":"Lemma","a":59530,"b":59542,"cue":"Impose a cut along a string of registers","hits":[58630,59784,59892,59917,60291,61215,61309],"page":840},
+{"c":14,"tag":"14.19","kind":"Lemma","a":59586,"b":59598,"cue":"Analyze equality for constraints on substrings","hits":[58631,59879,59882,59907,61215],"page":841},
+{"c":14,"tag":"14.21","kind":"Proposition","a":59937,"b":59966,"cue":"Lift a translated constraint to a comparison flag","hits":[60260,60386,60402],"page":845},
+{"c":14,"tag":"14.23","kind":"Proposition","a":60174,"b":60194,"cue":"Compare multiple shifts on one set of data","hits":[58621,60384,60516,60528,60944,60989,61211],"page":849},
+{"c":14,"tag":"14.24","kind":"Lemma","a":60541,"b":60573,"cue":"Force a collision between the two actions","hits":[60686,60695,60914,60947,60980],"page":854},
+{"c":14,"tag":"14.26","kind":"Theorem","a":60700,"b":60724,"cue":"Find a close pair in every register using the companion packing theorem","hits":[],"page":856},
+{"c":14,"tag":"14.27","kind":"Proposition","a":60901,"b":60910,"cue":"Find a nonzero combination of shifts of vanishing cost","hits":[61056],"page":859},
+{"c":14,"tag":"14.29","kind":"Lemma","a":61080,"b":61086,"cue":"Detect the relevant condition by interpolation","hits":[58626,61139],"page":861},
+{"c":14,"tag":"14.30","kind":"Lemma","a":61237,"b":61241,"cue":"Replace one slot along a local interval","hits":[61273,61277,61287,61350,61391],"page":866},
+{"c":14,"tag":"14.31","kind":"Lemma","a":61320,"b":61327,"cue":"Obtain a single subspace at the chosen threshold","hits":[61372,61387],"page":870},
+{"c":15,"tag":"15.1","kind":"Theorem","a":61418,"b":61424,"cue":"Combine local returns, comparison and a Gram bound to extract points","hits":[1161,55678,61920,61943,61955],"page":873},
+{"c":15,"tag":"15.5","kind":"Lemma","a":61474,"b":61477,"cue":"Recognize jet packets by two kernels","hits":[61501,61603,61782,61784,61797,61860],"page":875},
+{"c":15,"tag":"15.9","kind":"Lemma","a":61548,"b":61557,"cue":"Control how diagonal shortening changes a slope cutoff","hits":[61589,61601,61638],"page":877},
+{"c":15,"tag":"15.10","kind":"Lemma","a":61582,"b":61587,"cue":"Upgrade a tiny return to positive rank fraction at large width","hits":[61632,61636,61653],"page":879},
+{"c":15,"tag":"15.11","kind":"Lemma","a":61625,"b":61627,"cue":"Align a sequence of large widths with fixed ones","hits":[61653,61664,61926],"page":880},
+{"c":15,"tag":"15.12","kind":"Lemma","a":61655,"b":61661,"cue":"Force most of the reduced length into a prime-field kernel","hits":[1108,55667,61737,61761,61791,61799],"page":881},
+{"c":15,"tag":"15.13","kind":"Lemma","a":61707,"b":61719,"cue":"Impose several prime conditions on a single choice","hits":[61737],"page":882},
+{"c":15,"tag":"15.14","kind":"Lemma","a":61729,"b":61734,"cue":"Pin the support to one algebraic point","hits":[1128,61793],"page":883},
+{"c":15,"tag":"15.15","kind":"Lemma","a":61793,"b":61794,"cue":"Force both coordinates to be rational by counting ideals","hits":[1139],"page":884},
+{"c":15,"tag":"15.16","kind":"Lemma","a":61873,"b":61889,"cue":"Factor the map for a putative relation with bounded cost","hits":[],"page":887},
+{"c":16,"tag":"16.1","kind":"Corollary","a":61980,"b":61989,"cue":"Express the rank by a weighted prime-power count","hits":[328],"page":889},
+{"c":16,"tag":"16.3","kind":"Corollary","a":62006,"b":62016,"cue":"Read a sign component through a quadratic twist","hits":[62051,62066],"page":889},
+{"c":16,"tag":"16.5","kind":"Corollary","a":62050,"b":62061,"cue":"Transfer the equality to Selmer coranks","hits":[],"page":890},
+{"c":16,"tag":"16.7","kind":"Corollary","a":62078,"b":62084,"cue":"Apply the theorem to the congruent number test","hits":[],"page":891},
+{"c":16,"tag":"16.9","kind":"Corollary","a":62128,"b":62130,"cue":"Obtain a terminating search for generators modulo torsion","hits":[],"page":892}], titles=["", "Two inequalities", "Mean score", "One array of gains", "Translations", "Common sections", "Motion at a prime", "The upper bound", "Joint volume", "First and second variations", "A real basis", "Compatible extensions", "Quaternionic alignment", "Several translations", "Returns and local tests", "Extraction", "Applications"], base="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex";
+const el=id=>document.getElementById(id), form=el("filters");
+titles.forEach((x,i)=>{if(i)el("ch").add(new Option(i+" · "+x,i))});
+function link(a,b,t){return '<a target="_blank" rel="noopener" href="'+base+'#L'+a+(a===b?'':'-L'+b)+'">'+t+'</a>'}
+function render(){
+ const q=el("q").value.trim().toLowerCase(),c=el("ch").value,k=el("kind").value;
+ const list=data.filter(r=>(!c||r.c===+c)&&(!k||r.kind===k)&&
+ (/^[0-9]+[.][0-9]+$/.test(q)?q===r.tag:(r.kind+' '+r.tag+' '+r.cue+' '+titles[r.c]).toLowerCase().includes(q)));
+ el("total").textContent=list.length+' of '+data.length+' results';
+ let prev=0;
+ el("rows").innerHTML=list.map(r=>{
+ const head=prev===r.c?'':'<h2>'+r.c+' · '+titles[r.c]+'</h2>';prev=r.c;
+ const hits=r.hits.map(i=>link(i,i,'L'+i)).join(' ');
+ return head+'<article>'+link(r.a,r.b,r.kind+' '+r.tag)+'<div>'+r.cue+' &nbsp;<a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page='+r.page+'">p. '+r.page+'</a></div><details><summary>Lines '+r.a+'–'+r.b+' · References ('+r.hits.length+')</summary>'+(hits||'No explicit references located.')+'</details></article>'
+ }).join('')||'<p>Try a different number or clear the filters.</p>'
+}
+form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('reset',e=>{e.preventDefault();for(const key of ['q','ch','kind'])el(key).value='';render()});render()
+</script></html>
