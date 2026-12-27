@@ -18,7 +18,9 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## Graduate proof studies
 
-**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [50-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [17 Lean proofs](lean/Deep.lean) · [Worked examination](textbook/deep/Problems.md)
+**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [68-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [Deep.lean](lean/Deep.lean) · [Motion.lean](lean/Motion.lean) · [Worked examination](textbook/deep/Problems.md)
+
+**[Chapter 8 · Moving tensors and reading coefficients](textbook/deep/Motion.md)** develops the exterior-algebra proof of joint convexity and the weighted Gauss extension. Five solved problems and 22 Lean theorems accompany the chapter.
 
 When does averaging cut ranks fail by an unbounded amount? How can one probability law work for every tensor? Start with [the cut obstruction](textbook/deep/Restrictions.md) and [simultaneous comparison](textbook/deep/TwoErrors.md). For the arithmetic route, [compute three ranks from one cubic field](textbook/deep/Descent.md) and work through [the leading coefficient calculation](textbook/deep/Calibration.md). The [source guide](textbook/deep/Sources.md) distinguishes proved steps from research inputs.
 

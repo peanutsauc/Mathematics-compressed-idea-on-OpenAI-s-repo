@@ -1,12 +1,14 @@
 """Reproduce the finite checks in Proofs. Run with Python 3.10+."""
 from fractions import Fraction as Q
 from itertools import product
-from math import gcd, isqrt
+from math import comb, gcd, isqrt
+import envelopes
 from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
 LEAN = (HERE.parents[1] / "lean" / "Deep.lean").read_text(encoding="utf8")
+MOTION = (HERE.parents[1] / "lean" / "Motion.lean").read_text(encoding="utf8")
 
 
 def check(ok, name):
@@ -114,6 +116,57 @@ def descent():
     print("Cubic field, witnesses, lifting through 2^81 and local counts passed.")
 
 
+def motion():
+    # Independent finite calculation of D_j L_i + L_i D_j on basis masks.
+    def act(mask, i, insert):
+        bit = 1 << i
+        if bool(mask & bit) == insert:
+            return 0, mask
+        sign = (-1)**((mask & (bit-1)).bit_count())
+        return sign, mask ^ bit
+
+    cases = 0
+    for q in range(1, 9):
+        for mask, i, j in product(range(1 << q), range(q), range(q)):
+            a, u = act(mask, i, True)
+            b, v = act(u, j, False)
+            c, w = act(mask, j, False)
+            d, z = act(w, i, True)
+            for out in {mask, v, z}:
+                check(a*b*(v == out) + c*d*(z == out) == (i == j and out == mask),
+                      "exterior identity")
+            cases += 1
+    # Check adjacent binomial ratios at both endpoints and at rational z.
+    levels = 0
+    for q in range(2, 61):
+        for k in range(4, 4*q + 1):
+            z = Q(k, 4)
+            l = max(1, int(q/(1+z)))
+            for degree, target in ((l, z), (q-l, 1/z)):
+                r = comb(q, degree)
+                plus = Q(comb(q, degree+1), r)
+                minus = Q(comb(q, degree-1), r)
+                check(target/8 <= plus <= 8*target, "upper wire")
+                check(1/(8*target) <= minus <= 8/target, "lower wire")
+                levels += 1
+    # t = ln(a/b). Remove logarithms and multiply all terms by b**n.
+    samples = 0
+    for n, a, b in product(range(1, 65), range(1, 13), range(1, 13)):
+        terms = [comb(n, k)*a**(n-k)*b**k for k in range(n+1)]
+        total = (a+b)**n
+        peak = max(terms)
+        check(sum(terms) == total and peak <= total <= (n+1)*peak,
+              "coefficient bound")
+        k, rem = divmod((n+1)*b, a+b)
+        expected = [k] if rem else [k-1, k]
+        check([j for j, val in enumerate(terms) if val == peak] == expected,
+              "maximizing exponents")
+        samples += 1
+    check((HERE/"Coefficient-envelopes.svg").read_text(encoding="utf8") == envelopes.svg(),
+          "Figure 8.1 differs from plotted data")
+    print(f"Exterior signs {cases} cases. Wire rounding {levels}. Binomial modes {samples}.")
+
+
 def sources():
     for f in HERE.glob("*.md"):
         text=f.read_text(encoding="utf8")
@@ -126,14 +179,16 @@ def sources():
             check(path.is_file(), url)
             if fragment and file.endswith(".lean"):
                 first,_,last=fragment.lstrip("L").partition("-L")
-                block=LEAN.splitlines()[int(first)-1:int(last or first)]
+                block=path.read_text(encoding="utf8").splitlines()[int(first)-1:int(last or first)]
                 check(any(line.startswith("theorem ") for line in block), url)
         for code in re.findall(r"^```lean\n(.*?)\n```$",text,re.S|re.M):
-            check(code in LEAN, "Lean listing drift in "+f.name)
+            source = MOTION if f.name == "Motion.md" else LEAN
+            check(code in source, "Lean listing drift in "+f.name)
     print("Source paths and Lean listings checked.")
 
 
 if __name__=="__main__":
     row_bounds()
     descent()
+    motion()
     sources()

@@ -8,7 +8,7 @@ The course follows selected arguments in the [December 2026 manuscripts](https:/
 
 ## From the seminar to full proofs
 
-Use this seminar as a roadmap. The next book, **[Tensor Geometry and Strong BSD](deep/README.md)**, expands selected steps into 50 pages of proofs and worked problems. Begin with [the tensor restriction semiring](deep/Restrictions.md) or [the conductor-389 descent](deep/Descent.md). The [new Lean module](../lean/Deep.lean) includes a theorem giving one exact arithmetic progression for a finite family of samples under explicit local and convergence assumptions. See the [source guide](deep/Sources.md) for the unresolved dependencies of this exposition.
+Use this seminar as a roadmap. The next book, **[Tensor Geometry and Strong BSD](deep/README.md)**, expands selected steps into 68 pages of proofs and worked problems. Begin with [the tensor restriction semiring](deep/Restrictions.md) or [the conductor-389 descent](deep/Descent.md). Follow [Moving tensors and reading coefficients](deep/Motion.md) for joint convexity and the [Lean proof of the exterior identity](../lean/Motion.lean#L102-L108). The [sampling module](../lean/Deep.lean) includes a theorem giving one exact arithmetic progression for a finite family of samples under explicit local and convergence assumptions. See the [source guide](deep/Sources.md) for the unresolved dependencies of this exposition.
 
 ## Begin with a five-minute problem
 

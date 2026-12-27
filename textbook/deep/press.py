@@ -12,13 +12,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import build as seminar
 import verify
+import envelopes
 
 seminar.SYMBOLS.update({"≥": r"\ge", "∨": r"\vee", "▸": r"\blacktriangleright"})
 
 FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
-         "Problems", "Sources"]
+         "Problems", "Sources", "Motion"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
-         "Calibration", "Proof workshop", "Source guide"]
+         "Calibration", "Proof workshop", "Source guide", "Joint motion"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -78,11 +79,10 @@ def render():
 \renewcommand{\running}{Reading paths}
 {\sffamily\bfseries\fontsize{29}{33}\selectfont Two routes through the proofs\par}
 \medskip
-The first route leads from cut ranks to a common law over all number
-fields and back to a sharp matrix inequality. The second reconstructs the rank calculation and
-the conditional leading-term argument for the curve of conductor 389.
-Start at Chapter 4 for the arithmetic example, or Chapter 3 for the analytic
-argument. Chapter 5 brings them together.\par\medskip"""]
+Read Chapters 1, 2 and 8 for the tensor route, from cut ranks to joint
+convexity and coefficient extraction. For the elliptic route, begin with
+the three ranks of Chapter 4 and the analytic argument of Chapter 3.
+Chapter 5 brings them together at the curve of conductor 389.\par\medskip"""]
     descriptions=[
         "Restriction maps, compactness, transport and a divergence identity.",
         "Two errors, the height inequality and simultaneous local laws.",
@@ -90,7 +90,8 @@ argument. Chapter 5 brings them together.\par\medskip"""]
         "A complete calculation of three 2-Selmer groups using one cubic field.",
         "Two calibrations and the remaining volume comparison.",
         "Exercises, worked solutions and annotated extracts from the Lean file.",
-        "Source locations, imported inputs and the limits of the formalization."]
+        "Source locations and imported inputs for Chapters 1 through 6.",
+        "Joint convexity, first-order loss and the weighted Gauss extension."]
     chapters = [(HERE/(f+".md")).read_text(encoding="utf8").splitlines() for f in FILES]
     for i,ls in enumerate(chapters):
         title=ls[0].split(". ",1)[1]
@@ -102,7 +103,7 @@ course in number fields and elliptic curves. The more specialized prerequisites
 are listed where used.\par
 \lead{Proof conventions.} A labeled input is assumed at the stated step.
 A calculation in the text proves the result in its stated setting.
-Lean checks the precise statements in the accompanying module.
+Lean checks the precise statements in the accompanying modules.
 The cover shows vertical lines under the Cayley transform and the images of
 positive integer samples.""")
     for i,ls in enumerate(chapters):
@@ -127,6 +128,8 @@ positive integer samples.""")
             elif line=="```math":
                 mode="math"
                 part.append(r"\[")
+            elif line.endswith("](Coefficient-envelopes.svg)"):
+                part.append(r"\par\medskip\noindent\includegraphics[width=\linewidth]{envelopes.pdf}\par")
             elif line.startswith("## "):
                 num,heading=line[3:].split(" ",1)
                 part.append(r"\par\penalty-150\vspace{5pt}\pdfbookmark[2]{"+num+" "+heading+
@@ -146,6 +149,7 @@ if __name__=="__main__":
     with TemporaryDirectory() as temp:
         directory=Path(temp)
         cover(directory/"cover.pdf")
+        envelopes.pdf(directory/"envelopes.pdf")
         (directory/"text.tex").write_text(render(),encoding="utf8")
         subprocess.run(["tectonic","--keep-logs","text.tex"],cwd=directory,check=True)
         shutil.copyfile(directory/"text.pdf",dest)
