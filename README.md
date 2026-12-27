@@ -16,6 +16,12 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## Graduate seminar
+
+**[Tensor Geometry and Arithmetic Cohomology](textbook/README.md)** · [Read online](textbook/Book.md) · [PDF](textbook/Tensor-Geometry-and-Arithmetic-Cohomology.pdf)
+
+Eight seminars connect arithmetic tensor geometry to the BSD rank and leading coefficient arguments. Each chapter combines a worked example, a proof and a test of its hypotheses. The [instructor guide](textbook/Instructor.md) includes oral questions and a practice generator for human and AI readers.
+
 ## Research notes
 
 | Question | Reading path |
