@@ -1,7 +1,11 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas"]
+defaultTargets = ["Ideas", "Seminar"]
 
 [[lean_lib]]
 name = "Ideas"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Seminar"
 srcDir = "lean"

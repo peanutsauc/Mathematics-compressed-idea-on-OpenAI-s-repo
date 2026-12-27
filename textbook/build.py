@@ -56,8 +56,8 @@ def cover(path):
         color(sun)
         c.circle(*p,4,fill=1,stroke=0)
     line((53,107),(559,107),"#427077",0.6)
-    label(53,76,"EIGHT SEMINARS     /     PROOFS AND PROBLEMS",10,"Helvetica-Bold",paper)
-    label(53,53,"Independent reading notes with a companion for AI evaluation",10,"Helvetica",sea)
+    label(53,76,"EIGHT SEMINARS     /     PROOFS IN LEAN 4",10,"Helvetica-Bold",paper)
+    label(53,53,"24 Lean lessons with worked examples and an oral examination",10,"Helvetica",sea)
     label(475,76,"DEC  2026",10,"Helvetica-Bold",paper)
     c.showPage()
     c.save()
@@ -76,7 +76,8 @@ HEADER = r"""
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \pagestyle{fancy}\fancyhf{}
 \newcommand{\running}{}
-\newcommand{\numsec}{}
+\newcommand{\paired}{}
+\fancyfoot[C]{\small\sffamily\paired}
 \fancyhead[L]{\sffamily\small\color{muted}Tensor Geometry and Arithmetic Cohomology}
 \fancyhead[R]{\sffamily\small\color{jade}\running}
 \fancyfoot[L]{\sffamily\small\hyperlink{p0.2}{Seminar map}\quad\color{pale}/\quad\hyperlink{pR.1}{Sources}}
@@ -113,7 +114,8 @@ def inline(s):
             if link.startswith("#p"):
                 link=link[1:]
             elif not link.startswith("https:"):
-                link="https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/textbook/"+link
+                root="https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
+                link=root+link[3:] if link.startswith("../") else root+"textbook/"+link
             return prefix+link.replace("#",r"\#")+"}{"+inline(label)+"}"
         if t.startswith("`"):
             return r"\texttt{"+inline(t[1:-1])+"}"
@@ -192,11 +194,54 @@ FIGURES = {
 """
 }
 
+
+# Display the same Unicode tokens as the runnable source. Use mathematical
+# glyphs where Latin Modern Mono has no corresponding Unicode character.
+SYMBOLS = dict(zip("→¬∃∀⟨⟩∈∣≤·∧↔×←≠↑",
+    r"\to \neg \exists \forall \langle \rangle \in \mid \le \cdot \wedge \leftrightarrow \times \leftarrow \ne \uparrow".split()))
+
+
+def listing(lines):
+    def char(c):
+        if c in SYMBOLS:
+            return r"\ensuremath{" + SYMBOLS[c] + "}"
+        if c in "_{}%&#$":
+            return "\\" + c
+        if c == "^":
+            return r"\textasciicircum{}"
+        if c == " ":
+            return r"\ "
+        return c
+
+    def typeset(s):
+        parts = re.split(r"(\b(?:theorem|def|example|by|have|intro|exact|induction|rw|simp|grind|omega|decide)\b)", s)
+        return "".join(r"{\color{jade}\bfseries " + t + "}" if i % 2 else
+                       "".join(char(c) for c in t) for i,t in enumerate(parts))
+
+    code = [r"\par\begingroup\setlength{\fboxsep}{8pt}\noindent",
+            r"\colorbox{jade!5}{\vbox{\hsize=\dimexpr\linewidth-16pt\relax",
+            r"\ttfamily\fontsize{11.0}{13.0}\selectfont\color{ink}"]
+    for line in lines:
+        code.append(r"\hbox to \hsize{\strut " + typeset(line) + r"\hfil}" if line else r"\vskip4pt")
+    return "\n".join(code + [r"}}\endgroup\par"])
+
+
 def convert(text):
     result=[HEADER]
     mathmode=False
+    listing_lines = None
     num = None
     for line in text.splitlines():
+        if listing_lines is not None:
+            if line == "```":
+                result.append(listing(listing_lines))
+                listing_lines = None
+            else:
+                listing_lines.append(line)
+            continue
+        if line == "```lean":
+            listing_lines = []
+            continue
         if line.startswith("# ") or line.startswith("<!--"):
             continue
         if line=="```math":
@@ -212,11 +257,21 @@ def convert(text):
             k=num.split(".")[0]
             family=TITLES[int(k)] if k.isnumeric() else {"E":"Oral examination","K":"Solutions","R":"Source guide"}[k]
             result.append(r"\unit{"+num+"}{"+family+"}{"+inline(title)+"}")
+            result.append(r"\fontsize{11.6}{15.3}\selectfont")
+            target = r"\hyperlink{pL"+num+r"}{Lean "+num+r"}" if k in "12345678" else ""
+            result.append(r"\renewcommand{\paired}{"+target+r"}")
             if num in FIGURES:
                 result.append(FIGURES[num])
         elif num == "0.2" and re.match(r"^\*\*[1-8]\.", line):
             _, label, rest = line.split("**", 2)
             result.append(r"\hyperlink{p"+label[0]+".1}{"+inline("**"+label+"**")+"}"+inline(rest))
+        elif line.startswith("### Lean "):
+            section, title = line[len("### Lean "):].split(" / ", 1)
+            if section != num:
+                raise ValueError(f"Lesson {num} has Lean section {section}")
+            result.append(r"\unit{L"+num+r"}{Lean 4  /  "+family+r"}{"+inline(title)+"}")
+            result.append(r"\renewcommand{\paired}{\hyperlink{p"+num+r"}{Section "+num+r"}}")
+            result.append(r"\fontsize{11.5}{14.9}\selectfont")
         elif line.startswith("### "):
             heading = inline(line[4:])
             if line.startswith("### Exercises "):
@@ -235,6 +290,7 @@ if __name__=="__main__":
     with TemporaryDirectory() as temp:
         path=Path(temp)
         cover(path/"cover.pdf")
+        subprocess.run([sys.executable, str(HERE/"sync_lean.py")], check=True)
         body=convert((HERE/"Book.md").read_text(encoding="utf8"))
         (path/"text.tex").write_text(body,encoding="utf8")
         subprocess.run(["tectonic","--keep-logs","text.tex"],cwd=path,check=True)

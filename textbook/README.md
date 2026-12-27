@@ -1,10 +1,10 @@
 # Tensor Geometry and Arithmetic Cohomology
 
-**[Read the textbook](Book.md)** · **[Tensor-Geometry-and-Arithmetic-Cohomology.pdf](Tensor-Geometry-and-Arithmetic-Cohomology.pdf)** · [Instructor guide](Instructor.md) · [Practice questions](questions.jsonl)
+**[Read the textbook](Book.md)** · **[Tensor-Geometry-and-Arithmetic-Cohomology.pdf](Tensor-Geometry-and-Arithmetic-Cohomology.pdf)** · [Lean proofs](../lean/Seminar.lean) · [Instructor guide](Instructor.md) · [Practice questions](questions.jsonl)
 
 Why should tensor geometry interest a number theorist? Two tests can each succeed in their own choice of coordinates. The arithmetic question may demand **one choice that works for both**. In this eight-meeting graduate seminar we learn how to detect that distinction, starting with a rank-one matrix and ending with a comparison of leading coefficients.
 
-The course follows selected arguments in the [December 2026 manuscripts](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15). It includes 24 exercises, an oral examination, solutions and links to the original proofs. Labels distinguish what the text proves, what a model illustrates and what a manuscript supplies. This is an independent AI-assisted reading course. The arrows between topics describe a teaching order. In particular the inverse problem in Chapter 3 is an optional exploration. The rank argument in Chapter 7 has its own inputs.
+The course follows selected arguments in the [December 2026 manuscripts](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15). It includes 24 mathematical exercises with solutions, 24 additional Lean challenges, an oral examination and links to the original proofs. Labels distinguish what the text proves, what a model illustrates and what a manuscript supplies. This is an independent AI-assisted reading course. The arrows between topics describe a teaching order. In particular the inverse problem in Chapter 3 is an optional exploration. The rank argument in Chapter 7 has its own inputs.
 
 ## Begin with a five-minute problem
 
@@ -18,16 +18,55 @@ A first course in linear algebra and analysis suffices for the opening examples.
 
 | Seminar | Pages | What you should be able to do after it |
 | --- | --- | --- |
-| [1 · Placed tensors](Book.md#11-a-linear-map-at-each-site) | 5–7 | Derive the planar width formula and show why two cut ranks can misprice a sum. |
-| [2 · Height](Book.md#21-how-much-rank-survives-at-a-prime) | 8–10 | Compare finite losses with a Euclidean norm using maximal minors. |
-| [3 · Simultaneous measurements](Book.md#31-isolating-one-place-by-subtraction) | 11–13 | Recover a mixed moment and disprove a claim based on diagonal probes. |
-| [4 · Arithmetic sections](Book.md#41-when-two-ranks-are-not-enough) | 14–16 | Compute a joint vanishing condition and distinguish length from Euler characteristic. |
-| [5 · Spectral lengths](Book.md#51-from-a-seam-to-an-energy) | 17–19 | Extract a frequency and identify the precise role of the forest hypothesis. |
-| [6 · Comparison](Book.md#61-the-shape-of-a-comparison) | 20–22 | Track a missing inverse through a cone and a change of regulator. |
-| [7 · BSD rank](Book.md#71-two-inequalities-with-different-inputs) | 23–25 | Prove the moment bound and name the remaining arithmetic input for rationality. |
-| [8 · BSD leading term](Book.md#81-a-number-left-after-cancellation) | 26–28 | Separate order, magnitude and phase in a local analytic argument. |
+| [1 · Placed tensors](Book.md#11-a-linear-map-at-each-site) | 5–10 | Derive the planar width formula and show why two cut ranks can misprice a sum. |
+| [2 · Height](Book.md#21-how-much-rank-survives-at-a-prime) | 11–16 | Compare finite losses with a Euclidean norm using maximal minors. |
+| [3 · Simultaneous measurements](Book.md#31-isolating-one-place-by-subtraction) | 17–22 | Recover a mixed moment and disprove a claim based on diagonal probes. |
+| [4 · Arithmetic sections](Book.md#41-when-two-ranks-are-not-enough) | 23–28 | Compute a joint vanishing condition and distinguish length from Euler characteristic. |
+| [5 · Spectral lengths](Book.md#51-from-a-seam-to-an-energy) | 29–34 | Extract a frequency and identify the precise role of the forest hypothesis. |
+| [6 · Comparison](Book.md#61-the-shape-of-a-comparison) | 35–40 | Track a missing inverse through a cone and a change of regulator. |
+| [7 · BSD rank](Book.md#71-two-inequalities-with-different-inputs) | 41–46 | Prove the moment bound and name the remaining arithmetic input for rationality. |
+| [8 · BSD leading term](Book.md#81-a-number-left-after-cancellation) | 47–52 | Separate order, magnitude and phase in a local analytic argument. |
 
-Begin with the [study protocol](Book.md#03-a-protocol-for-human-and-ai-readers). In the PDF the seminar titles on page 3 jump to the chapters and each exercise heading opens its solutions. Finish with the [oral examination](Book.md#e1-oral-examination) on page 29 before reading pages 30–38. The [source guide](Book.md#r1-reading-the-sources) on pages 39–40 decodes the paper numbers. For a deeper study of rank, consult the [dependency atlas](../preprints/bsd/atlas.html) alongside [the proof guide](../preprints/bsd/roadmap.md).
+Begin with the [study protocol](Book.md#03-a-protocol-for-human-and-ai-readers). In the PDF the seminar titles on page 3 jump to the chapters and each exercise heading opens its solutions. Finish with the [oral examination](Book.md#e1-oral-examination) on page 53 before reading pages 54–62. The [source guide](Book.md#r1-reading-the-sources) on pages 63–64 decodes the paper numbers. For a deeper study of rank, consult the [dependency atlas](../preprints/bsd/atlas.html) alongside [the proof guide](../preprints/bsd/roadmap.md).
+
+## Studying the Lean proofs
+
+The 64-page edition pairs every mathematical lesson with a page marked L. In the PDF the center link in the footer switches between the two. In Markdown, scroll to the Lean block directly after the source readings. Each block has a definition, theorem, worked example, proof walkthrough and a short challenge. The source link opens the exact lines in [Seminar.lean](../lean/Seminar.lean).
+
+Start with Section 1.3. Predict the gap when two rows of roots are proportional. Read the statement of `gapSquare` and cover the proof. Expand the definition on paper, then in Lean. Finally, change the four numbers in the example. A new example that compiles tests your prediction. A theorem with variables explains when it holds.
+
+| Chapter | Section 1 | Section 2 | Section 3 |
+| --- | --- | --- | --- |
+| 1 | [`outerMinor`](Book.md#11-a-linear-map-at-each-site) | [`projectedWalk`](Book.md#12-why-the-plane-gives-half-a-perimeter) | [`gapSquare`](Book.md#13-a-sum-detects-a-bad-substitution) |
+| 2 | [`deeper`](Book.md#21-how-much-rank-survives-at-a-prime) | [`minorFloor`](Book.md#22-the-height-left-after-paying-for-rank) | [`noCommonMix`](Book.md#23-one-law-must-work-for-every-input) |
+| 3 | [`isolate`](Book.md#31-isolating-one-place-by-subtraction) | [`swapMoment`](Book.md#32-recovering-a-joint-distribution) | [`varianceGap`](Book.md#33-information-in-the-curvature) |
+| 4 | [`jointZero`](Book.md#41-when-two-ranks-are-not-enough) | [`jetCover`](Book.md#42-vanishing-in-two-directions) | [`euler`](Book.md#43-euler-characteristics-and-obstructions) |
+| 5 | [`readEnergy`](Book.md#51-from-a-seam-to-an-energy) | [`recoverOne`](Book.md#52-recovering-a-frequency-by-translation) | [`cycleTerm`](Book.md#53-a-forest-is-a-mathematical-hypothesis) |
+| 6 | [`transport`](Book.md#61-the-shape-of-a-comparison) | [`coneZero`](Book.md#62-the-product-formula-with-an-error-term) | [`shear`](Book.md#63-a-height-inside-a-period-matrix) |
+| 7 | [`rankUpper`](Book.md#71-two-inequalities-with-different-inputs) | [`tailCost` + `finiteTail`](Book.md#72-when-a-moment-estimate-forces-a-basis) | [`degreeOne`](Book.md#73-the-gap-between-real-directions-and-points) |
+| 8 | [`calibrate`](Book.md#81-a-number-left-after-cancellation) | [`descend`](Book.md#82-why-relative-measurements-leave-a-constant) | [`positiveUnit`](Book.md#83-choosing-the-positive-branch) |
+
+Each link takes you to the corresponding lesson. These 25 named lemmas and 24 worked examples use Lean 4.24.0 and its standard library. Some prove general algebraic or combinatorial facts. Others check a finite model or a deduction under explicit hypotheses. For instance, `readEnergy` assumes a Riemann–Roch equation and a vanishing implication. The theorem does not construct arithmetic cohomology.
+
+### How to check a lesson
+
+Copy a single fenced Lean block into a fresh file with `import Std` at the top. All the blocks are self-contained. To verify the entire set from the repository root, use the pinned Lean toolchain and run the following commands.
+
+```sh
+lake build
+lake env lean -DwarningAsError=true lean/Seminar.lean
+python textbook/sync_lean.py
+```
+
+The default build includes both `Ideas` and `Seminar`. The Python check compares every code block and link against the compiled source. After editing the blocks in [Book.md](Book.md), run `python textbook/sync_lean.py --write` to regenerate the Lean file and refresh line numbers. Rebuild and rerun the check. Edits made only to the generated file will be overwritten.
+
+### Reading a Lean statement
+
+- `def` names an object. `unfold` exposes its defining expression.
+- `theorem` gives a reusable statement. Arguments before the final colon are parameters and hypotheses. Read the result to its right before opening the proof.
+- `example` checks a particular claim without giving it a reusable name. `decide` evaluates a decidable proposition when Lean can compute it.
+- `rw [h]` uses an equality or logical equivalence. `rw [← h]` reverses the direction.
+- `omega` handles linear arithmetic on natural numbers and integers. `grind` can also solve the polynomial identities in these lessons. Neither tactic imports the analytic hypotheses of the papers.
 
 ## Teaching an AI reader
 

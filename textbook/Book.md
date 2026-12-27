@@ -50,7 +50,7 @@ Read one chapter per meeting. Spend the first twenty minutes deriving the openin
 
 ### Working with the back matter
 
-Exercises A, B and C end each chapter. A checks computation, B tests a proof and C requires a transfer or a counterexample. Work through the examination before reading the solutions. The source guide pairs paper numbers with titles. The reading links point to specific lines of the pinned TeX. The companion practice program generates new data without displaying its key.
+Exercises A, B and C end each chapter. A checks computation, B tests a proof and C requires a transfer or a counterexample. Work through the examination before reading the solutions. The source guide pairs paper numbers with titles. The reading links point to specific lines of the pinned TeX. Each lesson has a Lean page. Use the linked source or copy the block below `import Std` in a fresh Lean 4.24 file. The practice program generates new data without displaying its key.
 
 ## 0.3 A protocol for human and AI readers
 
@@ -95,6 +95,36 @@ Every participating site sees the same label. Independent labels combine by tens
 
 > **Reading**  [Placed maps, blocks and the contraction test · 135–154](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L135-L154)
 
+### Lean 1.1 / A minor obstructs a pairing
+
+**Definition.** A **separable** coefficient table has the form $`M_{ij}=a_i b_j`$. Each side chooses one scalar for each of its labels. A two-by-two minor compares the products along the two diagonals of a subtable.
+
+**Theorem and proof.** Every two-by-two minor of a separable table vanishes. Indeed, $`a_0b_0a_1b_1`$ and $`a_0b_1a_1b_0`$ are the same four factors in different orders. This gives a quick obstruction without solving for any of them.
+
+**Worked example.** The identity table gives diagonal products $`1`$ and $`0`$. It would implement the equality test on two labels. Separate linear maps to scalars cannot implement it. Joining the sites allows an arbitrary linear functional on the product space, including this test.
+
+```lean
+def outer (a b : Bool → Int) (i j : Bool) := a i * b j
+
+theorem outerMinor (a b : Bool → Int) :
+    outer a b false false * outer a b true true =
+    outer a b false true * outer a b true false := by
+  unfold outer
+  grind
+
+example : ¬ ∃ a b, ∀ i j,
+    outer a b i j = if i = j then 1 else 0 := by
+  rintro ⟨a, b, h⟩
+  have eq := outerMinor a b
+  simp [h] at eq
+```
+
+**Reading the proof.** `Bool` supplies two labels. `unfold` exposes the products, then `grind` checks the polynomial identity over integers. In the example `rintro` assumes a factorization. Rewriting its four entries turns the identity into a contradiction. The same paper proof works over any field.
+
+**Try it.** Keep the second diagonal entry equal to one and change the first to zero. Can you construct a factorization now? Try both vectors equal to $`(0,1)`$ and use `cases` on each index.
+
+> **Lean source**  [Seminar.lean · lines 15–27](../lean/Seminar.lean#L15-L27)
+
 ## 1.2 Why the plane gives half a perimeter
 
 Let $`h_S(u)=\max_{x\in S}u\cdot x`$ for a finite planar set $`S`$, and put $`u_\theta=(\cos\theta,\sin\theta)`$. Define
@@ -120,6 +150,36 @@ In polar coordinates $`G=Ru_\Theta`$, the angle is uniform and independent of th
 **Consequence.** A segment of length one has width one. Three sites forming an equilateral triangle of side one have width $`3/2`$. The two definitions agree for positions on a Euclidean plane. The proof uses a planar boundary and gives no perimeter formula on an arbitrary branching space.
 
 > **Reading**  [Support functions and the planar normalization · 156–172](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L156-L172)  /  [Gaussian equality tests on a Euclidean page · 23224–23259](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L23224-L23259)
+
+### Lean 1.2 / One projection of a triangle
+
+**Definition.** The **variation** of a closed projected walk is the sum of the absolute changes in its coordinate. The span is the largest coordinate minus the smallest. The former remembers the order of visits.
+
+**Theorem and proof.** For three coordinates $`a,b,c`$, the walk $`a,b,c,a`$ has variation twice its span. To see this, name the sorted values $`l\le m\le h`$. Its three edges have lengths $`m-l,h-m,h-l`$ in some order. Their sum is $`2(h-l)`$, including when two vertices coincide.
+
+**Worked example.** Read the picture on the preceding page. The outward changes are $`52`$ and $`83`$, followed by a return of $`135`$. Their sum is $`270`$. Reversing the walk changes the signs of all increments and leaves the variation fixed.
+
+```lean
+def span3 (a b c : Int) : Nat :=
+  (max (max a b) c - min (min a b) c).natAbs
+
+theorem projectedWalk (a b c : Int) :
+    (a-b).natAbs + (b-c).natAbs + (c-a).natAbs =
+      2 * span3 a b c := by
+  unfold span3
+  omega
+
+example : (0-52 : Int).natAbs + (52-135 : Int).natAbs +
+    (135-0 : Int).natAbs = 270 := by
+  rw [projectedWalk]
+  decide
+```
+
+**Reading the proof.** `Int.natAbs` returns a nonnegative distance as a natural number. `omega` handles the possible orderings. `rw` then replaces the walk by its double span. This verifies one projected triangle with integral coordinates. The angular integral in the perimeter formula is a separate step.
+
+**Try it.** Use `projectedWalk` at $`(-4,2,2)`$. Predict the answer before evaluating the absolute values. The repeated coordinate contributes one edge of length zero.
+
+> **Lean source**  [Seminar.lean · lines 30–42](../lean/Seminar.lean#L30-L42)
 
 ## 1.3 A sum detects a bad substitution
 
@@ -147,6 +207,34 @@ The extra $`\log(10/9)`$ comes from using separate cuts before combining the blo
 
 > **Reading**  [Shared indices and the wire estimate · 175–204](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L175-L204)  /  [Rules for direct sums and restrictions · 174–185](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L174-L185)
 
+### Lean 1.3 / The missing square
+
+**Definition.** Suppose the two blocks have cut ranks $`(a^2,b^2)`$ and $`(c^2,d^2)`$, with nonnegative roots. Define the **gap** before taking logarithms as the product of the two total cut ranks minus $`(ab+cd)^2`$.
+
+**Theorem and proof.** The gap is $`(ad-bc)^2`$. Expand the product and cancel $`a^2b^2`$ and $`c^2d^2`$. The three remaining terms form a square. This proves nonnegativity and identifies equality exactly when $`ad=bc`$.
+
+**Worked example.** Use roots $`(2,1)`$ and $`(1,1)`$. The totals are $`5`$ and $`2`$, while $`ab+cd=3`$. The gap is $`10-9=1`$. The difference in logarithmic values is $`\log(10/9)`$, so taking a logarithm of the gap itself would give the wrong answer.
+
+```lean
+def cutGap (a b c d : Int) : Int :=
+  (a*a+c*c)*(b*b+d*d) - (a*b+c*d)^2
+
+theorem gapSquare (a b c d : Int) :
+    cutGap a b c d = (a*d-b*c)^2 := by
+  unfold cutGap
+  grind
+
+example : cutGap 2 1 1 1 = 1 := by
+  rw [gapSquare]
+  decide
+```
+
+**Reading the proof.** The code proves the polynomial identity over all integers, including signed inputs. The interpretation as square roots of ranks needs nonnegative inputs. `decide` discharges a closed numerical goal after the theorem has rewritten it. Try proportional rows and predict the result first.
+
+**Try it.** Prove `cutGap 2 3 4 6 = 0` by rewriting once. Which equality between the two rows of roots makes the final square vanish?
+
+> **Lean source**  [Seminar.lean · lines 45–55](../lean/Seminar.lean#L45-L55)
+
 ## 2.1 How much rank survives at a prime?
 
 The integer matrices $`\mathrm{diag}(1,2)`$ and $`\mathrm{diag}(1,8)`$ both have rank two over $`\mathbb Q`$ and rank one over $`\mathbb F_2`$. Only their second invariant factors distinguish the depth of the loss. A measurement with a variable scale retains this depth.
@@ -169,6 +257,36 @@ The loss is nondecreasing and concave. At scale zero the right derivative is the
 **Why the formula fits tensors.** Place the row and column sites one unit apart. Unimodular maps and their inverses are integral at every finite prime. Thus a monotone local measurement does not change under Smith reduction. The nonzero diagonal is a direct sum of scalar blocks, giving exactly the displayed logarithmic sum.
 
 > **Reading**  [Smith normal form in the comparison system · 257–265](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L257-L265)
+
+### Lean 2.1 / Comparing two depths
+
+**Definition.** For Smith factors $`1,p^k`$ at scale one set $`t=p^k`$. The weights are $`1`$ and $`1/t`$. The **exponentiated loss** is their reciprocal mean $`2t/(t+1)`$. The denominator is positive.
+
+**Theorem and proof.** At fixed $`p>1`$, increasing the depth strictly increases this loss. For $`u=p^i<v=p^j`$ compare $`2u(v+1)`$ and $`2v(u+1)`$. The terms $`2uv`$ agree. The remaining comparison is $`2u<2v`$. Primality is needed for the valuation interpretation only.
+
+**Worked example.** With $`p=2`$ the depths $`1`$ and $`3`$ give fractions $`4/3`$ and $`16/9`$. Cross multiplication gives $`36<48`$. Each reduction still has rank one, so the change cannot be reconstructed from reduced rank alone.
+
+```lean
+def odds (p k : Nat) : Nat := p^k
+
+theorem deeper (p i j : Nat) (hp : 1 < p) (h : i < j) :
+    2 * odds p i * (odds p j + 1) <
+    2 * odds p j * (odds p i + 1) := by
+  have lt : odds p i < odds p j := Nat.pow_lt_pow_right hp h
+  rw [Nat.mul_add, Nat.mul_add, Nat.mul_one, Nat.mul_one]
+  rw [Nat.mul_right_comm 2 (odds p i) (odds p j)]
+  omega
+
+example : 2 * odds 2 1 * (odds 2 3 + 1) <
+    2 * odds 2 3 * (odds 2 1 + 1) :=
+  deeper 2 1 3 (by decide) (by decide)
+```
+
+**Reading the proof.** `odds` is the ratio of the two weights. Lean proves the comparison after clearing denominators. `Nat.pow_lt_pow_right` supplies strict growth. The rewrite steps put the common product in the same order on both sides so `omega` can cancel it.
+
+**Try it.** Change $`p`$ to one. Evaluate both sides of the comparison for $`i=1,j=2`$ and explain why replacing $`1<p`$ by $`1\le p`$ breaks strictness.
+
+> **Lean source**  [Seminar.lean · lines 58–70](../lean/Seminar.lean#L58-L70)
 
 ## 2.2 The height left after paying for rank
 
@@ -196,6 +314,43 @@ Take logarithms. The left inequality uses just one nonzero minor. The right one 
 **Lesson.** The gcd can be much smaller than the Euclidean volume. Neither of the two mean inequalities accounts for this separate loss.
 
 > **Reading**  [The starting matrix bound · 93–119](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L93-L119)  /  [The finite-scale refinement](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/fe182a5b9c107cf58b6f2f9ade872b17e82df6a9/preprints/atg/height.md)
+
+### Lean 2.2 / A floor for squared volume
+
+**Definition.** Collect the absolute values of all maximal minors into a list $`X`$. Its **squared volume** is $`\sum_{x\in X}x^2`$. A single positive entry can certify a lower bound even when most entries vanish.
+
+**Theorem and proof.** If $`x\in X`$, $`x>0`$ and $`g`$ divides $`x`$, then $`g^2\le\sum_{y\in X}y^2`$. A positive multiple has size at least its divisor. On squaring, retain the selected summand and discard the nonnegative remainder.
+
+**Worked example.** For $`X=(0,6,9)`$ choose $`x=6`$ and $`g=3`$. This gives $`9\le36\le117`$. The entry zero would fail as a witness because every positive integer divides it. The argument needs no information about which matrix produced the list.
+
+```lean
+def volumeSq (xs : List Nat) := (xs.map (fun x => x*x)).sum
+
+theorem minorFloor (g x : Nat) (xs : List Nat)
+    (mem : x ∈ xs) (pos : 0 < x) (dvd : g ∣ x) :
+    g*g ≤ volumeSq xs := by
+  have le := Nat.le_of_dvd pos dvd
+  have bound := Nat.mul_le_mul le le
+  unfold volumeSq
+  induction xs with
+  | nil => simp at mem
+  | cons a tail ih =>
+    simp only [List.mem_cons] at mem
+    rw [List.map_cons, List.sum_cons]
+    rcases mem with eq | rest
+    · subst a; omega
+    · have lower := ih rest
+      omega
+
+example : 3*3 ≤ volumeSq [0, 6, 9] :=
+  minorFloor 3 6 _ (by decide) (by decide) (by decide)
+```
+
+**Reading the proof.** The induction splits membership into the head and the tail. In the tail case `ih rest` applies the induction hypothesis. Lean checks the lower bound for arbitrary lists. Identifying the gcd with the product of Smith factors and the volume with a product of singular values are separate parts of Section 2.2.
+
+**Try it.** Delete the positivity hypothesis and refute the resulting claim with the list $`[0]`$. Choose a divisor whose square is positive and prove the numerical contradiction.
+
+> **Lean source**  [Seminar.lean · lines 73–92](../lean/Seminar.lean#L73-L92)
 
 ## 2.3 One law must work for every input
 
@@ -225,6 +380,37 @@ The first bound holds throughout the support. Local scalar values are $`\lambda\
 
 > **Reading**  [Theorem 1.3 and the order of choices · 189–255](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L189-L255)
 
+### Lean 2.3 / One mixture must serve both tests
+
+**Definition.** Represent a **mixture** of two rules by natural weights $`u,v`$ with $`u+v>0`$. The normalized losses are $`u/(u+v)`$ and $`v/(u+v)`$ on two tests. For zero loss we need only the numerators.
+
+**Theorem and proof.** No mixture succeeds on both tests. Vanishing on the first forces $`u=0`$. Vanishing on the second forces $`v=0`$. These two conditions contradict the positivity of the total weight.
+
+**Worked example.** If the test is revealed first, choose $`(0,1)`$ for the first test and $`(1,0)`$ for the second. Each succeeds on its assigned test. Equal weights give loss $`1/2`$ on both. This shows exactly what fails when a separate witness for each test is used as a single witness.
+
+```lean
+def loss (u v : Nat) (test : Bool) := if test then v else u
+
+theorem noCommonMix (u v : Nat) (pos : 0 < u+v) :
+    ¬ ∀ t, loss u v t = 0 := by
+  intro h
+  have a : u = 0 := h false
+  have b : v = 0 := h true
+  omega
+
+example : ∀ t, ∃ u v, 0 < u+v ∧ loss u v t = 0 := by
+  intro t
+  cases t
+  · exact ⟨0, 1, by decide, rfl⟩
+  · exact ⟨1, 0, by decide, rfl⟩
+```
+
+**Reading the proof.** Compare the quantifiers in the theorem and example. In the theorem `u` and `v` are fixed before `t` varies. In the example `cases t` comes before choosing either weight. The obstruction models the order of choices in Input S. It makes no claim about existence of the adelic laws.
+
+**Try it.** Replace the two tests by identical tests, both returning $`u`$. Exhibit weights that work simultaneously. Identify the line of `noCommonMix` that can no longer be justified.
+
+> **Lean source**  [Seminar.lean · lines 95–108](../lean/Seminar.lean#L95-L108)
+
 ## 3.1 Isolating one place by subtraction
 
 Here is an inverse problem suggested by Input S. Suppose the full collection of values of the function
@@ -250,6 +436,36 @@ Give the scalar block trivial legs so that all block labels occur at every site.
 
 > **Reading**  [Simultaneity across inputs and scales · 215–255](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L215-L255)  /  [The inverse problem](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/fe182a5b9c107cf58b6f2f9ade872b17e82df6a9/preprints/atg/recovery.md)
 
+### Lean 3.1 / A single changed contribution
+
+**Definition.** A **local contribution** assigns a value to each place. A finite total adds these values over a list. To measure one place, design a second experiment that leaves every other contribution unchanged.
+
+**Theorem and proof.** Suppose the two lists begin with contributions $`f(p),g(p)`$ and the remaining places have equal contributions in both experiments. Then the difference of the totals is $`f(p)-g(p)`$. The tails cancel term by term. They need not be zero.
+
+**Worked example.** At the places $`2,3,5`$, take values $`(4,7,7)`$ and $`(7,7,7)`$. The totals are $`18`$ and $`21`$. Their difference $`-3`$ is exactly the change at two. If the value at three changes as well, this difference generally mixes both changes.
+
+```lean
+def totalAt (w : Nat → Int) (places : List Nat) :=
+  (places.map w).sum
+
+theorem isolate (f g : Nat → Int) (p : Nat) (ps : List Nat)
+    (same : ∀ q ∈ ps, f q = g q) :
+    totalAt f (p :: ps) - totalAt g (p :: ps) = f p - g p := by
+  have maps : ps.map f = ps.map g := List.map_congr_left same
+  unfold totalAt
+  simp only [List.map_cons, List.sum_cons, maps]
+  omega
+
+example : totalAt (fun p => if p = 2 then 4 else 7) [2,3,5] -
+    totalAt (fun _ => 7) [2,3,5] = -3 := by decide
+```
+
+**Reading the proof.** `List.map_congr_left` uses agreement only on entries that actually occur. Rewriting the list before summing lets `omega` remove the shared tail. This proof concerns finite signed totals. The convergence and local agreement needed for global losses are justified separately in Section 3.1.
+
+**Try it.** Change the value at three on the first side from seven to eight. Prove the new difference by `decide`. Then say which particular instance of `same` fails.
+
+> **Lean source**  [Seminar.lean · lines 111–123](../lean/Seminar.lean#L111-L123)
+
 ## 3.2 Recovering a joint distribution
 
 **Conditional theorem.** Under Input S the global loss function determines the joint distribution of every fixed finite list of local values at each prime.
@@ -271,6 +487,33 @@ Consequently all moments agree, including mass one. Polynomials are dense in con
 **Boundary.** This is uniqueness with exact data. It provides no stable numerical differentiation procedure. Errors at a grid point may be large compared with the tiny mixed term we seek.
 
 > **Reading**  [Array entry bounds · 299–313](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L299-L313)
+
+### Lean 3.2 / Which coupling was measured?
+
+**Definition.** A **coupling** is a joint distribution with prescribed marginals. Consider two equally likely outcomes. In one coupling they are $`(a,c),(b,d)`$, in the other $`(a,d),(b,c)`$. Each coordinate separately has the same law in the two experiments.
+
+**Theorem and proof.** Twice the change in $`\mathbb E[UV]`$ is $`(a-b)(c-d)`$. Subtract the two sums of products and factor first by the second-coordinate difference. A single-coordinate probe misses this change because it does not see the pairing.
+
+**Worked example.** Use $`a=c=1`$ and $`b=d=3`$. The sums of products are $`10`$ and $`6`$, so the mixed moments differ by $`2`$. With the scale constant of Section 3.2 set to $`1/5`$, the coefficient of the mixed monomial changes by $`(25-1)\cdot2=48`$.
+
+```lean
+def paired (a b c d : Int) := a*c + b*d
+
+theorem swapMoment (a b c d : Int) :
+    paired a b c d - paired a b d c = (a-b)*(c-d) := by
+  unfold paired
+  grind
+
+example : paired 1 3 1 3 - paired 1 3 3 1 = 4 := by
+  rw [swapMoment]
+  decide
+```
+
+**Reading the proof.** `paired` stores twice the expectation to avoid division. `swapMoment` checks the factorization and the example checks its value $`4`$. To recover the change in the Taylor coefficient one must still divide by two and multiply by the series multiplier. The general uniqueness theorem requires more than this identity.
+
+**Try it.** Set $`c=d`$ and prove that swapping partners preserves the moment for arbitrary $`a,b`$. Can this particular experiment still distinguish the couplings?
+
+> **Lean source**  [Seminar.lean · lines 126–135](../lean/Seminar.lean#L126-L135)
 
 ## 3.3 Information in the curvature
 
@@ -299,6 +542,34 @@ C(\bar s)-W\nabla^2 F=\mathrm{Cov}(s).
 
 > **Reading**  [Derivation and examples](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/fe182a5b9c107cf58b6f2f9ade872b17e82df6a9/preprints/atg/recovery.md)
 
+### Lean 3.3 / The variance left after averaging
+
+**Definition.** For a binary experiment with success probability $`p`$, the **Bernoulli variance** is $`p(1-p)`$. If $`p=x/n`$ with $`n>0`$, clearing $`n^2`$ gives $`B(n,x)=x(n-x)`$.
+
+**Theorem and proof.** Mix two environments with equal weights and probabilities $`a/n,b/n`$. The variance at the mean probability exceeds the mean conditional variance by $`(a-b)^2/(4n^2)`$. Multiplication by $`4n^2`$ gives the identity below. For example, $`4n^2`$ times the first variance is $`B(2n,a+b)`$.
+
+**Worked example.** Take probabilities $`1/5,4/5`$. The pooled variance is $`1/4`$ and each conditional variance is $`4/25`$. The gap is $`9/100`$. Its numerator $`9`$ records the difference between the two environments even though their average probability is $`1/2`$.
+
+```lean
+def bern (n x : Int) := x*(n-x)
+
+theorem varianceGap (n a b : Int) :
+    bern (2*n) (a+b) - 2*(bern n a + bern n b) =
+    (a-b)^2 := by
+  unfold bern
+  grind
+
+example : bern (2*5) (1+4) - 2*(bern 5 1 + bern 5 4) = 9 := by
+  rw [varianceGap 5 1 4]
+  decide
+```
+
+**Reading the proof.** Lean proves an integer polynomial identity. Its variance interpretation requires $`0\le a,b\le n`$ and $`n>0`$. In Section 3.3 this calculation is the first diagonal coordinate of a covariance matrix. Differentiating the offset model is a separate analytic operation.
+
+**Try it.** Prove that replacing $`a,b`$ by $`a+t,b+t`$ preserves the cleared gap. Rewrite both sides with `varianceGap` before simplifying the difference.
+
+> **Lean source**  [Seminar.lean · lines 138–148](../lean/Seminar.lean#L138-L148)
+
 ## 4.1 When two ranks are not enough
 
 Let $`V=k^2`$ and let $`f,g:k\to V`$ send $`1`$ to nonzero vectors $`u,v`$. Their ranks are always one. Yet the map $`(a,b)\mapsto au+bv`$ has rank one or two. If you reduce $`f`$ and $`g`$ to standard form independently, you discard their relative position. A common change of basis in $`V`$ preserves it.
@@ -318,6 +589,33 @@ This explains why simultaneous control of intersections matters.
 **From matrices to arrows.** An arrow $`g`$ is a morphism of the category. The source extends a tensor functional to arrays of parallel arrows, normalized on an unindexed arrow by $`\log\ell(\mathrm{im}\,g)`$ with $`\log0=-\infty`$. The Gaussian rule of 1.2 handles equality labels on a Euclidean plane. Extending to whole diagrams of arithmetic sections is a separate existence theorem. The two-line example motivates its hypotheses.
 
 > **Reading**  [Length and a common realization · 936–965](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L936-L965)  /  [From scalar arrays to arrows · 23146–23223](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L23146-L23223)  /  [Simultaneous restriction theorem · 25772–25785](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L25772-L25785)
+
+### Lean 4.1 / Recovering the common kernel
+
+**Definition.** The **joint map** of $`f,g`$ sends $`x`$ to $`(f(x),g(x))`$. A zero fiber is the set of inputs mapped to zero. For linear maps the zero fiber is the kernel.
+
+**Theorem and proof.** An input is in the zero fiber of the joint map exactly when it is in both zero fibers. Equality of ordered pairs is equivalent to equality in each coordinate. This part of the argument needs no assumption of linearity.
+
+**Worked example.** On integer pairs take $`f(x,y)=x`$ and $`g(x,y)=y`$. Their joint map returns the input pair, so only $`(0,0)`$ maps to zero. Replacing $`g`$ by $`f`$ makes every $`(0,y)`$ a solution. Each individual map still has the same range.
+
+```lean
+def joint {X : Type} (f g : X → Int) (x : X) := (f x, g x)
+
+theorem jointZero {X : Type} (f g : X → Int) (x : X) :
+    joint f g x = (0,0) ↔ f x = 0 ∧ g x = 0 := by
+  simp [joint]
+
+example : ∀ x : Int × Int,
+    joint Prod.fst Prod.snd x = (0,0) → x = (0,0) := by
+  intro x h
+  exact h
+```
+
+**Reading the proof.** `X` is an arbitrary type and the two output coordinates are integers. `simp` uses the rule for equality of pairs. In the example a pair of projections reduces to the original pair, so `exact h` works directly. To infer dimensions one needs the additional vector-space structure used in the lesson.
+
+**Try it.** Replace `Prod.snd` by `Prod.fst`. Give a concrete nonzero pair killed by the new joint map. Prove both facts in a conjunction.
+
+> **Lean source**  [Seminar.lean · lines 151–160](../lean/Seminar.lean#L151-L160)
 
 ## 4.2 Vanishing in two directions
 
@@ -342,6 +640,37 @@ U'\otimes V+U\otimes V'.
 
 > **Reading**  [Joint kernel on two axes · 695–734](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L695-L734)
 
+### Lean 4.2 / All rectangular jet tests
+
+**Definition.** A **rectangular test** with corner $`(i,j)`$ reads coefficients of monomials $`x^a y^b`$ satisfying $`a\le i`$ and $`b\le j`$. For order $`n`$, take all corners satisfying $`i+j+1=n`$.
+
+**Theorem and proof.** A monomial is read by at least one test exactly when $`a+b<n`$. For the forward construction choose $`i=a`$ and $`j=n-a-1`$. The strict inequality makes $`j`$ large enough. Conversely a covering corner bounds the total degree by $`n-1`$. For $`n=0`$ there are no corners and both conditions are false.
+
+**Worked example.** Order two uses corners $`(0,1)`$ and $`(1,0)`$. Their union reads $`1,x,y`$. The monomial $`xy`$ survives because its degree is two. Omitting either corner misses a linear term. For order three the new middle corner detects $`xy`$.
+
+```lean
+def visible (i j a b : Nat) := a ≤ i ∧ b ≤ j
+
+theorem jetCover (n a b : Nat) :
+    a+b < n ↔ ∃ i j, i+j+1 = n ∧ visible i j a b := by
+  unfold visible
+  constructor
+  · intro h
+    exact ⟨a, n-a-1, by omega, by omega⟩
+  · rintro ⟨i, j, sum, ha, hb⟩
+    omega
+
+example : ¬ ∃ i j, i+j+1 = 2 ∧ visible i j 1 1 := by
+  rw [← jetCover]
+  decide
+```
+
+**Reading the proof.** The witness in `jetCover` is explicit. `omega` checks that natural-number subtraction is safe under the strict bound. In the example the reverse rewrite converts a negated existence statement into a small arithmetic test. The theorem covers polynomial monomials of every order.
+
+**Try it.** Take $`n=3`$ and $`a=b=1`$. Show with `omega` that every witnessing corner must be $`(1,1)`$. What does this imply about dropping the middle rectangle?
+
+> **Lean source**  [Seminar.lean · lines 163–176](../lean/Seminar.lean#L163-L176)
+
 ## 4.3 Euler characteristics and obstructions
 
 A bounded cochain complex has maps $`d^j:C^j\to C^{j+1}`$ satisfying $`d^{j+1}d^j=0`$. Write $`Z^j=\ker d^j`$, $`B^j=\mathrm{im}\,d^{j-1}`$ and $`H^j=Z^j/B^j`$. The Euler characteristic $`\chi`$ is the alternating sum of lengths in the complex.
@@ -365,6 +694,43 @@ A bounded cochain complex has maps $`d^j:C^j\to C^{j+1}`$ satisfying $`d^{j+1}d^
 **C.** Replace order two by order three in the polynomial example. Find three rectangular quotient tests, prove sufficiency, and show that none of your three can be dropped.
 
 > **Reading**  [Finite models and cohomology degrees · 819–857](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L819-L857)
+
+### Lean 4.3 / Cancelling every boundary
+
+**Definition.** Write $`h_i`$ for a cohomology length and $`b_i`$ for the incoming boundary length. Additivity gives the term length $`h_i+b_i+b_{i+1}`$. Store one pair $`(h_i,b_{i+1})`$ per degree and append the final boundary as a term with zero cohomology.
+
+**Theorem and proof.** The alternating sum of term lengths equals $`b_0`$ plus the alternating sum of the $`h_i`$. Subtracting the tail cancels the outgoing boundary against the tail's incoming boundary. With $`b_0=0`$ this is the numerical Euler identity for every finite list.
+
+**Worked example.** With initial boundary zero and pairs $`(1,2),(2,0)`$ the terms are $`3,4,0`$. Their alternating sum $`-1`$ equals $`1-2`$. The boundary of length two disappears from the result.
+
+```lean
+def alt : List Int → Int
+  | [] => 0
+  | x :: xs => x - alt xs
+
+def terms : Int → List (Int × Int) → List Int
+  | b, [] => [b]
+  | b, (h,c) :: xs => (h+b+c) :: terms c xs
+
+theorem euler (b : Int) (xs : List (Int × Int)) :
+    alt (terms b xs) = b + alt (xs.map Prod.fst) := by
+  induction xs generalizing b with
+  | nil => simp [terms, alt]
+  | cons x xs ih =>
+    rcases x with ⟨h,c⟩
+    simp only [terms, alt, List.map_cons, ih]
+    omega
+
+example : alt (terms 0 [(1,2),(2,0)]) = -1 := by
+  rw [euler]
+  decide
+```
+
+**Reading the proof.** The induction must allow the incoming boundary to change. This is why `generalizing b` matters. The code proves the cancellation given the length decomposition. It does not construct the exact sequences that provide those lengths.
+
+**Try it.** Replace the boundary length two by an arbitrary integer $`t`$. Prove the same alternating sum using `euler` before reducing the two cohomology terms.
+
+> **Lean source**  [Seminar.lean · lines 179–198](../lean/Seminar.lean#L179-L198)
 
 ## 5.1 From a seam to an energy
 
@@ -394,6 +760,36 @@ The negative sign comes from cohomological degree one. For positive product, the
 
 > **Reading**  [Masses and signs · 670–699](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L670-L699)  /  [Energy and null enlargements · 744–777](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L744-L777)  /  [Interpolation on a half-line · 216–228](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex#L216-L228)
 
+### Lean 5.1 / Reading energy in degree one
+
+**Definition.** For a complex in degrees zero through two define its **Euler characteristic** by $`\chi=a-b+c`$ with $`a,b,c`$ the three cohomology lengths. Let $`w,v`$ be adjusted widths and $`e`$ the seam energy.
+
+**Theorem and proof.** Assume $`\chi=wv-e`$ and assume the end groups vanish when $`wv\le0`$. Then resetting $`w`$ to zero makes $`b=e`$. Indeed the reset gives both the equation $`\chi=-e`$ and the vanishing $`a=c=0`$. Only together do these imply $`-b=-e`$.
+
+**Worked example.** Set $`w=0,v=9,e=7`$. With vanishing, the only possible middle length is seven. Without that hypothesis the triple $`(1,8,0)`$ has the same Euler characteristic $`-7`$. A single alternating sum cannot recover the three lengths.
+
+```lean
+def chi (a b c : Int) := a-b+c
+
+theorem readEnergy (a b c w v e : Int)
+    (rr : chi a b c = w*v-e)
+    (vanish : w*v ≤ 0 → a = 0 ∧ c = 0)
+    (reset : w = 0) : b = e := by
+  subst w
+  have ends := vanish (by simp)
+  simp only [chi, Int.zero_mul] at rr
+  omega
+
+example (b : Int) (h : chi 0 b 0 = 0*9-7) : b = 7 :=
+  readEnergy 0 b 0 0 9 7 h (fun _ => ⟨rfl, rfl⟩) rfl
+```
+
+**Reading the proof.** Lean checks the implication for integer data. The terms `rr` and `vanish` are hypotheses. `subst` uses the reset in both. The real-valued length theory, Riemann–Roch formula and vanishing range come from Input C1.
+
+**Try it.** Keep $`w=0`$ and drop the vanishing assumption. Check directly that lengths $`(1,8,0)`$ satisfy the equation for energy seven and have middle length different from seven.
+
+> **Lean source**  [Seminar.lean · lines 201–213](../lean/Seminar.lean#L201-L213)
+
 ## 5.2 Recovering a frequency by translation
 
 For the compact test in 5.1 put $`p_u(t)=p(t)+e^{-u/2}p(t-u)`$. At each $`u`$ reset the first pole width so that $`w_1=0`$. On a zero $`\rho=1/2+i\gamma`$ a change of variables gives
@@ -418,6 +814,35 @@ with value one for each zero argument. Since $`\omega>0`$, at most one of the tw
 **Limit of the test.** This isolates total visible weight at the two signs of a frequency. It misses zeros where the transform vanishes and cannot assign coincident frequencies to separate representations. With a finite Galois group the source also translates the group label. Orthogonality of irreducible characters separates these contributions. That further recovery is an input, and one scalar test alone need not determine all multiplicities.
 
 > **Reading**  [Translation and character orthogonality · 487–526](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L487-L526)
+
+### Lean 5.2 / A discrete frequency filter
+
+**Definition.** A **frequency filter** is a linear combination of measurements designed to retain a chosen oscillation. Consider $`L(t)=d+a\cos t+b\cos(2t)`$ at $`0,\pi/2,\pi,3\pi/2`$. These four values define the tuple below.
+
+**Theorem and proof.** The first value minus the third is $`2a`$. A shift by $`\pi`$ reverses the sign of the first cosine and preserves the constant and second cosine. Subtraction cancels precisely the terms that are unchanged.
+
+**Worked example.** For $`(d,a,b)=(8,3,5)`$ the samples are $`(16,3,10,3)`$. Their first-minus-third difference is six, so $`a=3`$. An added $`c\cos(3t)`$ would give $`2(a+c)`$ instead. All four samples of the first and third cosines agree.
+
+```lean
+def samples (d a b : Int) :=
+  (d+a+b, d-b, d-a+b, d-b)
+
+def filterOne (s : Int × Int × Int × Int) := s.1 - s.2.2.1
+
+theorem recoverOne (d a b : Int) :
+    filterOne (samples d a b) = 2*a := by
+  simp only [filterOne, samples]
+  omega
+
+example : filterOne (samples 8 3 5) = 6 :=
+  recoverOne 8 3 5
+```
+
+**Reading the proof.** Tuples associate to the right in Lean. `s.2.2.1` selects the third entry. The formal proof starts with the sampled values and checks the filter for integer amplitudes. The continuous frequency limit in Section 5.2 additionally requires integrability and the limiting argument.
+
+**Try it.** Find a filter for $`b`$ using all four entries. Subtract the second and fourth samples from the sum of the first and third. Which multiple of $`b`$ remains?
+
+> **Lean source**  [Seminar.lean · lines 216–227](../lean/Seminar.lean#L216-L227)
 
 ## 5.3 A forest is a mathematical hypothesis
 
@@ -446,6 +871,37 @@ For the path $`1,2,3`$ the answer is $`w_1w_2w_3-E_{12}w_3-E_{23}w_1`$. There is
 
 > **Reading**  [Forest hypothesis and the triangle boundary · 785–866](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L785-L866)
 
+### Lean 5.3 / Closing the triangle
+
+**Definition.** For a symmetric matrix with diagonal $`x,y,z`$ put $`a=M_{12}, b=M_{23}, c=M_{13}`$. The **matching sum** contains the identity permutation and the three possible transpositions. A transposition contributes the negative square of an edge weight times the unused diagonal entry.
+
+**Theorem and proof.** The determinant equals the matching sum plus $`2abc`$. Indeed the two remaining permutations traverse the triangle in opposite directions. Both three-cycles have positive sign. Setting any edge weight to zero kills both terms.
+
+**Worked example.** With all diagonal entries four and all edges one, the matching sum is $`64-12=52`$. The two cycles raise the determinant to $`54`$. Setting $`c=0`$ leaves the path with determinant $`56`$. This last matrix comes under the forest formula when the other hypotheses hold.
+
+```lean
+def det3 (x y z a b c : Int) :=
+  x*(y*z-b*b) - a*(a*z-b*c) + c*(a*b-y*c)
+
+def matching (x y z a b c : Int) :=
+  x*y*z - a*a*z - b*b*x - c*c*y
+
+theorem cycleTerm (x y z a b c : Int) :
+    det3 x y z a b c - matching x y z a b c =
+    2*a*b*c := by
+  unfold det3 matching
+  grind
+
+example : det3 4 4 4 1 1 1 = 54 ∧
+    matching 4 4 4 1 1 1 = 52 := by decide
+```
+
+**Reading the proof.** `det3` expands along the first row. The polynomial identity works even for negative weights, where the correction can be negative. The computation supplies no formula for the Euler characteristic of a cycle. That is precisely where an unjustified application of the forest theorem would enter.
+
+**Try it.** Specialize `cycleTerm` to $`c=0`$ and derive equality of the two expressions for every $`x,y,z,a,b`$. Would setting either of the other edges to zero work too?
+
+> **Lean source**  [Seminar.lean · lines 230–243](../lean/Seminar.lean#L230-L243)
+
 ## 6.1 The shape of a comparison
 
 Let $`k`$ be a number field, $`S`$ a suitable finite set of places and $`M`$ a finite Galois module. A global class has local restrictions. The localization diagram retains a map from global cochains to a sum of local cochains. Retaining the maps matters because global constraints are often expressed as kernels.
@@ -465,6 +921,37 @@ A cochain map is a quasi-isomorphism if it induces an isomorphism on every cohom
 **Test the distinction.** For $`a=2`$ the bare comparison gives isomorphisms in degrees zero and one. To use an assertion in degree two, name the additional construction or settle for injectivity. Replacing “below” by “at most” would change a mathematical statement.
 
 > **Reading**  [Localization with auxiliary coefficients · 345–383](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L345-L383)
+
+### Lean 6.1 / Transport along a square
+
+**Definition.** The **fiber** of $`f`$ over $`y`$ consists of the inputs $`x`$ with $`f(x)=y`$. Consider comparison maps $`i,j`$ satisfying $`g(i(x))=j(f(x))`$. This is a commuting square with horizontal maps $`f,g`$.
+
+**Theorem and proof.** If $`j`$ is injective, then $`i(x)`$ lies over $`j(y)`$ exactly when $`x`$ lies over $`y`$. Substitute the commutation identity. The remaining equation is $`j(f(x))=j(y)`$. Injectivity permits cancellation. The opposite direction uses preservation of equality by any function.
+
+**Worked example.** On the natural numbers take $`f=i`$ equal to the identity and take $`g=j`$ constant zero. The square commutes. With $`x=1,y=0`$ the transported test passes and the original test fails. Here $`j`$ loses precisely the distinction being tested.
+
+```lean
+def fiber {X Y : Type} (f : X → Y) (y : Y) (x : X) := f x = y
+
+theorem transport {X Y U V : Type}
+    (f : X → Y) (g : U → V) (i : X → U) (j : Y → V)
+    (comm : ∀ x, g (i x) = j (f x)) (inj : Function.Injective j)
+    (y : Y) (x : X) : fiber g (j y) (i x) ↔ fiber f y x := by
+  unfold fiber
+  rw [comm]
+  exact ⟨fun h => inj h, fun h => congrArg j h⟩
+
+example : fiber (fun _ : Nat => 0) 0 1 ∧
+    ¬ fiber (fun n : Nat => n) 0 1 := by
+  unfold fiber
+  decide
+```
+
+**Reading the proof.** `inj` reflects equality and `congrArg` transports it forward. This is an assertion about individual elements. Surjectivity of the map between whole fibers requires extra information about $`i`$. The lesson's derived comparison has additional structure beyond this square.
+
+**Try it.** Keep the square commuting but drop injectivity. Prove the implication from the original fiber to the transported fiber. Only one half of the original proof is needed.
+
+> **Lean source**  [Seminar.lean · lines 246–259](../lean/Seminar.lean#L246-L259)
 
 ## 6.2 The product formula with an error term
 
@@ -488,6 +975,38 @@ Multiplication by $`6`$ on $`\mathbb Z`$ has zero kernel and cokernel of size si
 **The actual obstruction.** In the setting of C4, if a single arithmetic morphism realizes the inverse local coordinate maps in the specified direction, the remaining discrepancy can equal the counting length of its cokernel. The authors therefore construct an isomorphism with inverse in the arithmetic category. This is stronger than checking each realized matrix separately.
 
 > **Reading**  [Product formula and cone lengths · 3180–3200](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L3180-L3200)  /  [Why an arithmetic inverse is needed · 1816–1835](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex#L1816-L1835)
+
+### Lean 6.2 / The middle of an exact sequence
+
+**Definition.** A pair $`B\xrightarrow{f}C\xrightarrow{g}D`$ is **exact at the middle** when every element killed by $`g`$ comes from $`f`$ and every image of $`f`$ is killed by $`g`$. Think of $`C`$ as one cohomology group of a cone.
+
+**Theorem and proof.** If the sequence is exact at $`C`$ and both maps are zero, every $`c`$ is zero. Since $`g(c)=0`$, exactness produces $`b`$ with $`f(b)=c`$. Now $`c=f(b)=0`$. In the long exact sequence, surjectivity before $`f`$ and injectivity after $`g`$ force these two zero maps.
+
+**Worked example.** Let $`f`$ be the identity on the integers and $`g`$ the zero map. This pair is exact because every integer comes from itself. The middle term is nonzero. The missing condition is vanishing of $`f`$.
+
+```lean
+def exactAt {A B C : Type} [Zero C]
+    (f : A → B) (g : B → C) :=
+  ∀ b, g b = 0 ↔ ∃ a, f a = b
+
+theorem coneZero {B C D : Type} [Zero B] [Zero C] [Zero D]
+    (f : B → C) (g : C → D) (ex : exactAt f g)
+    (left : ∀ b, f b = 0) (right : ∀ c, g c = 0) :
+    ∀ c : C, c = 0 := by
+  intro c
+  obtain ⟨b, hb⟩ := (ex c).mp (right c)
+  exact hb.symm.trans (left b)
+
+example : exactAt (fun x : Int => x) (fun _ => (0 : Int)) := by
+  intro b
+  exact ⟨fun _ => ⟨b, rfl⟩, fun _ => rfl⟩
+```
+
+**Reading the proof.** `exactAt` records the elementwise statement. `mp` extracts the implication toward existence, and `obtain` names its witness. Lean checks this local reasoning given exactness. Constructing a long exact sequence is another step.
+
+**Try it.** Set $`f`$ to zero and $`g`$ to the identity on integers. Prove exactness. Which other hypothesis of `coneZero` fails in this second example?
+
+> **Lean source**  [Seminar.lean · lines 262–276](../lean/Seminar.lean#L262-L276)
 
 ## 6.3 A height inside a period matrix
 
@@ -513,6 +1032,33 @@ For rank $`r`$, the regulator is the absolute determinant of a pairing matrix on
 
 > **Reading**  [Rank-one period matrix · 336–361](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex#L336-L361)  /  [Bounded lifts and the log norm · 899–945](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex#L899-L945)
 
+### Lean 6.3 / A period is independent of the path
+
+**Definition.** For two columns $`U=(a,b)`$ and $`V=(x,y)`$ define their **oriented area** to be $`ay-bx`$. A shear changes the second column to $`V+nU`$ and keeps the first column fixed.
+
+**Theorem and proof.** Every such shear preserves the determinant. Expansion gives $`a(y+nb)-b(x+na)`$. The two new terms $`anb`$ and $`bna`$ are equal, so they disappear. In the period matrix a change of path by a loop has exactly this form.
+
+**Worked example.** Take $`U=(5,0)`$ and $`V=(7,-12)`$. Three turns around the loop send $`V`$ to $`(22,-12)`$. Both determinants are $`-60`$. In contrast, replacing $`U`$ by $`3U`$ would change the determinant to $`-180`$ because it scales one column.
+
+```lean
+def area (a b x y : Int) := a*y-b*x
+
+theorem shear (a b x y n : Int) :
+    area a b (x+n*a) (y+n*b) = area a b x y := by
+  unfold area
+  grind
+
+example : area 5 0 (7+3*5) (-12+3*0) = -60 := by
+  rw [shear]
+  decide
+```
+
+**Reading the proof.** The Lean proof checks the polynomial identity for arbitrary integer columns. The hand expansion holds for real periods as well. The construction identifying a period and a height as entries of this matrix remains an input from C3.
+
+**Try it.** Apply `shear` twice with shifts $`n`$ and $`-n`$. Then verify algebraically that the resulting second column is exactly the initial one.
+
+> **Lean source**  [Seminar.lean · lines 279–288](../lean/Seminar.lean#L279-L288)
+
 ## 7.1 Two inequalities with different inputs
 
 For an elliptic curve over $`\mathbb Q`$ let $`m`$ be the rank of its rational points modulo torsion and $`r`$ the order of vanishing of $`L(E,s)`$ at one. The December 19 manuscript separates $`m\le r`$ and $`r\le m`$. In the first direction a family of height comparisons responds to translations by rational points.
@@ -535,6 +1081,40 @@ Take the infimum over layouts and the lower limit as $`L\to\infty`$. Finally sen
 **Audit.** An optimizer selected after seeing each layout need not satisfy the analytic mean calculation. The logical issue is the same as in Exercise 2C.
 
 > **Reading**  [Bounds for one array · 2084–2116](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L2084-L2116)  /  [Passage from the mean to the upper bound · 1982–2001](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L1982-L2001)
+
+### Lean 7.1 / Squeezing an integer rank
+
+**Definition.** A **score bound at scale** $`k`$ in this model consists of a single integer $`q`$ satisfying $`km\le q+e`$ and $`q\le kr+e`$. After division by $`k`$ each error is at most $`e/k`$. The score may vary with $`k`$ but the error budget $`e`$ is fixed.
+
+**Theorem and proof.** If such a score exists at every positive scale, then $`m\le r`$. Otherwise integrality gives $`m\ge r+1`$, so $`km\ge kr+k`$. The two bounds give $`km\le kr+2e`$. Choosing $`k=2e+1`$ contradicts both inequalities together.
+
+**Worked example.** Set $`m=3,r=2,e=4`$. At scale eight the bounds meet at $`q=20`$. At scale nine one needs $`q\ge23`$ and $`q\le22`$. This impossible pair is checked as a separate example.
+
+```lean
+def sandwich (m r e k : Nat) :=
+  ∃ q : Nat, k*m ≤ q+e ∧ q ≤ k*r+e
+
+theorem rankUpper (m r e : Nat)
+    (bounds : ∀ k, 0 < k → sandwich m r e k) : m ≤ r := by
+  let k := 2*e+1
+  obtain ⟨q, lo, hi⟩ := bounds k (by omega)
+  by_cases h : m ≤ r
+  · exact h
+  · have step := Nat.mul_le_mul_left k
+      (show r+1 ≤ m by omega)
+    rw [Nat.mul_succ] at step
+    omega
+
+example : ¬ sandwich 3 2 4 9 := by
+  unfold sandwich
+  omega
+```
+
+**Reading the proof.** Lean chooses the scale before extracting the score. `Nat.mul_le_mul_left` makes the hypothetical rank gap visible. This finite model uses a fixed error budget. The manuscript uses limiting estimates and a separate mean calculation, so applying this model literally would require a rate that the lesson does not assume.
+
+**Try it.** Replace the two identical error budgets by $`e_1,e_2`$. Find the smallest scale at which a rank gap of one is impossible. Adapt the witness for $`k`$.
+
+> **Lean source**  [Seminar.lean · lines 291–307](../lean/Seminar.lean#L291-L307)
 
 ## 7.2 When a moment estimate forces a basis
 
@@ -561,6 +1141,47 @@ This identity removes the signs. The bound on the remaining moments is additiona
 
 > **Reading**  [Lemma 10.80 and the sign average · 52894–52919](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L52894-L52919)
 
+### Lean 7.2 / Counting zero eigenvalues
+
+**Definition.** For equally likely samples record each padded zero count $`z_i`$. A **tail count** $`F_k`$ is the number of indices with $`z_i\ge k`$. Each such index contributes at least $`k`$ to the sum.
+
+**Theorem and proof.** Thus $`kF_k\le\sum z_i`$. If $`b\sum z_i\le8C N`$ for $`N`$ samples, multiplication gives $`bkF_k\le8C N`$. For positive $`b,k,N`$, division bounds the failure probability by $`8C/(bk)`$. The budget follows in the lesson because each zero costs at least $`1/8`$.
+
+**Worked example.** For counts $`0,2,3,1`$ and threshold two, exactly two samples fail. They account for at least four of the six zeros. The counting bound gives a probability at most $`6/8`$ while the observed fraction is $`2/4`$.
+
+```lean
+def failures (k : Nat) (zs : List Nat) :=
+  zs.countP (fun z => decide (k ≤ z))
+
+theorem tailCost (k : Nat) (zs : List Nat) :
+    k * failures k zs ≤ zs.sum := by
+  unfold failures
+  induction zs with
+  | nil => simp
+  | cons z zs ih =>
+    rw [List.countP_cons, List.sum_cons, Nat.mul_add]
+    split
+    · rename_i h
+      have hz : k ≤ z := of_decide_eq_true h
+      rw [Nat.mul_one]
+      omega
+    · rw [Nat.mul_zero]
+      omega
+
+theorem finiteTail (k b c : Nat) (zs : List Nat)
+    (budget : b * zs.sum ≤ 8*c*zs.length) :
+    b * (k * failures k zs) ≤ 8*c*zs.length :=
+  Nat.le_trans (Nat.mul_le_mul_left b (tailCost k zs)) budget
+
+example : failures 2 [0,2,3,1] = 2 := by decide
+```
+
+**Reading the proof.** `tailCost` splits on whether the new head crosses the threshold. `finiteTail` combines counting and the assumed budget. The formal argument covers uniform finite populations. The spectral moment estimate itself comes from Input R.
+
+**Try it.** Prove the bound for one missing eigenvalue by specializing `finiteTail` at $`k=1`$. Where would division by a zero threshold cause trouble?
+
+> **Lean source**  [Seminar.lean · lines 310–333](../lean/Seminar.lean#L310-L333)
+
 ## 7.3 The gap between real directions and points
 
 A positive minor produces independent real vectors. A rational point must satisfy the original cubic equation over $`\mathbb Q`$, and independence is now in the group law. Here is a dependency audit of the passage between them.
@@ -582,6 +1203,41 @@ A positive minor produces independent real vectors. A rational point must satisf
 **C.** Let $`M`$ be a product containing all excluded primes. Form $`V_q\prod_{p\mid t}U_p^{v_p(t)}`$ for $`q\nmid M`$, $`qt\le X`$, $`t\equiv1\pmod M`$. Prove a contradiction using unique ideal factorization, divergence of prime reciprocal sums and the $`O(X)`$ ideal count for a fixed number field.
 
 > **Reading**  [Rationality of the fixed point · 61793–61832](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L61793-L61832)  /  [Extraction criterion · 61418–61426](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L61418-L61426)  /  [Last application · 61942–61960](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L61942-L61960)
+
+### Lean 7.3 / Fix the point before varying the prime
+
+**Definition.** Fix a coordinate of degree $`d>0`$ and enumerate the comparison primes. Write $`c(q)`$ for the number of degree-one places at the prime of index $`q`$. A **uniform lower bound** beyond $`n`$ requires $`98d\le100c(q)`$ at every such index.
+
+**Theorem and proof.** Suppose it is impossible that every index beyond $`n`$ has at least two such places. Then $`d=1`$. Indeed $`d\ge2`$ would give $`100c(q)\ge196`$ for every index in the tail. An integer count satisfying this inequality must be at least two.
+
+**Worked example.** If $`c(q)=1`$ everywhere, a degree-two coordinate already fails the proposed bound at index $`100`$. For $`d=1`$ the same count satisfies $`98\le100`$. Fixing the coordinate before taking this tail is essential.
+
+```lean
+def many (d : Nat) (count : Nat → Nat) (n : Nat) :=
+  ∀ q, n ≤ q → 98*d ≤ 100*count q
+
+theorem degreeOne (d n : Nat) (count : Nat → Nat)
+    (positive : 0 < d) (localData : many d count n)
+    (sparse : ¬ ∀ q, n ≤ q → 2 ≤ count q) : d = 1 := by
+  by_cases h : d = 1
+  · exact h
+  · apply False.elim
+    apply sparse
+    intro q hq
+    have bound := localData q hq
+    omega
+
+example : ¬ many 2 (fun _ => 1) 100 := by
+  intro h
+  have bound : 98*2 ≤ 100*1 := h 100 (by decide)
+  omega
+```
+
+**Reading the proof.** The argument is conditional. `sparse` records exactly what the ideal-counting contradiction in Exercise 7C supplies. `many` takes one degree and one counting function for the entire tail. Lean verifies the rounding and quantifiers. The arithmetic comparison and ideal count must still be proved for that fixed field.
+
+**Try it.** Replace 98 by 50. Test degree two against a constant count of one. Find the least integer multiplier that still forces the count to reach two.
+
+> **Lean source**  [Seminar.lean · lines 336–353](../lean/Seminar.lean#L336-L353)
 
 ## 8.1 A number left after cancellation
 
@@ -610,6 +1266,34 @@ The products $`E\times F_0`$ and $`F_1^2`$ become isomorphic over the algebraic 
 
 > **Reading**  [Normalization of the BSD factors · 155–191](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L155-L191)  /  [Conductor 389 and the two twists · 218–246](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L218-L246)  /  [Ratio and calibration · 660–721](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex#L660-L721)
 
+### Lean 8.1 / Cancelling calibrated factors
+
+**Definition.** The **relative value** of three positive leading units $`x,a,b`$ in the example of Section 8.1 is $`xa/b^2`$. If its predicted value is $`yc/d^2`$, clearing denominators gives the predicate below.
+
+**Theorem and proof.** Once $`a=c`$ and $`b=d`$ are known with $`a,b>0`$, the comparison forces $`x=y`$. Both sides contain the same positive factor $`ab^2`$. Cancellation is legitimate even though the original functions vanished at the center, since the factors now represent nonzero leading units.
+
+**Worked example.** Without calibration choose $`(x,a,b)=(2,3,1)`$ and $`(y,c,d)=(3,2,1)`$. The two relative values are both six while $`x\ne y`$. A checked equality of ratios alone therefore cannot determine the desired coefficient.
+
+```lean
+def relative (x a b y c d : Nat) :=
+  (a*(d*d))*x = (c*(b*b))*y
+
+theorem calibrate (x y a b : Nat) (ha : 0 < a) (hb : 0 < b)
+    (rel : relative x a b y a b) : x = y := by
+  have pos := Nat.mul_pos ha (Nat.mul_pos hb hb)
+  exact Nat.mul_left_cancel pos rel
+
+example : relative 2 3 1 3 2 1 ∧ (2 : Nat) ≠ 3 := by
+  unfold relative
+  decide
+```
+
+**Reading the proof.** `relative` stores only the cleared equation. Its ratio interpretation requires nonzero denominators. `Nat.mul_left_cancel` uses the supplied positivity to infer equality in a natural-number model. Vanishing orders and analytic continuation enter before this step.
+
+**Try it.** Let $`a=0`$ and $`b=1`$. Prove that the relative equation holds for all $`x,y`$. Identify the positivity argument that has become unavailable.
+
+> **Lean source**  [Seminar.lean · lines 356–366](../lean/Seminar.lean#L356-L366)
+
 ## 8.2 Why relative measurements leave a constant
 
 **Input C4.** A complex depending on $`s`$ tests whether local Laurent data come from a global arithmetic section. Its logarithmic determinant can be read from Euler factors in the region of absolute convergence, and from periods, heights and indices near the center. A branch means a germ obtained by analytic continuation along an allowed path. The relative comparison gives, on each arriving branch,
@@ -632,6 +1316,40 @@ This gives $`|u(0)|=\mathcal B(A/K)`$.
 **Where to challenge the proof.** The ordinary product formula makes a degree invariant under a rational change of basis. It does not make an arbitrary choice of local norms have degree zero. Changing just one norm is a counterexample. The arithmetic isomorphism supplies the compatibility.
 
 > **Reading**  [Discrepancy on geometric classes · 301–346](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex#L301-L346)  /  [Descent of Lie coordinates · 14042–14059](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex#L14042-L14059)  /  [Absolute comparison · 1790–1806](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex#L1790-L1806)
+
+### Lean 8.2 / Descent through equal copies
+
+**Definition.** In the restriction-of-scalars argument a geometric object splits into $`n`$ conjugate factors. Additivity and conjugation invariance turn the discrepancy into a **sum of equal copies** of some value $`d`$.
+
+**Theorem and proof.** If $`n>0`$ and this sum vanishes, then $`d=0`$. Induction writes the sum as $`nd`$. Cancellation of the nonzero integer $`n`$ gives the result. This step requires a group in which multiplication by $`n`$ is injective.
+
+**Worked example.** Three copies of $`-2`$ sum to $`-6`$. Zero copies of $`7`$ sum to zero, so dropping positivity of $`n`$ would invalidate the inference. In a group of order three, even three copies of a nonzero element can vanish.
+
+```lean
+def sumCopies (n : Nat) (d : Int) :=
+  (List.replicate n d).sum
+
+theorem descend (n : Nat) (d : Int)
+    (pos : 0 < n) (vanish : sumCopies n d = 0) : d = 0 := by
+  have scale : ∀ k : Nat, sumCopies k d = (k : Int)*d := by
+    intro k
+    induction k with
+    | zero => simp [sumCopies]
+    | succ k ih =>
+      change d + sumCopies k d = (↑(k+1) : Int)*d
+      rw [ih, Int.natCast_add, Int.natCast_one, Int.add_mul]
+      simp [Int.add_comm]
+  apply Int.eq_of_mul_eq_mul_left (a := (n : Int)) (by omega)
+  rw [← scale, vanish, Int.mul_zero]
+
+example : sumCopies 0 7 = 0 := by decide
+```
+
+**Reading the proof.** The proof tracks the conversion from a natural count to an integer multiplier. Integer cancellation models the last scalar step for real discrepancies. The input that the sum vanishes, and the interpretation as copies of one discrepancy, are the substantive comparison results.
+
+**Try it.** Test the formula with one copy. Can the hypothesis that all copies are equal be weakened to equal absolute values? Test $`3,-3`$.
+
+> **Lean source**  [Seminar.lean · lines 369–385](../lean/Seminar.lean#L369-L385)
 
 ## 8.3 Choosing the positive branch
 
@@ -656,6 +1374,34 @@ has modulus one almost everywhere on the overlap, hence everywhere by continuity
 **C.** Change the positive-ray hypothesis to nonvanishing alone in the second argument. Construct two functions with the same potential and distinct leading coefficients. Which conclusion remains?
 
 > **Reading**  [Holomorphic logarithm and cancellation · 527–564](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L527-L564)  /  [Second deduction and positivity · 434–507](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L434-L507)
+
+### Lean 8.3 / Recovering a sign from a modulus
+
+**Definition.** A **phase ambiguity** remains when the magnitude of a nonzero complex number is known. For a real value this ambiguity reduces to a sign. On the positive ray the leading unit is positive by the analytic input of Section 8.3.
+
+**Theorem and proof.** Positive real values with the same magnitude agree. From $`x^2=y^2`$ deduce $`(x+y)x=(x+y)y`$. Positivity gives $`x+y>0`$, so the factor can be cancelled. This isolates the role of the sign condition after reality is known.
+
+**Worked example.** Both $`-3`$ and $`3`$ have square nine. They give the same magnitude and opposite signs. In the complex setting multiplying a function by any constant of modulus one preserves its logarithmic potential. Positivity on the ray rules out all such changes except multiplication by one.
+
+```lean
+def sameMagnitude (x y : Int) := x*x = y*y
+
+theorem positiveUnit (x y : Int) (hx : 0 < x) (hy : 0 < y)
+    (h : sameMagnitude x y) : x = y := by
+  unfold sameMagnitude at h
+  have eq : (x+y)*x = (x+y)*y := by grind
+  exact Int.eq_of_mul_eq_mul_left (by omega) eq
+
+example : sameMagnitude (-3) 3 ∧ (-3 : Int) ≠ 3 := by
+  unfold sameMagnitude
+  decide
+```
+
+**Reading the proof.** Lean proves the sign step for integers. `grind` rearranges the equality of squares. `omega` checks that the cancelled factor cannot vanish. Existence of the analytic branch, constancy of a holomorphic function of constant modulus and the normalization on the real ray are separate mathematical steps.
+
+**Try it.** Change both strict inequalities to weak inequalities. Handle $`x+y=0`$ separately with `omega`, then reuse the cancellation argument for the remaining case.
+
+> **Lean source**  [Seminar.lean · lines 388–398](../lean/Seminar.lean#L388-L398)
 
 ## E.1 Oral examination
 
@@ -922,4 +1668,4 @@ In the December 25 family the manuscripts are numbered I through VIII. Four of t
 
 ### Verification boundary
 
-Consult the [scope of the Lean development](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md) to distinguish the formal targets from surrounding manuscript claims. Our companion program checks selected calculations and exact responses. It is not a verifier for arbitrary proofs.
+Consult the [scope of the Lean development](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md) to distinguish the formal targets from surrounding manuscript claims. Lean checks the specific claims on the 24 companion pages. The practice program checks numerical responses. It is not a verifier for arbitrary proofs.

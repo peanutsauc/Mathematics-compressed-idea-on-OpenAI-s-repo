@@ -18,9 +18,9 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## Graduate seminar
 
-**[Tensor Geometry and Arithmetic Cohomology](textbook/README.md)** · [Read online](textbook/Book.md) · [PDF](textbook/Tensor-Geometry-and-Arithmetic-Cohomology.pdf)
+**[Tensor Geometry and Arithmetic Cohomology](textbook/README.md)** · [Read online](textbook/Book.md) · [PDF](textbook/Tensor-Geometry-and-Arithmetic-Cohomology.pdf) · [Lean proofs](lean/Seminar.lean)
 
-Eight seminars connect arithmetic tensor geometry to the BSD rank and leading coefficient arguments. Each chapter combines a worked example, a proof and a test of its hypotheses. The [instructor guide](textbook/Instructor.md) includes oral questions and a practice generator for human and AI readers.
+Eight seminars connect arithmetic tensor geometry to the BSD rank and leading coefficient arguments. Each of the 24 lessons has a companion page with definitions, a theorem, a worked example and runnable Lean code. [Find a theorem by chapter](textbook/README.md#studying-the-lean-proofs). The [instructor guide](textbook/Instructor.md) includes oral questions and a practice generator for human and AI readers.
 
 ## Research notes
 
@@ -45,6 +45,6 @@ Eight seminars connect arithmetic tensor geometry to the BSD rank and leading co
 
 ## Scope
 
-Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md). The full research claims remain with the cited authors.
+Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md) or [seminar](textbook/README.md#studying-the-lean-proofs). The full research claims remain with the cited authors.
 
 [Lean builds](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml) · Lean 4.24.0 · Standard library only · Run `lake build`
