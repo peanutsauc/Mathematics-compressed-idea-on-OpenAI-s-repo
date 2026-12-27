@@ -20,6 +20,7 @@ theorem triangleCost (ab bc ca n : Nat)
 
 | Question | Reading path |
 | --- | --- |
+| What fixes the BSD leading coefficient? | [Synthetic arithmetic cohomology and strong BSD](preprints/bsd/strong.md) · [Check the release log](preprints/bsd/updates.py) |
 | How does the proposed proof of the BSD rank conjecture work? | [Both rank inequalities](preprints/bsd/roadmap.md) · [Find any of the 177 results](preprints/bsd/atlas.html) |
 | Can a random Gram matrix produce a basis? | [Positive probability](preprints/bsd/paper.md) · [Sampling bounds](preprints/bsd/sampling.md) |
 | Why does an arithmetic tensor have a geometric value? | [Connections across fields](preprints/atg/routes.md) · [Height inequality](preprints/atg/height.md) |
