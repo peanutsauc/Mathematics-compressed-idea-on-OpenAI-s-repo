@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -16,4 +16,16 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "Motion"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Newton"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Discovery"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "MatrixLab"
 srcDir = "lean"

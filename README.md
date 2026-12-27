@@ -18,7 +18,13 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## Graduate proof studies
 
-**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [68-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [Deep.lean](lean/Deep.lean) · [Motion.lean](lean/Motion.lean) · [Worked examination](textbook/deep/Problems.md)
+**[Attempt the research problem without hints](textbook/trials/FirstAttempt.md)**. For an independent attempt, give a fresh reader only the contents of that file. Record the first proof before opening the [transfer problems](textbook/trials/Transfer.md) or the [examiner's key](textbook/trials/Examiner.md).
+
+**[Tensor-Methods.pdf](textbook/trials/Tensor-Methods.pdf)** is a 56-page study edition for a second group. It omits the elliptic argument. Its [matrix laboratory](textbook/trials/Matrix.md) and [six Lean theorems](lean/MatrixLab.lean) connect local tensor losses to a Taylor coefficient. Give this group the same research question after the reading.
+
+**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [93-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [Deep.lean](lean/Deep.lean) · [Motion.lean](lean/Motion.lean) · [Worked examination](textbook/deep/Problems.md)
+
+**[Chapter 9 · One global tensor from local estimates](textbook/deep/Newton.md)** asks how to discard an exponentially small fraction of a tensor power while controlling its norm. The answer leads to Newton cuts and simultaneous approximation. [Chapter 10](textbook/deep/Discovery.md) asks what a relative leading coefficient can determine, constructs a false solution that passes several tests, then isolates the missing arithmetic inputs. The 17 theorems in [Newton.lean](lean/Newton.lean) and [Discovery.lean](lean/Discovery.lean) check parts of these arguments. The full BSD deduction remains conditional here.
 
 **[Chapter 8 · Moving tensors and reading coefficients](textbook/deep/Motion.md)** develops the exterior-algebra proof of joint convexity and the weighted Gauss extension. Five solved problems and 22 Lean theorems accompany the chapter.
 

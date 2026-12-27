@@ -11,6 +11,10 @@ LEAN = (HERE.parents[1] / "lean" / "Deep.lean").read_text(encoding="utf8")
 MOTION = (HERE.parents[1] / "lean" / "Motion.lean").read_text(encoding="utf8")
 
 
+NEWTON = (HERE.parents[1] / "lean" / "Newton.lean").read_text(encoding="utf8")
+DISCOVERY = (HERE.parents[1] / "lean" / "Discovery.lean").read_text(encoding="utf8")
+
+
 def check(ok, name):
     if not ok:
         raise AssertionError(name)
@@ -182,7 +186,7 @@ def sources():
                 block=path.read_text(encoding="utf8").splitlines()[int(first)-1:int(last or first)]
                 check(any(line.startswith("theorem ") for line in block), url)
         for code in re.findall(r"^```lean\n(.*?)\n```$",text,re.S|re.M):
-            source = MOTION if f.name == "Motion.md" else LEAN
+            source = {"Motion": MOTION, "Newton": NEWTON, "Discovery": DISCOVERY}.get(f.stem, LEAN)
             check(code in source, "Lean listing drift in "+f.name)
     print("Source paths and Lean listings checked.")
 
