@@ -6,6 +6,10 @@ Why should tensor geometry interest a number theorist? Two tests can each succee
 
 The course follows selected arguments in the [December 2026 manuscripts](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15). It includes 24 mathematical exercises with solutions, 24 additional Lean challenges, an oral examination and links to the original proofs. Labels distinguish what the text proves, what a model illustrates and what a manuscript supplies. This is an independent AI-assisted reading course. The arrows between topics describe a teaching order. In particular the inverse problem in Chapter 3 is an optional exploration. The rank argument in Chapter 7 has its own inputs.
 
+## From the seminar to full proofs
+
+Use this seminar as a roadmap. The next book, **[Tensor Geometry and Strong BSD](deep/README.md)**, expands selected steps into 50 pages of proofs and worked problems. Begin with [the tensor restriction semiring](deep/Restrictions.md) or [the conductor-389 descent](deep/Descent.md). The [new Lean module](../lean/Deep.lean) includes a theorem giving one exact arithmetic progression for a finite family of samples under explicit local and convergence assumptions. See the [source guide](deep/Sources.md) for the unresolved dependencies of this exposition.
+
 ## Begin with a five-minute problem
 
 Both maps from a plane to a line have rank one. How large is their common kernel? Try projection onto the first coordinate twice. Then keep the first projection and change the second to projection onto the second coordinate. The ranks stay fixed. The common kernel drops from a line to zero.

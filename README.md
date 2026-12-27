@@ -16,6 +16,12 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## Graduate proof studies
+
+**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [50-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [17 Lean proofs](lean/Deep.lean) · [Worked examination](textbook/deep/Problems.md)
+
+When does averaging cut ranks fail by an unbounded amount? How can one probability law work for every tensor? Start with [the cut obstruction](textbook/deep/Restrictions.md) and [simultaneous comparison](textbook/deep/TwoErrors.md). For the arithmetic route, [compute three ranks from one cubic field](textbook/deep/Descent.md) and work through [the leading coefficient calculation](textbook/deep/Calibration.md). The [source guide](textbook/deep/Sources.md) distinguishes proved steps from research inputs.
+
 ## Graduate seminar
 
 **[Tensor Geometry and Arithmetic Cohomology](textbook/README.md)** · [Read online](textbook/Book.md) · [PDF](textbook/Tensor-Geometry-and-Arithmetic-Cohomology.pdf) · [Lean proofs](lean/Seminar.lean)
@@ -45,6 +51,6 @@ Eight seminars connect arithmetic tensor geometry to the BSD rank and leading co
 
 ## Scope
 
-Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md) or [seminar](textbook/README.md#studying-the-lean-proofs). The full research claims remain with the cited authors.
+Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md), [seminar](textbook/README.md#studying-the-lean-proofs) or [proof studies](textbook/deep/README.md). The full research claims remain with the cited authors.
 
 [Lean builds](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml) · Lean 4.24.0 · Standard library only · Run `lake build`
