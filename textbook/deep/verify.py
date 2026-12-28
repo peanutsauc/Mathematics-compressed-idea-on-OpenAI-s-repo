@@ -22,6 +22,11 @@ CENTRAL = (HERE.parents[1] / "lean" / "Central.lean").read_text(encoding="utf8")
 ISOGENY = (HERE.parents[1] / "lean" / "Isogeny.lean").read_text(encoding="utf8")
 
 
+PERIODS = (HERE.parents[1] / "lean" / "Periods.lean").read_text(encoding="utf8")
+LAYERS = (HERE.parents[1] / "lean" / "Layers.lean").read_text(encoding="utf8")
+REPETITION = (HERE.parents[1] / "lean" / "Repetition.lean").read_text(encoding="utf8")
+
+
 def check(ok, name):
     if not ok:
         raise AssertionError(name)
@@ -194,7 +199,8 @@ def sources():
                 check(any(line.startswith("theorem ") for line in block), url)
         for code in re.findall(r"^```lean\n(.*?)\n```$",text,re.S|re.M):
             source = {"Motion": MOTION, "Newton": NEWTON, "Discovery": DISCOVERY,
-                      "Derivative": ANCHORS, "Central": CENTRAL, "Isogeny": ISOGENY}.get(f.stem, LEAN)
+                      "Derivative": ANCHORS, "Central": CENTRAL, "Isogeny": ISOGENY,
+                      "Periods": PERIODS, "Detection": LAYERS, "Assembly": REPETITION}.get(f.stem, LEAN)
             check(code in source, "Lean listing drift in "+f.name)
     print("Source paths and Lean listings checked.")
 

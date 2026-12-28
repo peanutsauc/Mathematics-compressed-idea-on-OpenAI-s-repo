@@ -8,7 +8,7 @@
 
 Suppose an elliptic curve and a pair of twists give you an exact quotient of leading coefficients. Which individual leading coefficient have you learned? In the example of conductor 389 the quotient leaves two independent unknowns. Calculating three Selmer groups, correcting for missing Euler factors and fixing the two unknowns require three different arguments. The distinction becomes visible even at the prime three.
 
-This is the first set of proof studies following the [eight-meeting seminar](../README.md). It follows two routes. The tensor geometry route develops measurements compatible with arithmetic. The elliptic route starts from specified inputs in the arithmetic cohomology papers and reconstructs selected proofs downstream. Chapter 2 is **not** a proof of those inputs. The numbering below is local to this book.
+This is the first set of proof studies following the [eight-meeting seminar](../README.md). It follows three routes. The tensor geometry route develops measurements compatible with arithmetic. The elliptic route starts from specified inputs in the arithmetic cohomology papers and reconstructs selected proofs downstream. Chapter 2 is **not** a proof of those inputs. The finiteness route traces one of the hypotheses of Chapter 13 back to its arithmetic and geometric inputs. The numbering below is local to this book.
 
 ## Four curves and a general reduction
 
@@ -22,6 +22,14 @@ To learn how to give an entire proof in examples, read Chapters 11 and 12, close
 | Identify the remaining work for an arbitrary target | [Chapter 13](Central.md) | The arithmetic and analytic inputs in Sections 13.4–13.9 remain hypotheses in this text |
 
 The four examples use established theorems and cover ranks zero and one. The proof for an arbitrary rational curve is conditional. In particular, the conductor-389 calculation in Chapter 4 computes algebraic ranks and two-primary groups. It does not establish the full rank-two formula on its own.
+
+## The finiteness argument
+
+Start on page 125. Can the finiteness of every Selmer group rule out infinitely many locally trivial torsors? Explain the obstruction at one prime and the different obstruction across all primes. Build a family that survives every possible choice of a difference, then learn why the two comparisons must concern one measurement in one model.
+
+The proof of the packing estimate in Section 17.9 assumes a simultaneous classical law. Section 16.1 shows why that extra hypothesis can fail. The general packing theorem, arithmetic construction, tensorization and propagation of masks are outside inputs. Section 19.8 tracks the [December 25 correction](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md) and explains what finiteness would supply to the BSD argument.
+
+**Assess transfer.** Give a human or a fresh model only the [five questions](../trials/Finiteness.md) after study. The altered exponents and ternary coefficients require new calculations. Grade the first attempt against the [30-mark key](../trials/FinitenessKey.md). This test covers the finiteness chapters and is separate from the blind BSD study. No participant results are claimed.
 
 ## Where to begin
 
@@ -41,6 +49,11 @@ The four examples use established theorems and cover ranks zero and one. The pro
 | 102–108 | [12. A derivative, a generator and every prime](Derivative.md) | Prove the generator by height bounds. Control an infinite Fourier tail, isolate a square and account for bad reduction at five. |
 | 109–118 | [13. From one central value to every rank](Central.md) | Compute the determinant contraction, specialize on prime-dependent progressions and reconstruct the conditional one-twist argument. |
 | 119–124 | [14. Can you transfer the proof to another curve?](Isogeny.md) | Solve two further cases by computing component groups, periods and the index on the free lattice. |
+| 125–128 | [15. What finite descent leaves open](Periods.md) | Prove the Selmer image formula and preserve large periods for every signed difference. |
+| 129–134 | [16. Geometry without a joint probability law](Flags.md) | Use pivot sets and minors to derive curvature, four-point bounds and layer convexity. |
+| 135–140 | [17. Finding one pair after averaging](Collision.md) | Turn local image sizes into a join bound, apply packing and prove a special case by Gaussian comparison. |
+| 141–146 | [18. Detecting a digit through two reductions](Detection.md) | Derive both interleaving estimates, interpolate witnesses and control the endpoint error. |
+| 147–153 | [19. One model for all differences](Assembly.md) | Check the conversion factor and conditioning losses, then prove finiteness under explicit inputs. |
 
 **For a tensor seminar**, work through Chapters 1 and 2, then solve Questions 1 and 2. Continue with [Chapter 8](Motion.md). Prove the exterior identity on one subset before looking at the wire argument. When deriving joint convexity, explain why the number of moving legs survives the split even though their dimensions change. Reconstruct the proof of Theorem 2.10 with no common choice across fields at the start. Explain why compactness of the local spaces cannot select the initial geometric functional.
 
@@ -52,7 +65,7 @@ The four examples use established theorems and cover ranks zero and one. The pro
 
 ## What the Lean files establish
 
-The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Chapter 8](../../lean/Motion.lean), [9 for Chapter 9](../../lean/Newton.lean), [8 for Chapter 10](../../lean/Discovery.lean), [13 for Chapters 11–12](../../lean/Anchors.lean), [8 for Chapter 13](../../lean/Central.lean), [8 for Chapter 14](../../lean/Isogeny.lean) and [6 for the methods laboratory](../../lean/MatrixLab.lean) use Lean 4.24.0 with its standard library. The links below open the exact statements. The names after each link are assumptions or steps to audit when translating the theorem back into mathematics.
+The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Chapter 8](../../lean/Motion.lean), [9 for Chapter 9](../../lean/Newton.lean), [8 for Chapter 10](../../lean/Discovery.lean), [13 for Chapters 11–12](../../lean/Anchors.lean), [8 for Chapter 13](../../lean/Central.lean), [8 for Chapter 14](../../lean/Isogeny.lean), [6 for Chapter 15](../../lean/Periods.lean), [7 for Chapter 18](../../lean/Layers.lean), [6 for Chapters 18–19](../../lean/Repetition.lean) and [6 for the methods laboratory](../../lean/MatrixLab.lean) use Lean 4.24.0 with its standard library. The links below open the exact statements. The names after each link are assumptions or steps to audit when translating the theorem back into mathematics.
 
 | Sections | Checked statements | What still has to be supplied |
 | --- | --- | --- |
@@ -72,6 +85,9 @@ The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Cha
 | 12.4–12.10 | [Index exclusion, derivative interval and integer square](../../lean/Anchors.lean#L66-L121) | The bounds are modeled over rational numbers. Real heights, Mellin integration and the integrality theorem are separate inputs to the formal part. |
 | 13.3–13.11 | [Contraction and simultaneous conclusion from separate branches](../../lean/Central.lean#L13-L90) | The proof imports the earlier exact progression theorem. It assumes specific coordinate equations in integral bases. |
 | 14.4–14.8 | [Local residues, primitive image and the two cancellations](../../lean/Isogeny.lean#L18-L51) | Cohomology, real components and the canonical height limit are treated in prose. |
+| 15.3–15.5 | [Binary words, period bounds and lifting fibres](../../lean/Periods.lean#L16-L81) | The Kummer maps and the period predicate are justified in the text. |
+| 18.2–18.4 | [Short intervals, excess and the two-test budget](../../lean/Layers.lean#L14-L81) | Uses integer weights on a discrete grid. The continuous layer theorem is an input. |
+| 18.6–19.7 | [Cancellation, repeated sums and the same-measurement contradiction](../../lean/Repetition.lean#L12-L76) | The scalar inequalities are proved in integer units. Arithmetic witnesses and the flag realization remain outside Lean. |
 | M.4–M.8 | [Kernel equation, pairing and determinant expansion](../../lean/MatrixLab.lean#L20-L49) | The polynomial family has three rows. The general Smith basis argument and the analytic uniqueness proof are in the text. |
 
 Run these from the repository root.
@@ -86,12 +102,16 @@ lake env lean -DwarningAsError=true lean/MatrixLab.lean
 lake env lean -DwarningAsError=true lean/Anchors.lean
 lake env lean -DwarningAsError=true lean/Central.lean
 lake env lean -DwarningAsError=true lean/Isogeny.lean
+lake env lean -DwarningAsError=true lean/Periods.lean
+lake env lean -DwarningAsError=true lean/Layers.lean
+lake env lean -DwarningAsError=true lean/Repetition.lean
 python textbook/deep/verify.py
 python textbook/deep/verify_anchors.py
 python textbook/trials/verify_discovery.py
+python textbook/deep/verify_finiteness.py
 ```
 
-All three Python checks use Python 3.10+ and the standard library. The first checks finite matrix identities, the cubic-field arithmetic, local point counts, exterior signs, wire ratios, binomial modes, the plotted data, source links within this directory and agreement of printed code blocks with the Lean files. The second checks the two isogeny descents, the height and exponential inequalities, the Fourier coefficients against point counts, the valuation calculations and the companion curves. The third checks the examples, including 32,768 prefix families and 37,449 lists for the transfer problems, plus the lattice basis, pairing and determinant calculations of the methods edition. A finite test is evidence about its examples only. To regenerate Figure 8.1 run `python textbook/deep/envelopes.py`. To typeset the book, install ReportLab and the Tectonic executable and run the following from the root.
+All four Python checks use Python 3.10+ and the standard library. The first checks finite matrix identities, the cubic-field arithmetic, local point counts, exterior signs, wire ratios, binomial modes, the plotted data, source links within this directory and agreement of printed code blocks with the Lean files. The second checks the two isogeny descents, the height and exponential inequalities, the Fourier coefficients against point counts, the valuation calculations and the companion curves. The third checks the examples, including 32,768 prefix families and 37,449 lists for the transfer problems, plus the lattice basis, pairing and determinant calculations of the methods edition. The fourth checks signed coefficients, cyclic torsion images, all 441 pairs of full flags in the three-dimensional space over the two-element field, the minimum-minor formula, sorting costs, wraparound and common thresholds. A finite test is evidence about its examples only. To regenerate Figure 8.1 run `python textbook/deep/envelopes.py`. To typeset the book, install ReportLab and the Tectonic executable and run the following from the root.
 
 ```sh
 python textbook/deep/press.py textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf
@@ -109,7 +129,7 @@ The earlier [seminar book](../Book.md) gives the map of the subject. The studies
 | III. Arithmetic cohomology | Local models in Sections 3.2, 10.3–10.4 and 13.3–13.5 | Construct the category, exact sequences, realizations and integral determinant lines. |
 | IV. Periods and Galois comparison | Sections 3.3, 5.5 and 13.2–13.8 derive the valuation identities from coordinate inputs | Construct the marks and prove global determinant divisibility and specialization. |
 | V. Analytic realization | Sections 3.5–3.9 | Obtain the section potentials, reflection, regularity and growth from the arithmetic construction. |
-| VI. Rank and finiteness | The 2-descent in Chapter 4 and the four cases in Chapters 11, 12 and 14 | Establish both general rank inequalities and full finiteness of the Tate–Shafarevich group. |
+| VI. Rank and finiteness | The 2-descent in Chapter 4, the four cases in Chapters 11, 12 and 14 and conditional finiteness in Chapters 15–19 | Prove both general rank inequalities, nonclassical packing and the common arithmetic and tensor constructions used in Chapter 19. |
 | VII. The strong formula | The reference curves and the conditional deductions in Chapters 5, 10 and 13 | Prove the central volume comparison, global section identities and the descent of arithmetic coordinates over number fields. |
 
-This is an independent, AI-assisted exposition. It does not certify the complete strong BSD argument or reproduce the upstream Lean development. [Chapter 7](Sources.md), [Section 8.18](Motion.md#818-source-guide) and the source notes in Chapters 9–14 give the specific source edition and dependencies so that revisions can be compared theorem by theorem.
+This is an independent, AI-assisted exposition. It does not certify the complete strong BSD argument or reproduce the upstream Lean development. [Chapter 7](Sources.md), [Section 8.18](Motion.md#818-source-guide) and the source notes in Chapters 9–19 give the specific source edition and dependencies so that revisions can be compared theorem by theorem.

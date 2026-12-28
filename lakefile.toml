@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -40,4 +40,16 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "Isogeny"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Periods"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Layers"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Repetition"
 srcDir = "lean"

@@ -21,10 +21,12 @@ seminar.SYMBOLS.update({"≥": r"\ge", "∨": r"\vee", "▸": r"\blacktriangleri
 
 FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
          "Problems", "Sources", "Motion", "Newton", "Discovery",
-         "Anchor", "Derivative", "Central", "Isogeny"]
+         "Anchor", "Derivative", "Central", "Isogeny",
+         "Periods", "Flags", "Collision", "Detection", "Assembly"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison",
-         "Rank zero", "Rank one", "The central weight", "Isogenous curves"]
+         "Rank zero", "Rank one", "The central weight", "Isogenous curves",
+         "Descent towers", "Flag geometry", "Packing", "Two reductions", "Finiteness"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -52,7 +54,7 @@ def cover(path, methods=False):
     for i,txt in enumerate(titles):
         caption(48,641-66*i,txt,"Times-Roman",56 if methods else 64,"#FFF8E8")
     caption(52,524,"Local losses, simultaneous approximation and a singular matrix" if methods else
-            "Cut ranks, harmonic sampling and the curve of conductor 389",
+            "Tensor methods, four curves and the finiteness argument",
             "Helvetica",16)
     # The Cayley images of vertical lines in the right half-plane.
     ox,oy,R=306,312,170
@@ -94,34 +96,25 @@ def render():
     compact=preamble().replace(r"\par\smallskip\noindent", r"\par\noindent")
     part=[compact,r"""\hypertarget{contents}{}\pdfbookmark[1]{Contents}{contents.top}
 \renewcommand{\running}{Reading paths}
-{\sffamily\bfseries\fontsize{29}{33}\selectfont Two routes through the proofs\par}
-\begingroup\setlength{\parskip}{2.6pt}\fontsize{11.2}{14.4}\selectfont
+{\sffamily\bfseries\fontsize{29}{33}\selectfont Three routes through the proofs\par}
+\begingroup\setlength{\parskip}{3pt}\fontsize{11.4}{14.7}\selectfont
 \medskip
-For tensor geometry, take Chapters 1, 2, 8 and 9. For the arithmetic route,
-attempt Section 10.1 first. Read Chapters 11 and 12 for two complete examples.
-Chapter 13 gives the general reduction. Test yourself in Chapter 14.\par"""]
-    descriptions=[
-        "Restriction maps, compactness, transport and a divergence identity.",
-        "Two errors, the height inequality and simultaneous local laws.",
-        "From regularity of a wedge to a uniqueness theorem on a curved domain.",
-        "A complete calculation of three 2-Selmer groups using one cubic field.",
-        "Two calibrations and the remaining volume comparison.",
-        "Exercises, worked solutions and annotated extracts from the Lean file.",
-        "Source locations and imported inputs for Chapters 1 through 6.",
-        "Joint convexity, first-order loss and the weighted Gauss extension.",
-        "Newton cuts, simultaneous approximation and the global height inequality.",
-        "Discover the product relations, identify the missing data and test a false proof.",
-        "Descend by two isogenies and prove the absolute formula for the first curve.",
-        "Prove the generator, bound a derivative and handle the remaining primes.",
-        "Contract the integral lines and isolate the hypotheses for an arbitrary target.",
-        "Recompute the full formula on two isogenous curves, including the local indices."]
+For tensor geometry take Chapters 1, 2, 8 and 9. For the leading coefficient,
+attempt Section 10.1 before Chapters 11--14. For finiteness start at Chapter 15.
+Chapter 19 gives the conditional deduction and the remaining inputs.\par\medskip"""]
     chapters = [(HERE/(f+".md")).read_text(encoding="utf8").splitlines() for f in FILES]
     for i,ls in enumerate(chapters):
         title=ls[0].split(". ",1)[1]
-        part.append(r"\chapterline{"+str(i+1)+"}{"+title+"}{"+descriptions[i]+"}")
+        if i in (0, 7, 10, 14):
+            group = {0:"Foundations and descent", 7:"Tensor geometry and approximation",
+                     10:"The leading coefficient", 14:"Finiteness of the Tate--Shafarevich group"}[i]
+            part.append(r"\par\smallskip{\sffamily\bfseries\color{warm}"+group+r"\par}\nopagebreak")
+        k=str(i+1)
+        part.append(r"\noindent\hyperlink{p"+k+r"}{\makebox[2em][l]{\bfseries "+k+
+                    r"}"+title+r"}\hfill\pageref*{ch:"+k+r"}\par")
     part.append(r"""\smallskip\lead{Scope.} A named input is assumed at that step.
-The two reference curves use classical theorems. The general argument
-remains conditional. Lean checks the stated parts of each calculation.\par\endgroup""")
+The general argument remains
+conditional. Lean checks the stated parts of each calculation.\par\endgroup""")
     return assemble(part, [(str(i+1), SHORT[i], ls) for i,ls in enumerate(chapters)])
 
 
