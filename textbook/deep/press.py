@@ -20,9 +20,11 @@ seminar.SYMBOLS.update({"α": r"\alpha", "δ": r"\delta"})
 seminar.SYMBOLS.update({"≥": r"\ge", "∨": r"\vee", "▸": r"\blacktriangleright"})
 
 FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
-         "Problems", "Sources", "Motion", "Newton", "Discovery"]
+         "Problems", "Sources", "Motion", "Newton", "Discovery",
+         "Anchor", "Derivative", "Central", "Isogeny"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
-         "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison"]
+         "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison",
+         "Rank zero", "Rank one", "The central weight", "Isogenous curves"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -89,14 +91,15 @@ def preamble():
 
 
 def render():
-    part=[preamble(),r"""\hypertarget{contents}{}\pdfbookmark[1]{Contents}{contents.top}
+    compact=preamble().replace(r"\par\smallskip\noindent", r"\par\noindent")
+    part=[compact,r"""\hypertarget{contents}{}\pdfbookmark[1]{Contents}{contents.top}
 \renewcommand{\running}{Reading paths}
 {\sffamily\bfseries\fontsize{29}{33}\selectfont Two routes through the proofs\par}
+\begingroup\setlength{\parskip}{2.6pt}\fontsize{11.2}{14.4}\selectfont
 \medskip
-For the tensor route, take Chapters 1, 2, 8 and 9 in order.
-For the elliptic route, attempt Section 10.1 before reading the
-three ranks in Chapter 4 and the analytic argument in Chapter 3.
-Chapter 5 brings them together at conductor 389.\par\medskip"""]
+For tensor geometry, take Chapters 1, 2, 8 and 9. For the arithmetic route,
+attempt Section 10.1 first. Read Chapters 11 and 12 for two complete examples.
+Chapter 13 gives the general reduction. Test yourself in Chapter 14.\par"""]
     descriptions=[
         "Restriction maps, compactness, transport and a divergence identity.",
         "Two errors, the height inequality and simultaneous local laws.",
@@ -107,19 +110,18 @@ Chapter 5 brings them together at conductor 389.\par\medskip"""]
         "Source locations and imported inputs for Chapters 1 through 6.",
         "Joint convexity, first-order loss and the weighted Gauss extension.",
         "Newton cuts, simultaneous approximation and the global height inequality.",
-        "Discover the product relations, identify the missing data and test a false proof."]
+        "Discover the product relations, identify the missing data and test a false proof.",
+        "Descend by two isogenies and prove the absolute formula for the first curve.",
+        "Prove the generator, bound a derivative and handle the remaining primes.",
+        "Contract the integral lines and isolate the hypotheses for an arbitrary target.",
+        "Recompute the full formula on two isogenous curves, including the local indices."]
     chapters = [(HERE/(f+".md")).read_text(encoding="utf8").splitlines() for f in FILES]
     for i,ls in enumerate(chapters):
         title=ls[0].split(". ",1)[1]
         part.append(r"\chapterline{"+str(i+1)+"}{"+title+"}{"+descriptions[i]+"}")
-    part.append(r"""\medskip\lead{Prerequisites.} Chapters 1 and 2 use linear algebra and probability.
-The field tower uses weak convergence. Later chapters require local rings,
-complex analysis, number fields and elliptic curves.\par
-\lead{Proof conventions.} A labeled input is assumed at the stated step.
-A calculation in the text proves the result in its stated setting.
-Lean checks the precise statements in the accompanying modules.
-The cover shows vertical lines under the Cayley transform and the images of
-positive integer samples.""")
+    part.append(r"""\smallskip\lead{Scope.} A named input is assumed at that step.
+The two reference curves use classical theorems. The general argument
+remains conditional. Lean checks the stated parts of each calculation.\par\endgroup""")
     return assemble(part, [(str(i+1), SHORT[i], ls) for i,ls in enumerate(chapters)])
 
 
@@ -149,7 +151,7 @@ def assemble(part, chapters):
                 part.append(r"\par\medskip\noindent\includegraphics[width=\linewidth]{envelopes.pdf}\par")
             elif line.startswith("## "):
                 num,heading=line[3:].split(" ",1)
-                if num in ("M.2","M.8"):
+                if num in ("M.2","M.8","14.2"):
                     part.append(r"\clearpage")
                 part.append(r"\par\penalty-150\vspace{5pt}\pdfbookmark[2]{"+num+" "+heading+
                             r"}{sec"+num+r"}\subhead{"+num+r"\quad "+seminar.inline(heading)+"}")

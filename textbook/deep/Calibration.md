@@ -85,7 +85,7 @@ At three, the volume shift is zero while the local Euler quotient equals $`1/9`$
 
 ## 5.5 The first absolute anchor
 
-Write $`T_0`$ for a rank-zero twist, in particular $`F_0`$, and $`E_*`$ for $`y^2=x^3-x`$. Use the rank comparison to ensure that the rank-zero values are nonzero. The goal is to transport the established normalization for $`E_*`$, even when $`T_0`$ and $`E_*`$ are in different geometric isogeny classes.
+Write $`T_0`$ for a rank-zero twist, in particular $`F_0`$, and $`E_*`$ for $`y^2=x^3-x`$. Use the rank comparison to ensure that the rank-zero values are nonzero. Chapter 13 expands the argument. The goal is to transport the normalization for $`E_*`$, even when $`T_0`$ and $`E_*`$ are in different geometric isogeny classes.
 
 **Inputs at weight zero.** Fix a prime $`p`$. The determinant section $`\mathfrak z_{p,k}(C)`$ is regular and nonzero at weight $`k=0`$ for the curves under consideration. Its valuation means the valuation of its coordinate in a basis of the integral line. The weight-zero period and finite-condition calculations of paper V give, for an oriented real period $`\Omega_y`$,
 ```math
@@ -110,9 +110,9 @@ Repeat the preceding argument separately for every prime. Two positive rational 
 \frac{L(T_0,1)}{\mathcal B(T_0)}
 =\frac{L(E_*,1)}{\mathcal B(E_*)}=1.
 ```
-The last equality is the external CM calibration for the conductor-32 curve. Positivity is necessary. Valuations alone allow a sign. There is no claim that one sample lies simultaneously near weight zero at every prime.
+Theorem 11.1 supplies the last equality for the conductor-32 curve. Positivity is necessary. Valuations alone allow a sign. There is no claim that one sample lies simultaneously near weight zero at every prime.
 
-**The second anchor.** Let $`E_*^{(5)}`$ be the quadratic twist by five. We import the rank-one value and coefficient for this curve used in paper V. For any pair $`T_0,T_1`$ of geometrically isogenous rational elliptic curves of ranks zero and one, compare
+**The second anchor.** Let $`E_*^{(5)}`$ be the quadratic twist by five. Theorem 12.1 proves its rank and derivative formula using CM inputs. For any pair $`T_0,T_1`$ of geometrically isogenous rational elliptic curves of ranks zero and one, compare
 ```math
 T_1\times E_*,\qquad T_0\times E_*^{(5)} .
 ```
