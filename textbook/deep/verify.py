@@ -27,6 +27,10 @@ LAYERS = (HERE.parents[1] / "lean" / "Layers.lean").read_text(encoding="utf8")
 REPETITION = (HERE.parents[1] / "lean" / "Repetition.lean").read_text(encoding="utf8")
 
 
+CUT_BALANCE = (HERE.parents[1] / "lean" / "CutBalance.lean").read_text(encoding="utf8")
+PACKING = (HERE.parents[1] / "lean" / "Packing.lean").read_text(encoding="utf8")
+
+
 def check(ok, name):
     if not ok:
         raise AssertionError(name)
@@ -200,7 +204,8 @@ def sources():
         for code in re.findall(r"^```lean\n(.*?)\n```$",text,re.S|re.M):
             source = {"Motion": MOTION, "Newton": NEWTON, "Discovery": DISCOVERY,
                       "Derivative": ANCHORS, "Central": CENTRAL, "Isogeny": ISOGENY,
-                      "Periods": PERIODS, "Detection": LAYERS, "Assembly": REPETITION}.get(f.stem, LEAN)
+                      "Periods": PERIODS, "Detection": LAYERS, "Assembly": REPETITION,
+                      "Coupling": CUT_BALANCE, "Packing": PACKING}.get(f.stem, LEAN)
             check(code in source, "Lean listing drift in "+f.name)
     print("Source paths and Lean listings checked.")
 

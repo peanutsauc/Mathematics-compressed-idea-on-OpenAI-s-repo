@@ -22,11 +22,14 @@ seminar.SYMBOLS.update({"≥": r"\ge", "∨": r"\vee", "▸": r"\blacktriangleri
 FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
          "Problems", "Sources", "Motion", "Newton", "Discovery",
          "Anchor", "Derivative", "Central", "Isogeny",
-         "Periods", "Flags", "Collision", "Detection", "Assembly"]
+         "Periods", "Flags", "Collision", "Detection", "Assembly",
+         "RankLattices", "Center", "Coupling", "Variation", "Packing", "Independence"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison",
          "Rank zero", "Rank one", "The central weight", "Isogenous curves",
-         "Descent towers", "Flag geometry", "Packing", "Two reductions", "Finiteness"]
+         "Descent towers", "Flag geometry", "Packing", "Two reductions", "Finiteness",
+         "Rank lattices", "The center", "Coupling", "Second variation",
+         "Packing at finite scales", "Independence"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -97,17 +100,18 @@ def render():
     part=[compact,r"""\hypertarget{contents}{}\pdfbookmark[1]{Contents}{contents.top}
 \renewcommand{\running}{Reading paths}
 {\sffamily\bfseries\fontsize{29}{33}\selectfont Three routes through the proofs\par}
-\begingroup\setlength{\parskip}{3pt}\fontsize{11.4}{14.7}\selectfont
+\begingroup\setlength{\parskip}{2.2pt}\fontsize{11.0}{13.2}\selectfont
 \medskip
 For tensor geometry take Chapters 1, 2, 8 and 9. For the leading coefficient,
 attempt Section 10.1 before Chapters 11--14. For finiteness start at Chapter 15.
-Chapter 19 gives the conditional deduction and the remaining inputs.\par\medskip"""]
+Chapters 20--25 prove the packing result used in Chapter 17.\par\medskip"""]
     chapters = [(HERE/(f+".md")).read_text(encoding="utf8").splitlines() for f in FILES]
     for i,ls in enumerate(chapters):
         title=ls[0].split(". ",1)[1]
-        if i in (0, 7, 10, 14):
+        if i in (0, 7, 10, 14, 19):
             group = {0:"Foundations and descent", 7:"Tensor geometry and approximation",
-                     10:"The leading coefficient", 14:"Finiteness of the Tate--Shafarevich group"}[i]
+                     10:"The leading coefficient", 14:"Finiteness of the Tate--Shafarevich group",
+                     19:"Proof of the packing theorem"}[i]
             part.append(r"\par\smallskip{\sffamily\bfseries\color{warm}"+group+r"\par}\nopagebreak")
         k=str(i+1)
         part.append(r"\noindent\hyperlink{p"+k+r"}{\makebox[2em][l]{\bfseries "+k+

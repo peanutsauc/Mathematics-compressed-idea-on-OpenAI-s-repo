@@ -33,7 +33,7 @@ The question is how much the extra digit changes a pairing. The background $`F[x
 
 ## 17.3 What we assume about the tensor model
 
-We use the [tensorization theorem](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L43534-L43607) and the [independent pair lemma](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L44497-L44510) of the pinned manuscript as inputs. Here is the precise content needed in the proof. A gate is a reversible recoding of finitely many uniform bits. On the model it acts by an isometry respecting the operations on cuts. The dyadic sizes above allow the indicated permutations to be gates.
+We use the [tensorization theorem](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L43534-L43607) and the [independent pair lemma](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L44497-L44510) of the pinned manuscript in this chapter. Chapter 25 derives the second from the model properties. Here is the precise content needed in the proof. A gate is a reversible recoding of finitely many uniform bits. On the model it acts by an isometry respecting the operations on cuts. The dyadic sizes above allow the indicated permutations to be gates.
 
 **Readings.** The flag depends only on the partition into fibres. Its score is centered Gaussian with variance $`\log|\mathrm{im}(a)|`$. In independent coordinate blocks, joint readings add and their scores are independent. A reversible recoding may be used to exhibit those blocks. For two balanced readings on the same bits the model provides
 ```math
@@ -45,7 +45,7 @@ Entropy here uses natural logarithms. These are assertions about the realization
 
 **Independence.** The cuts on a finite block lie in a closed sublattice increasing with the block. To a classical list supported there we may adjoin a pair of the centered states used here on a disjoint block once the new pair has all exponential moments. The enlarged list is classical and the new pair independent of the old list. This property will justify taking independent copies. Independence of each individual score from each old score would be insufficient.
 
-## 17.4 A precise external packing theorem
+## 17.4 The packing theorem used here
 
 Write $`n=2^m`$ and $`H=\max(1,G)`$. A register consists of a root $`R`$ and endpoints $`E_i`$, indexed by vertices. Use countably many copies indexed by $`a`$. Here are the hypotheses of the [finite-scale theorem](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L4708-L4721) with its [array definition](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L4605-L4638).
 
@@ -63,7 +63,7 @@ in the pair law. The star always means the same weights in all these sums.
 ```math
 d(E_i,E_j)\le(2+10/P)H/\log n .
 ```
-The theorem supplies this implication. The task now is to prove all its hypotheses in our model. The hard theorem is the converse direction to the example in Section 16.7 in the sense of giving a universal upper bound.
+The theorem supplies this implication. The task now is to prove all its hypotheses in our model. Chapters 20–24 prove this theorem. The example in Section 16.7 shows why the limiting constant is sharp.
 
 ## 17.5 The right root and the individual scores
 
@@ -162,4 +162,4 @@ e^H\ge n e^{-B\epsilon/2}-\binom n2\exp(B\epsilon/2-P^{120}/8).
 ```
 Since $`\log n\le P^{105}`$, the second term is $`o(n)`$ and the first is $`(1-o(1))n`$. But $`H\le\sqrt P`$ and $`\log n=m\log2\ge P^{99}`$ for large $`P`$. This contradiction proves the special case. The resulting distance suffices by the gate and four-point argument in Section 17.8.
 
-**Why we cannot remove the extra assumption here.** The vector central limit theorem needs a covariance matrix of all root differences. In the plane of Section 16.7 put $`x=1`$. The root is zero and three endpoints give the indefinite matrix from Section 16.1. Even postulating a Gaussian vector with those pair covariances is impossible. A proof that uses only two endpoints at a time must replace the simultaneous maximum argument. The nonclassical packing theorem remains a genuine external input.
+**Why we cannot remove the extra assumption here.** The vector central limit theorem needs a covariance matrix of all root differences. In the plane of Section 16.7 put $`x=1`$. The root is zero and three endpoints give the indefinite matrix from Section 16.1. Even postulating a Gaussian vector with those pair covariances is impossible. A proof that uses only two endpoints at a time must replace the simultaneous maximum argument. Chapters 20–24 give that proof. Chapter 25 derives the needed independence from properties of the tensor model.

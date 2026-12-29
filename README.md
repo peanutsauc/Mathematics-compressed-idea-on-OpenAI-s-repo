@@ -22,7 +22,9 @@ theorem triangleCost (ab bc ca n : Nat)
 
 **[Tensor-Methods.pdf](textbook/trials/Tensor-Methods.pdf)** is a 56-page study edition for a second group. It omits the elliptic argument. Its [matrix laboratory](textbook/trials/Matrix.md) and [six Lean theorems](lean/MatrixLab.lean) connect local tensor losses to a Taylor coefficient. Give this group the same research question after the reading.
 
-**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [153-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [Deep.lean](lean/Deep.lean) · [Motion.lean](lean/Motion.lean) · [Worked examination](textbook/deep/Problems.md)
+**[Tensor Geometry and Strong BSD](textbook/deep/README.md)** · [188-page PDF](textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf) · [Deep.lean](lean/Deep.lean) · [Motion.lean](lean/Motion.lean) · [Worked examination](textbook/deep/Problems.md)
+
+**[Prove the packing theorem](textbook/deep/README.md#proof-of-the-packing-theorem)** in Chapters 20–25. How can you force a close pair without putting all the flags in one probability space? Construct [the center](textbook/deep/Center.md), build [one coupling](textbook/deep/Coupling.md) and [compare predictions across scales](textbook/deep/Packing.md). [CutBalance.lean](lean/CutBalance.lean) and [Packing.lean](lean/Packing.lean) check 13 steps. Try the [five new problems](textbook/trials/Packing.md) before reading the solutions.
 
 **[Study the finiteness argument](textbook/deep/README.md#the-finiteness-argument)** in Chapters 15–19. Start with the [Selmer tower](textbook/deep/Periods.md), prove the [geometry of flags](textbook/deep/Flags.md), then compare [one small difference](textbook/deep/Collision.md) with [repeated measurements](textbook/deep/Detection.md). The [conditional deduction](textbook/deep/Assembly.md) identifies the required arithmetic inputs. Try the [closed-book examination](textbook/trials/Finiteness.md) on changed hypotheses.
 
