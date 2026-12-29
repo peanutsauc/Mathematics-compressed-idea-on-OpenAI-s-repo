@@ -15,7 +15,7 @@ import build as seminar
 import verify
 import envelopes
 
-seminar.SYMBOLS.update({"α": r"\alpha", "δ": r"\delta"})
+seminar.SYMBOLS.update({"∉": r"\notin", "α": r"\alpha", "δ": r"\delta"})
 
 seminar.SYMBOLS.update({"≥": r"\ge", "∨": r"\vee", "▸": r"\blacktriangleright"})
 
@@ -24,7 +24,11 @@ FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
          "Anchor", "Derivative", "Central", "Isogeny",
          "Periods", "Flags", "Collision", "Detection", "Assembly",
          "RankLattices", "Center", "Coupling", "Variation", "Packing", "Independence",
-         "Vertical", "Grading", "Gaussian", "Extremal", "Twists", "Mean", "Readings", "Probes"]
+         "Vertical", "Grading", "Gaussian", "Extremal", "Twists", "Mean", "Readings", "Probes",
+         "SquareRules", "Relaxation", "Tape", "Digits",
+         "Delays", "SlotLaws", "Quotients", "Budgets",
+         "Reconstruction", "BasicSquare", "Shells", "Realization",
+         "Area", "Restriction", "GaussianLimit", "PolynomialLab"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison",
          "Rank zero", "Rank one", "The central weight", "Isogenous curves",
@@ -32,7 +36,11 @@ SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Rank lattices", "The center", "Coupling", "Second variation",
          "Packing at finite scales", "Independence",
          "Vertical flags", "Grading", "Gaussian coordinates", "Model selection",
-         "Two primes", "Small scales", "Entropy of readings", "Arithmetic probes"]
+         "Two primes", "Small scales", "Entropy of readings", "Arithmetic probes",
+         "Arithmetic squares", "Relaxing degree", "Saturated sections", "Recovering digits",
+         "The delay flag", "Slot laws", "Intervals and sections", "Budgets",
+         "Reconstruction", "Arithmetic inputs", "Two prime measurements", "Realizing cuts",
+         "The area bound", "Locating the kernel", "Gaussian flags", "Polynomial laboratory"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -110,6 +118,9 @@ attempt Section 10.1 before Chapters 11--14. For finiteness start at Chapter 15.
 Chapters 20--25 prove packing. Chapters 26--33 derive the model and degree bounds from arithmetic inputs.\par\medskip"""]
     chapters = [(HERE/(f+".md")).read_text(encoding="utf8").splitlines() for f in FILES]
     for i,ls in enumerate(chapters):
+        if i == 33:
+            part.append(r"\par\smallskip\noindent\hyperlink{squarecontents}{\bfseries Arithmetic squares and reconstruction, Chapters 34--49}\hfill\pageref*{squarecontents}\par")
+            break
         title=ls[0].split(". ",1)[1]
         if i in (0, 7, 10, 14, 19, 25):
             group = {0:"Foundations and descent", 7:"Tensor geometry and approximation",
@@ -119,14 +130,48 @@ Chapters 20--25 prove packing. Chapters 26--33 derive the model and degree bound
         k=str(i+1)
         part.append(r"\noindent\hyperlink{p"+k+r"}{\makebox[2em][l]{\bfseries "+k+
                     r"}"+title+r"}\hfill\pageref*{ch:"+k+r"}\par")
-    part.append(r"""\smallskip\lead{Scope.} A named input is assumed at that step.
-The general argument remains
-conditional. Lean checks the stated parts of each calculation.\par\endgroup""")
+    part.append(r"""\lead{Scope.} Named inputs are assumed locally. The general argument remains conditional.\par\endgroup""")
     return assemble(part, [(str(i+1), SHORT[i], ls) for i,ls in enumerate(chapters)])
+
+
+def square_guide(chapters):
+    part = [r"""\clearpage\hypertarget{squarecontents}{}\label{squarecontents}
+\pdfbookmark[1]{Arithmetic squares}{squarecontents.top}
+\renewcommand{\running}{Arithmetic squares}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont Two constructions of a square\par}
+\medskip
+Start with the example in Section 36.1. Can you recover the two summands
+from the number of sections at each width? Then read the first two chapters
+for the degree and exactness rules.\par
+\begingroup\setlength{\parskip}{3pt}\fontsize{11.7}{15.2}\selectfont"""]
+    for k, _, ls in chapters:
+        if int(k) < 34:
+            continue
+        if k in ("34", "40", "43", "49"):
+            title = {"34": "From horizontal sections to vertical flags",
+                     "40": "Rebuilding the square after taking quotients",
+                     "43": "Constructing a first model from arithmetic data",
+                     "49": "Independent calculation and inverse problem"}[k]
+            part.append(r"\par\medskip{\sffamily\bfseries\color{warm}"+title+r"\par}\nopagebreak")
+        title = ls[0].split(". ", 1)[1]
+        part.append(r"\noindent\hyperlink{p"+k+r"}{\makebox[2em][l]{\bfseries "+k+
+                    r"}"+title+r"}\hfill\pageref*{ch:"+k+r"}\par")
+    part.append(r"""\endgroup\bigskip
+\lead{A reconstruction test.} Close the book after Chapter 42.
+Explain how two different constructions of a reduction come to define the
+same subobject. After Chapter 47 explain why a formula for the length of
+a kernel does not locate that kernel in the flag.\par
+\lead{Scope.} Chapters 34--42 return to Section 27.1.
+Chapters 43--48 return to Section 33.1. Read Section 43.1 for the earlier
+arithmetic estimates assumed here. The full strong BSD argument remains
+conditional in this book.\par""")
+    return part
 
 
 def assemble(part, chapters):
     for k, short, ls in chapters:
+        if k == "34":
+            part.extend(square_guide(chapters))
         title=ls[0].split(". ",1)[1]
         part.append(r"\unit{"+k+"}{"+short+"}{"+title+r"}\label{ch:"+k+"}")
         mode=None

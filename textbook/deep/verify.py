@@ -35,6 +35,17 @@ TERMS = (HERE.parents[1] / "lean" / "Terms.lean").read_text(encoding="utf8")
 READINGS = (HERE.parents[1] / "lean" / "Readings.lean").read_text(encoding="utf8")
 PROBES = (HERE.parents[1] / "lean" / "Probes.lean").read_text(encoding="utf8")
 
+SQUARE_LEAN = {
+    chapter: (HERE.parents[1] / "lean" / (module + ".lean")).read_text(encoding="utf8")
+    for module, chapters in {
+        "Degree": ("SquareRules", "Relaxation"),
+        "Delays": ("Delays", "PolynomialLab"), "Bins": ("Budgets",),
+        "Shells": ("Shells",), "Area": ("Area",),
+        "GaussianLimit": ("GaussianLimit",)
+    }.items() for chapter in chapters
+}
+
+
 def check(ok, name):
     if not ok:
         raise AssertionError(name)
@@ -212,7 +223,8 @@ def sources():
                       "Coupling": CUT_BALANCE, "Packing": PACKING,
                       "Vertical": VERTICAL, "Grading": VERTICAL, "Gaussian": VERTICAL,
                       "Extremal": TERMS, "Twists": TERMS,
-                      "Mean": READINGS, "Readings": READINGS, "Probes": PROBES}.get(f.stem, LEAN)
+                      "Mean": READINGS, "Readings": READINGS, "Probes": PROBES,
+                      **SQUARE_LEAN}.get(f.stem, LEAN)
             check(code in source, "Lean listing drift in "+f.name)
     print("Source paths and Lean listings checked.")
 

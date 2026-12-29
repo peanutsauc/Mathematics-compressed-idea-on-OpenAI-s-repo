@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -76,4 +76,28 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "Probes"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Degree"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Delays"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Bins"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Shells"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Area"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "GaussianLimit"
 srcDir = "lean"
