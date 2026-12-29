@@ -30,6 +30,10 @@ REPETITION = (HERE.parents[1] / "lean" / "Repetition.lean").read_text(encoding="
 CUT_BALANCE = (HERE.parents[1] / "lean" / "CutBalance.lean").read_text(encoding="utf8")
 PACKING = (HERE.parents[1] / "lean" / "Packing.lean").read_text(encoding="utf8")
 
+VERTICAL = (HERE.parents[1] / "lean" / "Vertical.lean").read_text(encoding="utf8")
+TERMS = (HERE.parents[1] / "lean" / "Terms.lean").read_text(encoding="utf8")
+READINGS = (HERE.parents[1] / "lean" / "Readings.lean").read_text(encoding="utf8")
+PROBES = (HERE.parents[1] / "lean" / "Probes.lean").read_text(encoding="utf8")
 
 def check(ok, name):
     if not ok:
@@ -205,7 +209,10 @@ def sources():
             source = {"Motion": MOTION, "Newton": NEWTON, "Discovery": DISCOVERY,
                       "Derivative": ANCHORS, "Central": CENTRAL, "Isogeny": ISOGENY,
                       "Periods": PERIODS, "Detection": LAYERS, "Assembly": REPETITION,
-                      "Coupling": CUT_BALANCE, "Packing": PACKING}.get(f.stem, LEAN)
+                      "Coupling": CUT_BALANCE, "Packing": PACKING,
+                      "Vertical": VERTICAL, "Grading": VERTICAL, "Gaussian": VERTICAL,
+                      "Extremal": TERMS, "Twists": TERMS,
+                      "Mean": READINGS, "Readings": READINGS, "Probes": PROBES}.get(f.stem, LEAN)
             check(code in source, "Lean listing drift in "+f.name)
     print("Source paths and Lean listings checked.")
 

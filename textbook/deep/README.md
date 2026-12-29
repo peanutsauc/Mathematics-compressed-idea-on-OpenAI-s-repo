@@ -4,7 +4,7 @@
 
 **For a study group**, distribute [Tensor-Methods.pdf](../trials/Tensor-Methods.pdf) as a file before giving the same research question. This 56-page selection retains Chapters 1, 2, 8 and 9, omits the elliptic-curve argument and adds [a laboratory on singular matrices](../trials/Matrix.md). Page 50 contains the problem alone. Pages 51–56 recover a Taylor coefficient from arithmetic samples, compute it three ways and challenge the proof with four counterexamples. A reader of the full book can instead be assessed on reconstruction.
 
-**[Tensor-Geometry-and-Strong-BSD.pdf](Tensor-Geometry-and-Strong-BSD.pdf)** · 188 pages · [Packing theorem](#proof-of-the-packing-theorem) · [Four curves](#four-curves-and-a-general-reduction) · [Exam sheet](../trials/TwoCurves.md) · [Lean index](#what-the-lean-files-establish) · [Worked examination](Problems.md) · [Original manuscripts and dependencies](Sources.md)
+**[Tensor-Geometry-and-Strong-BSD.pdf](Tensor-Geometry-and-Strong-BSD.pdf)** · 227 pages · [Tensor model](#constructing-the-tensor-model) · [Packing theorem](#proof-of-the-packing-theorem) · [Four curves](#four-curves-and-a-general-reduction) · [Exam sheet](../trials/TwoCurves.md) · [Lean index](#what-the-lean-files-establish) · [Worked examination](Problems.md) · [Original manuscripts and dependencies](Sources.md)
 
 Suppose an elliptic curve and a pair of twists give you an exact quotient of leading coefficients. Which individual leading coefficient have you learned? In the example of conductor 389 the quotient leaves two independent unknowns. Calculating three Selmer groups, correcting for missing Euler factors and fixing the two unknowns require three different arguments. The distinction becomes visible even at the prime three.
 
@@ -27,7 +27,7 @@ The four examples use established theorems and cover ranks zero and one. The pro
 
 Start on page 125. Can the finiteness of every Selmer group rule out infinitely many locally trivial torsors? Explain the obstruction at one prime and the different obstruction across all primes. Build a family that survives every possible choice of a difference, then learn why the two comparisons must concern one measurement in one model.
 
-The proof of the packing estimate in Section 17.9 assumes a simultaneous classical law. Section 16.1 shows why that extra hypothesis can fail. Chapters 20–24 prove the general packing theorem under the hypotheses of Section 20.1. The arithmetic construction, tensorization and propagation of masks still require outside inputs. Section 19.8 tracks the [December 25 correction](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md) and explains what finiteness would supply to the BSD argument.
+The proof of the packing estimate in Section 17.9 assumes a simultaneous classical law. Section 16.1 shows why that extra hypothesis can fail. Chapters 20–24 prove the general packing theorem under the hypotheses of Section 20.1. Chapters 26–33 derive tensorization and the three degree bounds from arithmetic inputs. The initial square, quotient reconstruction, simultaneous field data, switches and mask propagation still require separate proofs. Section 19.8 tracks the [December 25 correction](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md) and explains what finiteness would supply to the BSD argument.
 
 **Assess transfer.** Give a human or a fresh model only the [five questions](../trials/Finiteness.md) after study. The altered exponents and ternary coefficients require new calculations. Grade the first attempt against the [30-mark key](../trials/FinitenessKey.md). This test covers the finiteness chapters and is separate from the blind BSD study. No participant results are claimed.
 
@@ -38,6 +38,22 @@ Read pages 154–188 after Chapters 16–17. If three line flags do not have a c
 Reconstruct the estimates in Section 24.3 before reading Section 24.4. Explain which contraction finds a lower bound, which compares scales and why a common target is essential in Section 23.5. Chapter 22 uses a diagonal subsequence for the countable collection of tests needed here. Section 25.5 names the remaining arithmetic inputs. The proof of packing by itself gives neither finiteness nor the leading coefficient.
 
 **After study**, hand a fresh reader the [closed-book examination](../trials/Packing.md) alone. It varies the cost, prior, observations and error scales. Compare the first submission with the [worked solutions and marking guide](../trials/PackingKey.md). No independent reader results are claimed.
+
+## Constructing the tensor model
+
+Read pages 189–227 after Chapters 16, 17, 20 and 25. The model has to work for every word before a close pair is chosen. Start with the two-coordinate example in Section 26.6. It shows why changing a local lattice gives an optimizer that can fail to scale linearly. Reconstruct the homogeneous mean in Section 31.6, then justify every earlier step that construction needs.
+
+| Question to answer without notes | Where to check | What still enters as a hypothesis |
+|---|---|---|
+| How does the index of a local change control a global distance? | [26.3–26.6](Vertical.md) | The local displacement and index theorems and the existence of good optimizing cuts |
+| What pays for the failure of reduction to commute with grading? | [27.4–27.5](Grading.md) | Arithmetic reduction, degree and reconstruction rules |
+| Why do Gaussian laws survive in each component of a slice? | [28.2–28.4](Gaussian.md) | An initial Gaussian family and the splitting rules for bundles |
+| Why choose a model by a sequence of optimizations? | [29.1–29.5](Extremal.md) | One full model meeting the initial bounds, with compactness from Chapter 27 |
+| How do orthogonality and conditioning lead to independence? | [30.1–30.5](Twists.md) | Two active primes with the comparisons derived in Chapters 27–28 |
+| How can good scales be used simultaneously? | [31.3–31.6](Mean.md) | A common list of nonnegative costs |
+| Why is a different arithmetic model for each word insufficient? | [33.1–33.5](Probes.md) | The initial-square theorem, field data and the separate switch estimates |
+
+The [examination](../trials/Tensorization.md) varies the support error, event mass, grid length, tree accuracy and continuity estimate for bit readings. Distribute it alone after studying Chapters 26–32. The [worked key](../trials/TensorizationKey.md) gives 30 marks and includes counterexamples. These exercises test reconstruction of individual arguments. No blind proof of strong BSD by an independent reader has been recorded here.
 
 ## Where to begin
 
@@ -68,6 +84,14 @@ Reconstruct the estimates in Section 24.3 before reading Section 24.4. Explain w
 | 173–177 | [23. What the second variation measures](Variation.md) | Separate the prediction error from squared distance and bound the discrepancy. |
 | 178–183 | [24. A prediction at many scales](Packing.md) | Compare two contractions, transfer the prediction and prove the finite-scale and sharp estimates. |
 | 184–188 | [25. Which independence does the proof need?](Independence.md) | Prove independence of fresh pairs from specified model properties. Identify the remaining inputs. |
+| 189–194 | [26. A vertical flag from local changes of lattice](Vertical.md) | Derive the support inequality, stability, height and increments. |
+| 195–199 | [27. Comparing two orders of modification](Grading.md) | Control errors in reduction on successive quotients and prove a comparison of degrees. |
+| 200–203 | [28. Keeping the Gaussian coordinates after a split](Gaussian.md) | Recover conditional laws of the apartment and two inequalities for changes of model. |
+| 204–208 | [29. Selecting a model that survives conditioning](Extremal.md) | Optimize over budgets, then force exact transport of expressions. |
+| 209–213 | [30. Why the argument uses two primes](Twists.md) | Use small and large twists, prove the product isometry and obtain independence. |
+| 214–217 | [31. A homogeneous mean from small scales](Mean.md) | Prove simultaneous approximation with an explicit bound on the number of leaves. |
+| 218–222 | [32. Entropy bounds for two readings](Readings.md) | Estimate the effect of changing a rare bit, then repair both margins of the joint law. |
+| 223–227 | [33. Choosing the model before the signed difference](Probes.md) | Verify two threshold inequalities and deduce the common degree bounds of Chapter 19. |
 
 **For a tensor seminar**, work through Chapters 1 and 2, then solve Questions 1 and 2. Continue with [Chapter 8](Motion.md). Prove the exterior identity on one subset before looking at the wire argument. When deriving joint convexity, explain why the number of moving legs survives the split even though their dimensions change. Reconstruct the proof of Theorem 2.10 with no common choice across fields at the start. Explain why compactness of the local spaces cannot select the initial geometric functional.
 
@@ -79,7 +103,7 @@ Reconstruct the estimates in Section 24.3 before reading Section 24.4. Explain w
 
 ## What the Lean files establish
 
-The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Chapter 8](../../lean/Motion.lean), [9 for Chapter 9](../../lean/Newton.lean), [8 for Chapter 10](../../lean/Discovery.lean), [13 for Chapters 11–12](../../lean/Anchors.lean), [8 for Chapter 13](../../lean/Central.lean), [8 for Chapter 14](../../lean/Isogeny.lean), [6 for Chapter 15](../../lean/Periods.lean), [7 for Chapter 18](../../lean/Layers.lean), [6 for Chapters 18–19](../../lean/Repetition.lean), [5 on cut order and balance](../../lean/CutBalance.lean), [8 on the packing estimates](../../lean/Packing.lean) and [6 for the methods laboratory](../../lean/MatrixLab.lean) use Lean 4.24.0 with its standard library. The links below open the exact statements. The names after each link are assumptions or steps to audit when translating the theorem back into mathematics.
+The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Chapter 8](../../lean/Motion.lean), [9 for Chapter 9](../../lean/Newton.lean), [8 for Chapter 10](../../lean/Discovery.lean), [13 for Chapters 11–12](../../lean/Anchors.lean), [8 for Chapter 13](../../lean/Central.lean), [8 for Chapter 14](../../lean/Isogeny.lean), [6 for Chapter 15](../../lean/Periods.lean), [7 for Chapter 18](../../lean/Layers.lean), [6 for Chapters 18–19](../../lean/Repetition.lean), [5 on cut order and balance](../../lean/CutBalance.lean), [8 on the packing estimates](../../lean/Packing.lean), [8 on vertical flags and grading](../../lean/Vertical.lean), [6 on selection and twists](../../lean/Terms.lean), [7 on interpolation and reading flags](../../lean/Readings.lean), [5 on probe costs](../../lean/Probes.lean) and [6 for the methods laboratory](../../lean/MatrixLab.lean) use Lean 4.24.0 with its standard library. The links below open the exact statements. The names after each link are assumptions or steps to audit when translating the theorem back into mathematics.
 
 | Sections | Checked statements | What still has to be supplied |
 | --- | --- | --- |
@@ -104,6 +128,10 @@ The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Cha
 | 18.6–19.7 | [Cancellation, repeated sums and the same-measurement contradiction](../../lean/Repetition.lean#L12-L76) | The scalar inequalities are proved in integer units. Arithmetic witnesses and the flag realization remain outside Lean. |
 | 20.2–22.4, 25.2 | [Cut minimizers, balance and zero sets](../../lean/CutBalance.lean#L12-L77) | The cut operations are abstract and the values integral. Limits, entropy and the construction of the coupling are in the text. |
 | 24.1–24.5 | [Contraction, excess and restoration of distance](../../lean/Packing.lean#L9-L73) | The scalar results use rational numbers. The geometric hypotheses and passage to the sharp bound require the proofs in the book. |
+| 26.4–28.4 | [Support, height, error control and rigidity](../../lean/Vertical.lean#L9-L75) | Scalar consequences of the support inequalities and degree rules over the rationals. |
+| 29.3–30.3 | [Transport of terms, weighted energy and two twists](../../lean/Terms.lean#L33-L117) | The proof on arbitrary finite expressions assumes the earlier distance equalities and the midpoint rule. The weighted list proof is finite. |
+| 31.3–32.4 | [Common trees, good weight, bit restoration and marginal repair](../../lean/Readings.lean#L23-L94) | The tree induction assumes interpolation respects the product map. The limit construction and entropy estimates are in the text. |
+| 33.3–33.5 | [Thresholds, mesh error, three costs and replication](../../lean/Probes.lean#L9-L42) | The scalar inequalities take the initial degree estimates as hypotheses. |
 | M.4–M.8 | [Kernel equation, pairing and determinant expansion](../../lean/MatrixLab.lean#L20-L49) | The polynomial family has three rows. The general Smith basis argument and the analytic uniqueness proof are in the text. |
 
 Run these from the repository root.
@@ -123,14 +151,19 @@ lake env lean -DwarningAsError=true lean/Layers.lean
 lake env lean -DwarningAsError=true lean/Repetition.lean
 lake env lean -DwarningAsError=true lean/CutBalance.lean
 lake env lean -DwarningAsError=true lean/Packing.lean
+lake env lean -DwarningAsError=true lean/Vertical.lean
+lake env lean -DwarningAsError=true lean/Terms.lean
+lake env lean -DwarningAsError=true lean/Readings.lean
+lake env lean -DwarningAsError=true lean/Probes.lean
 python textbook/deep/verify.py
 python textbook/deep/verify_anchors.py
 python textbook/trials/verify_discovery.py
 python textbook/deep/verify_finiteness.py
 python textbook/deep/verify_packing.py
+python textbook/deep/verify_tensorization.py
 ```
 
-All five Python checks use Python 3.10+ and the standard library. The first checks finite matrix identities, the cubic-field arithmetic, local point counts, exterior signs, wire ratios, binomial modes, the plotted data, source links within this directory and agreement of printed code blocks with the Lean files. The second checks the two isogeny descents, the height and exponential inequalities, the Fourier coefficients against point counts, the valuation calculations and the companion curves. The third checks the examples, including 32,768 prefix families and 37,449 lists for the transfer problems, plus the lattice basis, pairing and determinant calculations of the methods edition. The fourth checks signed coefficients, cyclic torsion images, all 441 pairs of full flags in the three-dimensional space over the two-element field, the minimum-minor formula, sorting costs, wraparound and common thresholds. The fifth checks 147 families of minimizing cuts, the conditional coupling on 102 chains, shared rounding and 1,500 scalar contractions using exact arithmetic. A finite test is evidence about its examples only. To regenerate Figure 8.1 run `python textbook/deep/envelopes.py`. To typeset the book, install ReportLab and the Tectonic executable and run the following from the root.
+All six Python checks use Python 3.10+ and the standard library. The first checks finite matrix identities, the cubic-field arithmetic, local point counts, exterior signs, wire ratios, binomial modes, the plotted data, source links within this directory and agreement of printed code blocks with the Lean files. The second checks the two isogeny descents, the height and exponential inequalities, the Fourier coefficients against point counts, the valuation calculations and the companion curves. The third checks the examples, including 32,768 prefix families and 37,449 lists for the transfer problems, plus the lattice basis, pairing and determinant calculations of the methods edition. The fourth checks signed coefficients, cyclic torsion images, all 441 pairs of full flags in the three-dimensional space over the two-element field, the minimum-minor formula, sorting costs, wraparound and common thresholds. The fifth checks 147 families of minimizing cuts, the conditional coupling on 102 chains, shared rounding and 1,500 scalar contractions using exact arithmetic. The sixth checks support and contraction on 28,561 pairs, conditional laws, equal-weight interpolation on a tripod, marker arrangements, 40,588 table repairs, binomial inversion and 1,305,088 threshold positions. A finite test is evidence about its examples only. To regenerate Figure 8.1 run `python textbook/deep/envelopes.py`. To typeset the book, install ReportLab and the Tectonic executable and run the following from the root.
 
 ```sh
 python textbook/deep/press.py textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf
@@ -148,7 +181,7 @@ The earlier [seminar book](../Book.md) gives the map of the subject. The studies
 | III. Arithmetic cohomology | Local models in Sections 3.2, 10.3–10.4 and 13.3–13.5 | Construct the category, exact sequences, realizations and integral determinant lines. |
 | IV. Periods and Galois comparison | Sections 3.3, 5.5 and 13.2–13.8 derive the valuation identities from coordinate inputs | Construct the marks and prove global determinant divisibility and specialization. |
 | V. Analytic realization | Sections 3.5–3.9 | Obtain the section potentials, reflection, regularity and growth from the arithmetic construction. |
-| VI. Rank and finiteness | The 2-descent in Chapter 4, the four cases in Chapters 11, 12 and 14 and conditional finiteness in Chapters 15–19 with packing proved in Chapters 20–24 | Prove both general rank inequalities and the arithmetic and tensor constructions used in Chapters 19 and 25. |
+| VI. Rank and finiteness | The 2-descent in Chapter 4, the four cases in Chapters 11, 12 and 14 and conditional finiteness in Chapters 15–19 with packing and tensorization developed in Chapters 20–33 | Prove both general rank inequalities, the initial-square and reconstruction inputs, the simultaneous field data and the remaining switch and propagation estimates. |
 | VII. The strong formula | The reference curves and the conditional deductions in Chapters 5, 10 and 13 | Prove the central volume comparison, global section identities and the descent of arithmetic coordinates over number fields. |
 
-This is an independent, AI-assisted exposition. It does not certify the complete strong BSD argument or reproduce the upstream Lean development. [Chapter 7](Sources.md), [Section 8.18](Motion.md#818-source-guide) and the source notes in Chapters 9–25 give the specific source edition and dependencies so that revisions can be compared theorem by theorem.
+This is an independent, AI-assisted exposition. It does not certify the complete strong BSD argument or reproduce the upstream Lean development. [Chapter 7](Sources.md), [Section 8.18](Motion.md#818-source-guide) and the source notes in Chapters 9–33 give the specific source edition and dependencies so that revisions can be compared theorem by theorem.

@@ -23,13 +23,16 @@ FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
          "Problems", "Sources", "Motion", "Newton", "Discovery",
          "Anchor", "Derivative", "Central", "Isogeny",
          "Periods", "Flags", "Collision", "Detection", "Assembly",
-         "RankLattices", "Center", "Coupling", "Variation", "Packing", "Independence"]
+         "RankLattices", "Center", "Coupling", "Variation", "Packing", "Independence",
+         "Vertical", "Grading", "Gaussian", "Extremal", "Twists", "Mean", "Readings", "Probes"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison",
          "Rank zero", "Rank one", "The central weight", "Isogenous curves",
          "Descent towers", "Flag geometry", "Packing", "Two reductions", "Finiteness",
          "Rank lattices", "The center", "Coupling", "Second variation",
-         "Packing at finite scales", "Independence"]
+         "Packing at finite scales", "Independence",
+         "Vertical flags", "Grading", "Gaussian coordinates", "Model selection",
+         "Two primes", "Small scales", "Entropy of readings", "Arithmetic probes"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -100,18 +103,18 @@ def render():
     part=[compact,r"""\hypertarget{contents}{}\pdfbookmark[1]{Contents}{contents.top}
 \renewcommand{\running}{Reading paths}
 {\sffamily\bfseries\fontsize{29}{33}\selectfont Three routes through the proofs\par}
-\begingroup\setlength{\parskip}{2.2pt}\fontsize{11.0}{13.2}\selectfont
+\begingroup\setlength{\parskip}{1.0pt}\fontsize{10.7}{12.4}\selectfont
 \medskip
 For tensor geometry take Chapters 1, 2, 8 and 9. For the leading coefficient,
 attempt Section 10.1 before Chapters 11--14. For finiteness start at Chapter 15.
-Chapters 20--25 prove the packing result used in Chapter 17.\par\medskip"""]
+Chapters 20--25 prove packing. Chapters 26--33 derive the model and degree bounds from arithmetic inputs.\par\medskip"""]
     chapters = [(HERE/(f+".md")).read_text(encoding="utf8").splitlines() for f in FILES]
     for i,ls in enumerate(chapters):
         title=ls[0].split(". ",1)[1]
-        if i in (0, 7, 10, 14, 19):
+        if i in (0, 7, 10, 14, 19, 25):
             group = {0:"Foundations and descent", 7:"Tensor geometry and approximation",
                      10:"The leading coefficient", 14:"Finiteness of the Tate--Shafarevich group",
-                     19:"Proof of the packing theorem"}[i]
+                     19:"Proof of the packing theorem", 25:"Constructing the tensor model"}[i]
             part.append(r"\par\smallskip{\sffamily\bfseries\color{warm}"+group+r"\par}\nopagebreak")
         k=str(i+1)
         part.append(r"\noindent\hyperlink{p"+k+r"}{\makebox[2em][l]{\bfseries "+k+
@@ -154,6 +157,7 @@ def assemble(part, chapters):
                             r"}{sec"+num+r"}\subhead{"+num+r"\quad "+seminar.inline(heading)+"}")
             else:
                 line=line.replace("](../../lean/","]("+URL+"lean/")
+                line=line.replace("](../trials/","]("+URL+"textbook/trials/")
                 part.append(seminar.inline(line))
         if mode:
             raise ValueError("Open display at end of "+k)
