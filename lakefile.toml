@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -100,4 +100,36 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "GaussianLimit"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Witness"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Menu"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Mixture"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Differences"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Excess"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Ramps"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Losses"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ThresholdCost"
 srcDir = "lean"

@@ -41,7 +41,11 @@ SQUARE_LEAN = {
         "Degree": ("SquareRules", "Relaxation"),
         "Delays": ("Delays", "PolynomialLab"), "Bins": ("Budgets",),
         "Shells": ("Shells",), "Area": ("Area",),
-        "GaussianLimit": ("GaussianLimit",)
+        "GaussianLimit": ("GaussianLimit",),
+        "Witness": ("Witness", "Selection", "Synchronization", "Amplification"),
+        "Menu": ("Minimax",), "Mixture": ("Mixture", "FlagLaws"),
+        "Differences": ("Pascal",), "Excess": ("Excess",), "Ramps": ("Ramps",),
+        "ThresholdCost": ("Slack",), "Losses": ("ProbeBound",)
     }.items() for chapter in chapters
 }
 
@@ -197,6 +201,9 @@ def motion():
         check([j for j, val in enumerate(terms) if val == peak] == expected,
               "maximizing exponents")
         samples += 1
+    check((HERE/"Thresholds.svg").read_text(encoding="utf8") ==
+          envelopes.svg(envelopes.thresholds, envelopes.THRESHOLD_TITLE),
+          "Threshold graph drift")
     check((HERE/"Coefficient-envelopes.svg").read_text(encoding="utf8") == envelopes.svg(),
           "Figure 8.1 differs from plotted data")
     print(f"Exterior signs {cases} cases. Wire rounding {levels}. Binomial modes {samples}.")

@@ -28,7 +28,12 @@ FILES = ["Restrictions", "TwoErrors", "Sampling", "Descent", "Calibration",
          "SquareRules", "Relaxation", "Tape", "Digits",
          "Delays", "SlotLaws", "Quotients", "Budgets",
          "Reconstruction", "BasicSquare", "Shells", "Realization",
-         "Area", "Restriction", "GaussianLimit", "PolynomialLab"]
+         "Area", "Restriction", "GaussianLimit", "PolynomialLab",
+         "ScaleBook", "Witness", "Selection", "Synchronization",
+         "Amplification", "Minimax", "Mixture", "FlagLaws",
+         "Leaves", "RealBands", "IndexGain", "Pascal",
+         "Excess", "Ramps", "Slack", "ProbeBound",
+         "Inertia", "LocalLab"]
 SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Calibration", "Proof workshop", "Source guide", "Joint motion", "Newton cuts", "Relative comparison",
          "Rank zero", "Rank one", "The central weight", "Isogenous curves",
@@ -40,7 +45,12 @@ SHORT = ["Tensor restrictions", "Two errors", "Sampling", "Two-descent",
          "Arithmetic squares", "Relaxing degree", "Saturated sections", "Recovering digits",
          "The delay flag", "Slot laws", "Intervals and sections", "Budgets",
          "Reconstruction", "Arithmetic inputs", "Two prime measurements", "Realizing cuts",
-         "The area bound", "Locating the kernel", "Gaussian flags", "Polynomial laboratory"]
+         "The area bound", "Locating the kernel", "Gaussian flags", "Polynomial laboratory",
+         "Scales and quantifiers", "Interval witnesses", "Joint selection", "Synchronization",
+         "Repeated scores", "Minimax", "Weighted intervals", "Joint flag laws",
+         "Transport of leaves", "Real parameters", "Ramified indices", "Pascal inversion",
+         "Excess intersections", "Repairing thresholds", "Returning the slack", "The probe bound",
+         "Local coefficients", "Local laboratory"]
 OUT = "Tensor-Geometry-and-Strong-BSD.pdf"
 URL = "https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/"
 
@@ -111,7 +121,7 @@ def render():
     part=[compact,r"""\hypertarget{contents}{}\pdfbookmark[1]{Contents}{contents.top}
 \renewcommand{\running}{Reading paths}
 {\sffamily\bfseries\fontsize{29}{33}\selectfont Three routes through the proofs\par}
-\begingroup\setlength{\parskip}{1.0pt}\fontsize{10.7}{12.4}\selectfont
+\begingroup\setlength{\parskip}{0.65pt}\fontsize{10.7}{12.4}\selectfont
 \medskip
 For tensor geometry take Chapters 1, 2, 8 and 9. For the leading coefficient,
 attempt Section 10.1 before Chapters 11--14. For finiteness start at Chapter 15.
@@ -120,6 +130,7 @@ Chapters 20--25 prove packing. Chapters 26--33 derive the model and degree bound
     for i,ls in enumerate(chapters):
         if i == 33:
             part.append(r"\par\smallskip\noindent\hyperlink{squarecontents}{\bfseries Arithmetic squares and reconstruction, Chapters 34--49}\hfill\pageref*{squarecontents}\par")
+            part.append(r"\par\noindent\hyperlink{intervalcontents}{\bfseries Intervals and local indices, Chapters 50--67}\hfill\pageref*{intervalcontents}\par")
             break
         title=ls[0].split(". ",1)[1]
         if i in (0, 7, 10, 14, 19, 25):
@@ -145,7 +156,7 @@ from the number of sections at each width? Then read the first two chapters
 for the degree and exactness rules.\par
 \begingroup\setlength{\parskip}{3pt}\fontsize{11.7}{15.2}\selectfont"""]
     for k, _, ls in chapters:
-        if int(k) < 34:
+        if not 34 <= int(k) <= 49:
             continue
         if k in ("34", "40", "43", "49"):
             title = {"34": "From horizontal sections to vertical flags",
@@ -168,10 +179,44 @@ conditional in this book.\par""")
     return part
 
 
+def interval_guide(chapters):
+    part = [r"""\clearpage\hypertarget{intervalcontents}{}\label{intervalcontents}
+\pdfbookmark[1]{Intervals and local indices}{intervalcontents.top}
+\renewcommand{\running}{Intervals and local indices}
+{\sffamily\bfseries\fontsize{27}{31}\selectfont One interval for every test\par}
+\medskip
+Section 43.1 assumed a choice of intervals and estimates at the ramified
+primes. These chapters reconstruct both from earlier inputs. Begin with
+the two-row game in Section 50.1 or the two-branch experiment in Section 67.1.\par
+\begingroup\setlength{\parskip}{3pt}\fontsize{11.5}{15.0}\selectfont"""]
+    headings = {"50": "From one witness to a whole family",
+                "55": "A single square and its flag laws",
+                "60": "Ramification and the cost of a subquotient",
+                "67": "Independent calculation"}
+    for k, _, ls in chapters:
+        if not 50 <= int(k) <= 67:
+            continue
+        if k in headings:
+            part.append(r"\par\medskip{\sffamily\bfseries\color{warm}"+headings[k]+r"\par}\nopagebreak")
+        title = ls[0].split(". ", 1)[1]
+        part.append(r"\noindent\hyperlink{p"+k+r"}{\makebox[2em][l]{\bfseries "+k+
+                    r"}"+title+r"}\hfill\pageref*{ch:"+k+r"}\par")
+    part.append(r"""\endgroup\bigskip
+\lead{Two optimization problems.} Sections 63.3 and 64.4 develop
+finite refinements. Compare the least possible worst displacement
+with the least possible total displacement. Explain why the second
+quantity can enter an arithmetic degree bound.\par
+\lead{Scope.} The arithmetic comparison depends on the inputs listed in
+Section 50.4. The Lean excerpts prove selected finite steps.\par""")
+    return part
+
+
 def assemble(part, chapters):
     for k, short, ls in chapters:
         if k == "34":
             part.extend(square_guide(chapters))
+        elif k == "50":
+            part.extend(interval_guide(chapters))
         title=ls[0].split(". ",1)[1]
         part.append(r"\unit{"+k+"}{"+short+"}{"+title+r"}\label{ch:"+k+"}")
         mode=None
@@ -194,6 +239,8 @@ def assemble(part, chapters):
                 part.append(r"\[")
             elif line.endswith("](Coefficient-envelopes.svg)"):
                 part.append(r"\par\medskip\noindent\includegraphics[width=\linewidth]{envelopes.pdf}\par")
+            elif line.endswith("](Thresholds.svg)"):
+                part.append(r"\par\smallskip\noindent\makebox[\linewidth]{\includegraphics[width=.88\linewidth]{thresholds.pdf}}\par\nopagebreak")
             elif line.startswith("## "):
                 num,heading=line[3:].split(" ",1)
                 if num in ("M.2","M.8","14.2"):
@@ -275,6 +322,8 @@ if __name__=="__main__":
         directory=Path(temp)
         cover(directory/"cover.pdf", methods)
         envelopes.pdf(directory/"envelopes.pdf")
+        if not methods:
+            envelopes.pdf(directory/"thresholds.pdf", envelopes.thresholds)
         (directory/"text.tex").write_text(method_reader() if methods else render(),encoding="utf8")
         subprocess.run(["tectonic","--keep-logs","text.tex"],cwd=directory,check=True)
         shutil.copyfile(directory/"text.pdf",dest)

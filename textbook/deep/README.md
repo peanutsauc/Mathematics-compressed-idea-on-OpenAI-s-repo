@@ -4,7 +4,7 @@
 
 **For a study group**, distribute [Tensor-Methods.pdf](../trials/Tensor-Methods.pdf) as a file before giving the same research question. This 56-page selection retains Chapters 1, 2, 8 and 9, omits the elliptic-curve argument and adds [a laboratory on singular matrices](../trials/Matrix.md). Page 50 contains the problem alone. Pages 51–56 recover a Taylor coefficient from arithmetic samples, compute it three ways and challenge the proof with four counterexamples. A reader of the full book can instead be assessed on reconstruction.
 
-**[Tensor-Geometry-and-Strong-BSD.pdf](Tensor-Geometry-and-Strong-BSD.pdf)** · 284 pages · [Arithmetic squares](#arithmetic-squares-and-reconstruction) · [Tensor model](#constructing-the-tensor-model) · [Packing theorem](#proof-of-the-packing-theorem) · [Four curves](#four-curves-and-a-general-reduction) · [Exam sheet](../trials/TwoCurves.md) · [Lean index](#what-the-lean-files-establish) · [Worked examination](Problems.md) · [Original manuscripts and dependencies](Sources.md)
+**[Tensor-Geometry-and-Strong-BSD.pdf](Tensor-Geometry-and-Strong-BSD.pdf)** · 340 pages · [Intervals and local indices](#intervals-and-local-indices) · [Arithmetic squares](#arithmetic-squares-and-reconstruction) · [Tensor model](#constructing-the-tensor-model) · [Packing theorem](#proof-of-the-packing-theorem) · [Four curves](#four-curves-and-a-general-reduction) · [Exam sheet](../trials/TwoCurves.md) · [Lean index](#what-the-lean-files-establish) · [Worked examination](Problems.md) · [Original manuscripts and dependencies](Sources.md)
 
 Suppose an elliptic curve and a pair of twists give you an exact quotient of leading coefficients. Which individual leading coefficient have you learned? In the example of conductor 389 the quotient leaves two independent unknowns. Calculating three Selmer groups, correcting for missing Euler factors and fixing the two unknowns require three different arguments. The distinction becomes visible even at the prime three.
 
@@ -67,6 +67,20 @@ The guide on page 228 opens three routes through Chapters 34–49. For a first c
 
 Try the [eight-question examination](../trials/Squares.md) without notes before opening the [worked key](../trials/SquaresKey.md). The 60 marks cover altered hypotheses and counterexamples. The [finite checks](verify_square.py) independently compute polynomial kernels by elimination. Section 48.7 separates the conditional finiteness route from the integral and analytic comparisons still required for a general leading coefficient.
 
+## Intervals and local indices
+
+The guide on page 285 opens Chapters 50–67. Return to [Section 43.1](BasicSquare.md) after this unit. It uses three conclusions that we can now reconstruct from the earlier hypotheses in [Section 50.4](ScaleBook.md).
+
+| Question | Where the proof turns | What still enters as an input |
+| --- | --- | --- |
+| Can one choice control every mesh slot? | [Selection](Selection.md) makes the array internal. [Minimax](Minimax.md) bounds its columns. [Weighting](Mixture.md) compensates for the lengths lost by slicing. | Individual existence at new indices, the common presentation and score rules, packing and synchronization generators. |
+| Why do the measurements survive that choice? | [Joint laws](FlagLaws.md) uses mixed differences. [Transport](Leaves.md) keeps the correct intersections. [Real bands](RealBands.md) transports the enclosing label. | The original ray certificate, exact diagram and restriction rules, and the weak curve hypotheses for relaxation. |
+| Why can many extra conditions have one price? | [Pascal inversion](Pascal.md) creates vanishing. [Excess cancellation](Excess.md) descends an inequality. [Normalization](Slack.md) restores the thresholds after division by the retained fraction. | The local station quotient, conductor comparison, absolute station constant and specialization of the filtered diagrams. |
+
+**Try a finite problem first.** For the threshold list `0, 5, 5, 5, 5`, require every increment to be zero or one. How small can you make the largest correction? How small can you make their sum? [Sections 63.3–63.4](Ramps.md) and [64.3–64.5](Slack.md) develop two finite refinements and explain how the second improves the local estimate for sparse violations. [Chapter 67](LocalLab.md) is an independent calculation in a two-branch model.
+
+Take the [80-mark examination](../trials/Intervals.md) before reading its [worked key](../trials/IntervalsKey.md). The [reproducible checks](verify_intervals.py) compare both optimizers with exhaustive searches and compute projected ranks directly from the original matrices. These tests and the Lean proofs of finite statements leave the upstream arithmetic inputs and the general leading-coefficient comparison open in this exposition.
+
 ## Where to begin
 
 | Pages | Chapter | What you should be able to prove after reading |
@@ -121,6 +135,24 @@ Try the [eight-question examination](../trials/Squares.md) without notes before 
 | 273–275 | [47. Locating the kernel inside the delay flag](Restriction.md) | Exclude cancellation across block boundaries and recover the optimizing cuts. |
 | 276–280 | [48. Gaussian flags and a balanced refinement](GaussianLimit.md) | Pass from the ray certificate to height-zero flags and bound a controlled flip. |
 | 281–284 | [49. A polynomial laboratory and an inverse problem](PolynomialLab.md) | Compute a constrained polynomial module, break a kernel formula and recover a multiset of delays. |
+| 286–288 | [50. Which choices have to be simultaneous?](ScaleBook.md) | Separate internal uniformity, four precisions and the upstream inputs. |
+| 289–291 | [51. What a single interval must witness](Witness.md) | Read the two scores and show that all chosen cuts pass the generator tests. |
+| 292–294 | [52. An internal family from individual existence](Selection.md) | Use germs, a finite cover and saturation to choose witnesses simultaneously. |
+| 295–297 | [53. Extending a passing cut to every slot](Synchronization.md) | Split at a bit boundary and pair a branch injection with its complement. |
+| 298–300 | [54. Why repetition preserves the degree](Amplification.md) | Transport both charges and obtain the mean bound of 3,000. |
+| 301–303 | [55. Solving the finite game inside the model](Minimax.md) | Prove the minimax implication, trim the support and obtain 26,000. |
+| 304–306 | [56. Building the interval with the right weights](Mixture.md) | Solve for the product coefficients and recover the desired post-slice probabilities. |
+| 307–309 | [57. The joint law survives the mixture](FlagLaws.md) | Recover joint cell masses, control representative errors and mix Gaussian couplings. |
+| 310–312 | [58. Moving arrays of flags through the square](Leaves.md) | Transport a permuted pair and identify which matrices can mix lanes. |
+| 313–315 | [59. Real bands and the direction of a degree inequality](RealBands.md) | Keep the enclosing label while identifying the actual real band. |
+| 316–318 | [60. One lattice for many interpolation conditions](IndexGain.md) | Rewrite a tuple of local conditions as a change of lattice on one image. |
+| 319–322 | [61. Pascal inversion over a common lattice](Pascal.md) | Derive orders of vanishing with a common unit and inverse Pascal. |
+| 323–325 | [62. Why excess intersections cancel](Excess.md) | Compare two reductions on one shared window and descend the numerical inequality. |
+| 326–328 | [63. Repairing integer thresholds optimally](Ramps.md) | Prove the exact least possible maximum displacement of integer thresholds. |
+| 329–331 | [64. Paying the error after normalization](Slack.md) | Remove the loss from dividing by the interval fraction and minimize the average change. |
+| 332–334 | [65. From a local index to the probe bound](ProbeBound.md) | Combine the restriction, width and ramification terms in the degree deficit. |
+| 335–337 | [66. Real orders, completed coefficients and inertia](Inertia.md) | Pass to real orders and show which local coefficients preserve the common lattice. |
+| 338–340 | [67. A laboratory with two branches](LocalLab.md) | Compute the rank changes over truncated polynomial rings and test two failure modes. |
 
 **For a tensor seminar**, work through Chapters 1 and 2, then solve Questions 1 and 2. Continue with [Chapter 8](Motion.md). Prove the exterior identity on one subset before looking at the wire argument. When deriving joint convexity, explain why the number of moving legs survives the split even though their dimensions change. Reconstruct the proof of Theorem 2.10 with no common choice across fields at the start. Explain why compactness of the local spaces cannot select the initial geometric functional.
 
@@ -132,7 +164,7 @@ Try the [eight-question examination](../trials/Squares.md) without notes before 
 
 ## What the Lean files establish
 
-The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Chapter 8](../../lean/Motion.lean), [9 for Chapter 9](../../lean/Newton.lean), [8 for Chapter 10](../../lean/Discovery.lean), [13 for Chapters 11–12](../../lean/Anchors.lean), [8 for Chapter 13](../../lean/Central.lean), [8 for Chapter 14](../../lean/Isogeny.lean), [6 for Chapter 15](../../lean/Periods.lean), [7 for Chapter 18](../../lean/Layers.lean), [6 for Chapters 18–19](../../lean/Repetition.lean), [5 on cut order and balance](../../lean/CutBalance.lean), [8 on the packing estimates](../../lean/Packing.lean), [8 on vertical flags and grading](../../lean/Vertical.lean), [6 on selection and twists](../../lean/Terms.lean), [7 on interpolation and reading flags](../../lean/Readings.lean), [5 on probe costs](../../lean/Probes.lean), 60 in the six modules for Chapters 34–49 and [6 for the methods laboratory](../../lean/MatrixLab.lean) use Lean 4.24.0 with its standard library. The links below open the exact statements. The names after each link are assumptions or steps to audit when translating the theorem back into mathematics.
+The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Chapter 8](../../lean/Motion.lean), [9 for Chapter 9](../../lean/Newton.lean), [8 for Chapter 10](../../lean/Discovery.lean), [13 for Chapters 11–12](../../lean/Anchors.lean), [8 for Chapter 13](../../lean/Central.lean), [8 for Chapter 14](../../lean/Isogeny.lean), [6 for Chapter 15](../../lean/Periods.lean), [7 for Chapter 18](../../lean/Layers.lean), [6 for Chapters 18–19](../../lean/Repetition.lean), [5 on cut order and balance](../../lean/CutBalance.lean), [8 on the packing estimates](../../lean/Packing.lean), [8 on vertical flags and grading](../../lean/Vertical.lean), [6 on selection and twists](../../lean/Terms.lean), [7 on interpolation and reading flags](../../lean/Readings.lean), [5 on probe costs](../../lean/Probes.lean), 60 in the six modules for Chapters 34–49, 89 in eight modules for Chapters 50–67 and [6 for the methods laboratory](../../lean/MatrixLab.lean) use Lean 4.24.0 with its standard library. The links below open the exact statements. The names after each link are assumptions or steps to audit when translating the theorem back into mathematics.
 
 | Sections | Checked statements | What still has to be supplied |
 | --- | --- | --- |
@@ -167,6 +199,14 @@ The [17 theorems for Chapters 1–6](../../lean/Deep.lean), [22 theorems for Cha
 | 44–45 | [Nine proofs on shells and equality of contributions](../../lean/Shells.lean) | The local equations and the real-period argument are inputs to the finite calculations. |
 | 46–47 | [Nine proofs on mesh sums and discrepancies](../../lean/Area.lean) | Arbitrary finite right-endpoint sums on a uniform rational mesh. Prime number estimates and block localization are in the text. |
 | 48 | [Nine proofs for the finite refinement](../../lean/GaussianLimit.lean) | The table construction preserves both lists of counts. The probability limits and ray certificate are outside Lean. |
+| 51–54 | [Witness.lean](../../lean/Witness.lean) · 10 | Penalty and length comparisons, propagation of averaging error on arbitrary binary trees. Selection in the external model is in the text. |
+| 55 | [Menu.lean](../../lean/Menu.lean) · 10 | Integer quantization, domination of rational payoffs and trimming. The convex separation argument is given in Section 55.3. |
+| 56–57 | [Mixture.lean](../../lean/Mixture.lean) · 10 | Weighted rectangular differences, clipping, normalization and distance bands for finite rational data. |
+| 61 | [Differences.lean](../../lean/Differences.lean) · 11 | Arbitrary-order forward differences of binomial columns and Pascal inversion over the rationals. The integral polynomial proof appears in Section 61.3. |
+| 62 | [Excess.lean](../../lean/Excess.lean) · 10 | Scalar inequalities on mixed windows, block telescoping and induction over filtration splits. Identifications of reductions are geometric inputs. |
+| 63 | [Ramps.lean](../../lean/Ramps.lean) · 16 | The greatest minorant, attainment of prefix minima and an exact criterion for any uniform error budget. |
+| 64 | [ThresholdCost.lean](../../lean/ThresholdCost.lean) · 8 | Every admissible final height has an attaining path, with an if-and-only-if test for a given total displacement budget. |
+| 61, 64–66 | [Losses.lean](../../lean/Losses.lean) · 14 | Row survival, rounding bounds, comparison through a common smaller cut and arithmetic assembly of degree inequalities. |
 | M.4–M.8 | [Kernel equation, pairing and determinant expansion](../../lean/MatrixLab.lean#L20-L49) | The polynomial family has three rows. The general Smith basis argument and the analytic uniqueness proof are in the text. |
 
 Run these from the repository root.
@@ -196,6 +236,14 @@ lake env lean -DwarningAsError=true lean/Bins.lean
 lake env lean -DwarningAsError=true lean/Shells.lean
 lake env lean -DwarningAsError=true lean/Area.lean
 lake env lean -DwarningAsError=true lean/GaussianLimit.lean
+lake env lean -DwarningAsError=true lean/Witness.lean
+lake env lean -DwarningAsError=true lean/Menu.lean
+lake env lean -DwarningAsError=true lean/Mixture.lean
+lake env lean -DwarningAsError=true lean/Differences.lean
+lake env lean -DwarningAsError=true lean/Excess.lean
+lake env lean -DwarningAsError=true lean/Ramps.lean
+lake env lean -DwarningAsError=true lean/Losses.lean
+lake env lean -DwarningAsError=true lean/ThresholdCost.lean
 python textbook/deep/verify.py
 python textbook/deep/verify_anchors.py
 python textbook/trials/verify_discovery.py
@@ -203,9 +251,10 @@ python textbook/deep/verify_finiteness.py
 python textbook/deep/verify_packing.py
 python textbook/deep/verify_tensorization.py
 python textbook/deep/verify_square.py
+python textbook/deep/verify_intervals.py
 ```
 
-All seven Python checks use Python 3.10+ and the standard library. The first checks finite matrix identities, the cubic-field arithmetic, local point counts, exterior signs, wire ratios, binomial modes, the plotted data, source links within this directory and agreement of printed code blocks with the Lean files. The second checks the two isogeny descents, the height and exponential inequalities, the Fourier coefficients against point counts, the valuation calculations and the companion curves. The third checks the examples, including 32,768 prefix families and 37,449 lists for the transfer problems, plus the lattice basis, pairing and determinant calculations of the methods edition. The fourth checks signed coefficients, cyclic torsion images, all 441 pairs of full flags in the three-dimensional space over the two-element field, the minimum-minor formula, sorting costs, wraparound and common thresholds. The fifth checks 147 families of minimizing cuts, the conditional coupling on 102 chains, shared rounding and 1,500 scalar contractions using exact arithmetic. The sixth checks support and contraction on 28,561 pairs, conditional laws, equal-weight interpolation on a tripod, marker arrangements, 40,588 table repairs, binomial inversion and 1,305,088 threshold positions. The seventh checks 157 kernel and overlap cases, 11,440 delay multisets, 6,558 uniform sums, 9,330 uneven meshes, 10,153 table repairs and the separate examination examples. A finite test is evidence about its examples only. To regenerate Figure 8.1 run `python textbook/deep/envelopes.py`. To typeset the book, install ReportLab and the Tectonic executable and run the following from the root.
+All eight Python checks use Python 3.10+ and the standard library. The first checks finite matrix identities, the cubic-field arithmetic, local point counts, exterior signs, wire ratios, binomial modes, the plotted data, source links within this directory and agreement of printed code blocks with the Lean files. The second checks the two isogeny descents, the height and exponential inequalities, the Fourier coefficients against point counts, the valuation calculations and the companion curves. The third checks the examples, including 32,768 prefix families and 37,449 lists for the transfer problems, plus the lattice basis, pairing and determinant calculations of the methods edition. The fourth checks signed coefficients, cyclic torsion images, all 441 pairs of full flags in the three-dimensional space over the two-element field, the minimum-minor formula, sorting costs, wraparound and common thresholds. The fifth checks 147 families of minimizing cuts, the conditional coupling on 102 chains, shared rounding and 1,500 scalar contractions using exact arithmetic. The sixth checks support and contraction on 28,561 pairs, conditional laws, equal-weight interpolation on a tripod, marker arrangements, 40,588 table repairs, binomial inversion and 1,305,088 threshold positions. The seventh checks 157 kernel and overlap cases, 11,440 delay multisets, 6,558 uniform sums, 9,330 uneven meshes, 10,153 table repairs and the separate examination examples. The eighth checks 559 distributions, 729 pairs of joint laws, 2,844 threshold tables, 1,615 exact forward differences, 2,169 two-branch ranks and 128 mixed-window examples, plus the examination data. A finite test is evidence about its examples only. To regenerate Figures 8.1 and 64.1 run `python textbook/deep/envelopes.py`. To typeset the book, install ReportLab and the Tectonic executable and run the following from the root.
 
 ```sh
 python textbook/deep/press.py textbook/deep/Tensor-Geometry-and-Strong-BSD.pdf
@@ -223,7 +272,7 @@ The earlier [seminar book](../Book.md) gives the map of the subject. The studies
 | III. Arithmetic cohomology | Local models in Sections 3.2, 10.3–10.4 and 13.3–13.5 | Construct the category, exact sequences, realizations and integral determinant lines. |
 | IV. Periods and Galois comparison | Sections 3.3, 5.5 and 13.2–13.8 derive the valuation identities from coordinate inputs | Construct the marks and prove global determinant divisibility and specialization. |
 | V. Analytic realization | Sections 3.5–3.9 | Obtain the section potentials, reflection, regularity and growth from the arithmetic construction. |
-| VI. Rank and finiteness | The 2-descent in Chapter 4, the four cases in Chapters 11, 12 and 14 and conditional finiteness in Chapters 15–19 with packing and tensorization developed in Chapters 20–33 and the square constructions in Chapters 34–48 | Prove both general rank inequalities, the arithmetic inputs of Section 43.1, the simultaneous field data and the remaining switch and propagation estimates. |
+| VI. Rank and finiteness | The 2-descent in Chapter 4, the four cases in Chapters 11, 12 and 14 and conditional finiteness in Chapters 15–19 with packing and tensorization developed in Chapters 20–33 and the square constructions in Chapters 34–48 and 50–66 | Prove both general rank inequalities, the upstream inputs of Section 50.4, the simultaneous field data and the remaining switch and propagation estimates. |
 | VII. The strong formula | The reference curves and the conditional deductions in Chapters 5, 10 and 13 | Prove the central volume comparison, global section identities and the descent of arithmetic coordinates over number fields. |
 
-This is an independent, AI-assisted exposition. It does not certify the complete strong BSD argument or reproduce the upstream Lean development. [Chapter 7](Sources.md), [Section 8.18](Motion.md#818-source-guide) and the source notes in Chapters 9–48 give the specific source edition and dependencies so that revisions can be compared theorem by theorem.
+This is an independent, AI-assisted exposition. It does not certify the complete strong BSD argument or reproduce the upstream Lean development. [Chapter 7](Sources.md), [Section 8.18](Motion.md#818-source-guide) and the source notes in Chapters 9–48 and 50–66 give the specific source edition and dependencies so that revisions can be compared theorem by theorem.

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img">
+<title>Two optimal repairs of thresholds 0, 5, 5, 5, 5</title>
+<rect width="680" height="300" fill="white"/>
+<text x="168" y="22" fill="#18364c" text-anchor="middle" font-size="17" font-family="Arial,sans-serif">Minimize the largest change</text>
+<polyline points="42.00,208.00 294.00,208.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="213" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">0</text>
+<polyline points="42.00,179.00 294.00,179.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="184" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">1</text>
+<polyline points="42.00,150.00 294.00,150.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="155" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">2</text>
+<polyline points="42.00,121.00 294.00,121.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="126" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">3</text>
+<polyline points="42.00,92.00 294.00,92.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="97" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">4</text>
+<polyline points="42.00,63.00 294.00,63.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="27" y="68" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">5</text>
+<polyline points="42.00,208.00 42.00,150.00" stroke="#c7a17d" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="42" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">0</text>
+<polyline points="105.00,63.00 105.00,121.00" stroke="#c7a17d" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="105" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">1</text>
+<polyline points="168.00,63.00 168.00,92.00" stroke="#c7a17d" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="168" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">2</text>
+<text x="231" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">3</text>
+<text x="294" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">4</text>
+<polyline points="42.00,208.00 105.00,63.00 168.00,63.00 231.00,63.00 294.00,63.00" stroke="#ad4b18" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<polyline points="42.00,150.00 105.00,121.00 168.00,92.00 231.00,63.00 294.00,63.00" stroke="#006c62" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="39.00,208.00 45.00,208.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="102.00,63.00 108.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165.00,63.00 171.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="228.00,63.00 234.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="291.00,63.00 297.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="41.00,150.00 43.00,150.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="104.00,121.00 106.00,121.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="167.00,92.00 169.00,92.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230.00,63.00 232.00,63.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="293.00,63.00 295.00,63.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="168" y="254" fill="#18364c" text-anchor="middle" font-size="16" font-family="Arial,sans-serif">Maximum 2     Total 5</text>
+<text x="512" y="22" fill="#18364c" text-anchor="middle" font-size="17" font-family="Arial,sans-serif">Minimize the total change</text>
+<polyline points="386.00,208.00 638.00,208.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="371" y="213" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">0</text>
+<polyline points="386.00,179.00 638.00,179.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="371" y="184" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">1</text>
+<polyline points="386.00,150.00 638.00,150.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="371" y="155" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">2</text>
+<polyline points="386.00,121.00 638.00,121.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="371" y="126" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">3</text>
+<polyline points="386.00,92.00 638.00,92.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="371" y="97" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">4</text>
+<polyline points="386.00,63.00 638.00,63.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="371" y="68" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">5</text>
+<polyline points="386.00,208.00 386.00,92.00" stroke="#c7a17d" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="386" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">0</text>
+<text x="449" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">1</text>
+<text x="512" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">2</text>
+<text x="575" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">3</text>
+<text x="638" y="227" fill="#465f72" text-anchor="middle" font-size="13" font-family="Arial,sans-serif">4</text>
+<polyline points="386.00,208.00 449.00,63.00 512.00,63.00 575.00,63.00 638.00,63.00" stroke="#ad4b18" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<polyline points="386.00,92.00 449.00,63.00 512.00,63.00 575.00,63.00 638.00,63.00" stroke="#006c62" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="383.00,208.00 389.00,208.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="446.00,63.00 452.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="509.00,63.00 515.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="572.00,63.00 578.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="635.00,63.00 641.00,63.00" stroke="#ad4b18" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="385.00,92.00 387.00,92.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="448.00,63.00 450.00,63.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="511.00,63.00 513.00,63.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="574.00,63.00 576.00,63.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="637.00,63.00 639.00,63.00" stroke="#006c62" fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="512" y="254" fill="#18364c" text-anchor="middle" font-size="16" font-family="Arial,sans-serif">Maximum 4     Total 4</text>
+<polyline points="340.00,8.00 340.00,256.00" stroke="#d9e2e8" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="46.00,283.00 80.00,283.00" stroke="#ad4b18" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="89" y="288" fill="#ad4b18" text-anchor="start" font-size="15" font-family="Arial,sans-serif">Original</text>
+<polyline points="185.00,283.00 219.00,283.00" stroke="#006c62" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="228" y="288" fill="#006c62" text-anchor="start" font-size="15" font-family="Arial,sans-serif">Repaired</text>
+<text x="641" y="288" fill="#465f72" text-anchor="end" font-size="14" font-family="Arial,sans-serif">Horizontal index, vertical order</text>
+</svg>
