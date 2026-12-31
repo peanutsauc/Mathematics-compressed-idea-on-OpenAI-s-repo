@@ -18,7 +18,9 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## Anonymous GLₙ submission
 
-**[From a crossing tensor to prime codes](preprints/gln/README.md)** follows five mathematical constructions in [constantterm/gln](https://github.com/constantterm/gln). Trace [two square-root estimates](preprints/gln/Codes.md), distinguish [three meanings of shtuka](preprints/gln/Shtukas.md), or try the [barcode laboratory](preprints/gln/bands.html). The [index](preprints/gln/Index.md) pairs 29 challenge statements with their solution declarations. Five Lean modules check selected finite arguments.
+**[What does reciprocity recover at a missing prime?](preprints/gln/Reciprocity.md)** Follow the [construction and uniqueness argument](preprints/gln/Assembly.md), see [how monodromy escapes the characteristic polynomial](preprints/gln/Monodromy.md), then derive the minimum rank tests for [block lengths](preprints/gln/RankTests.md) and [labelled segments](preprints/gln/Linked.md). [Try the offline laboratory](preprints/gln/ranks.html). Five new Lean modules check the finite arguments under explicit hypotheses.
+
+**[From a crossing tensor to prime codes](preprints/gln/README.md)** follows five mathematical constructions in [constantterm/gln](https://github.com/constantterm/gln). Trace [two square-root estimates](preprints/gln/Codes.md), distinguish [three meanings of shtuka](preprints/gln/Shtukas.md), or try the [barcode laboratory](preprints/gln/bands.html). The [index](preprints/gln/Index.md) pairs 29 challenge statements with their solution declarations. The first five Lean modules check selected finite arguments.
 
 ## Graduate proof studies
 

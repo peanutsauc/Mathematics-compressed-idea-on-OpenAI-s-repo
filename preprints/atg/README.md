@@ -11,6 +11,10 @@
 
 [From a crossing tensor to prime codes](../gln/README.md) · [Independent tensor factors](../gln/Codes.md) · [Sharp dimension of an interval family](../gln/Bars.md) · [Frobenius returns](../gln/Covers.md)
 
+**Exploration 6 · 31 December 2026**
+
+[From covers to reciprocity](../gln/Assembly.md) · [Rank excess in a filtered extension](../gln/Monodromy.md) · [Minimum rank tests](../gln/RankTests.md) · [The first rectangle in the segment order](../gln/Linked.md)
+
 Start with three points on a line. A label shared at 0 and 1 has a geometric price of one unit per bit. Add a reader at 2 and the price doubles. Move the reader between the first two points and the price returns to one. Now multiply the tensor by 8. The diagram stays the same, but a measurement at the prime 2 detects three orders of divisibility.
 
 **How can one inequality see both the diagram and the integer?** The papers below approach this question from different directions.

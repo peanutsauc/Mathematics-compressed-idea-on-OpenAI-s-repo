@@ -92,4 +92,4 @@ By induction the first $`M`$ power traces determine $`c_1,\ldots,c_M`$. A negati
 
 **Solution.** Determinants are invariant under conjugation. Without unitarity, a nontrivial two-by-two Jordan block at eigenvalue 1 and the identity both have factor $`(1-T)^2`$, yet only one fixes every vector. For unitary matrices an orthonormal eigenbasis exists, so equality of the characteristic root multisets does give conjugacy at that single place. A single global intertwiner for the representations is a further question.
 
-[Return to the source map and verification instructions](README.md)
+[Next · What has to match in Langlands reciprocity?](Reciprocity.md) · [Return to the source map and verification instructions](README.md)

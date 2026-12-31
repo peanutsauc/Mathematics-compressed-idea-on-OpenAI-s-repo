@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments", "SumTransport", "RankGaps", "ProbeSchedule", "SegmentCuts", "LinkedTests"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -152,4 +152,24 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "ChargeMoments"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "SumTransport"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "RankGaps"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ProbeSchedule"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "SegmentCuts"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "LinkedTests"
 srcDir = "lean"
