@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many coordinates? · Band laboratory</title>
+<style>
+:root{--ink:#132e38;--paper:#f6f6f0;--line:#ced9d5;--teal:#006559;--sum:#fff0cc;--muted:#476069;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 58px}
+header{border-top:4px solid var(--ink);padding-top:16px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+h1,h2{font-family:Georgia,serif;font-weight:500;margin:10px 0}
+h1{font-size:clamp(31px,5vw,47px);line-height:1.15}
+h2{font-size:24px;line-height:1.2}
+p{margin:6px 0 14px;max-width:74ch}
+nav,form,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+nav{margin:18px 0}
+button,select{font:inherit;font-size:14px;background:white;color:var(--ink);border:1px solid #8da4a2;border-radius:6px;padding:8px 11px;min-height:37px;cursor:pointer}
+button:hover{background:#e1efea}
+button:focus-visible,select:focus-visible{outline:3px solid #c55712;outline-offset:2px}
+button[aria-pressed=true],button.add{background:var(--ink);color:white}
+section{background:white;border:1px solid var(--line);padding:18px;border-radius:10px;min-width:0}
+.dashboard{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}
+.full{grid-column:1/-1}
+.bar{display:grid;align-items:center;gap:5px;grid-template-columns:4.5rem 1fr 2.25rem;margin:6px 0}
+.track{display:grid;gap:3px;grid-template-columns:repeat(5,1fr);align-items:center;font-family:var(--mono);font-size:14px;text-align:center}
+.tile{background:#eff3f3;min-height:34px;border-radius:4px;display:grid;place-items:center}
+.filled{color:#fff;font-weight:600}
+.remove{padding:1px;font-size:18px;min-height:32px}
+small,.help,label,.thin{font-size:14px;color:var(--muted)}
+form{border-top:1px solid var(--line);margin-top:13px;padding-top:14px}
+.kpis{display:flex;gap:8px;margin:8px 0 18px;flex-wrap:wrap}
+.kpis div{flex:1;background:#f0f5f3;padding:10px 14px;min-width:105px}
+.kpis b{display:block;font:33px Georgia,serif}
+.kpis .best{color:#fff;background:var(--teal)}
+#load{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;font:15px var(--mono)}
+#load div{text-align:center;padding:9px 0;border:1px solid var(--line)}
+#load small{font-size:12px;display:block;margin-bottom:4px}
+.hot{background:var(--sum)}
+table{border-collapse:separate;border-spacing:4px;table-layout:fixed;width:100%;font:15px var(--mono);text-align:center}
+td,th{padding:0;font-weight:400}
+td button{font:16px var(--mono);min-height:39px;padding:3px;width:100%;border:1px solid #d4dfdc;background:#f2f6f5}
+td .neighbor{background:var(--sum);color:#684417}
+th{font-size:13px;color:var(--muted)}
+.result{font:18px/1.55 var(--mono);padding:12px;background:#edf4f2;overflow-wrap:anywhere;border-left:4px solid var(--teal);margin:15px 0}
+#message{margin-top:8px;color:#8e3100}
+@media(max-width:700px){.dashboard{grid-template-columns:1fr}main{padding:20px 10px}section{padding:13px}.bar{grid-template-columns:3.3rem 1fr 2.25rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Chapter 4 · Order-one bands</div>
+<h1>How many coordinates do the bars need?</h1>
+<p>A coordinate may be reused after a gap. Two bars touching the same cut must use different coordinates. Explore why the maximum number of live bars can underestimate the answer.</p>
+</header>
+<nav id="examples" aria-label="Choose a configuration"></nav>
+<div class="dashboard">
+<section>
+<h2>Bars on five cells</h2>
+<p class="help">A row [i, j] includes both cells. Each e-number is a coordinate assigned by the greedy construction.</p>
+<div class="bar"><span class="thin">Interval</span><div class="track"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>
+<div id="bars"></div>
+<form id="edit">
+<label>First <select id="from"></select></label>
+<label>Last <select id="to"></select></label>
+<button class="add" type="submit">Add bar</button>
+<button type="button" id="clear">Clear</button>
+</form>
+<div id="message" role="alert"></div>
+</section>
+<section>
+<h2>The cost of a cut</h2>
+<div id="stats" aria-live="polite"></div>
+<p class="help">Cut i comes after cell i. Cut 0 comes before the first cell. Each box counts the distinct bars touching either side.</p>
+<div id="load"></div>
+<p id="why" style="margin-top:14px"></p>
+</section>
+<section>
+<h2>Interval ranks</h2>
+<p class="help">Choose a row i and column j. The entry counts bars that survive from i through j. The highlighted neighbors enter the difference.</p>
+<table id="grid" aria-label="Interval intersection dimensions"></table>
+</section>
+<section>
+<h2>Recover an endpoint pair</h2>
+<div id="explain" aria-live="polite"></div>
+<p class="help">Ranks outside cells 1–5 are zero. Change between Twin A and Twin B. All diagonal and adjacent entries agree, but the entry (1, 3) changes.</p>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const cells=5;
+function analyze(bars) {
+  const indices=Array.from({length:cells+1},(_,i)=>i);
+  const rank=(i,j)=>bars.filter(([a,b])=>a<=i && j<=b).length;
+  const loads=indices.map(i=>rank(i,i)+rank(i+1,i+1)-rank(i,i+1));
+  const peak=Math.max(...indices.map(i=>rank(i,i)));
+  const width=Math.max(...loads);
+  const ends=[];
+  const rows=bars.map(([a,b],id)=>({a,b,id})).sort((u,v)=>u.a-v.a||u.b-v.b||u.id-v.id);
+  for (const r of rows) {
+    const found=ends.findIndex(last=>last<r.a-1);
+    r.k=found<0 ? ends.length : found;
+    ends[r.k]=r.b;
+  }
+  const difference=(i,j)=>rank(i,j)-rank(i-1,j)-rank(i,j+1)+rank(i-1,j+1);
+  return {rank,loads,peak,width,rows,difference};
+}
+const examples=[
+  ['Touching',[[1,1],[2,2]]],
+  ['A free cell',[[1,1],[3,3]]],
+  ['Twin A',[[1,2],[2,3]]],
+  ['Twin B',[[1,3],[2,2]]],
+  ['Repeated bars',[[1,2],[1,2],[2,4],[3,5],[4,5]]]
+];
+const el=id=>document.getElementById(id);
+const make=(name,content,cls='')=>{
+  const n=document.createElement(name);
+  n.textContent=content;
+  n.className=cls;
+  return n;
+};
+const action=(s,fn,label,cls='')=>{
+  const b=make('button',s,cls);
+  b.type='button';
+  b.setAttribute('aria-label',label);
+  b.onclick=fn;
+  return b;
+};
+let bars=[], active=-1, start=1, stop=2;
+function selectExample(index){
+  bars=examples[index][1].slice();
+  active=index;
+  start=1;
+  stop=(index===2||index===3)?3:2;
+  render();
+}
+const colors=['#006559','#8b431a','#225d90','#684a82','#4b6638','#903968','#395b69','#733d32'];
+function render(){
+  const {rank,loads,peak,width,rows,difference}=analyze(bars);
+  el('message').textContent='';
+  Array.from(el('examples').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+  el('bars').replaceChildren();
+  if (!rows.length) el('bars').append(make('p','No bars. Add an interval to begin.','help'));
+  for (const {a,b,id,k} of rows) {
+    const line=make('div','','bar');
+    const track=make('div','','track');
+    for (let t=1;t<=cells;t++) {
+      const live=a<=t && t<=b;
+      const tile=make('span',live?'e'+(k+1):'',live?'tile filled':'tile');
+      if (live) tile.style.background=colors[k%colors.length];
+      track.append(tile);
+    }
+    line.append(make('span','['+a+', '+b+']','thin'),track,action('×',()=>{
+      bars.splice(id,1); active=-1; render();
+    },'Remove bar '+a+' through '+b+' on coordinate '+(k+1),'remove'));
+    el('bars').append(line);
+  }
+  const stats=make('div','','kpis');
+  for (const [name,num] of [['Bars',bars.length],['Peak live',peak],['Minimum n',width]]) {
+    const block=make('div',name,name==='Minimum n'?'best':'');
+    block.append(make('b',String(num)));
+    stats.append(block);
+  }
+  el('stats').replaceChildren(stats);
+  el('load').replaceChildren(...loads.map((q,i)=>{
+    const block=make('div','',q===width?'hot':'');
+    block.append(make('small','Cut '+i),make('b',String(q)));
+    return block;
+  }));
+  const cut=loads.indexOf(width);
+  el('why').textContent=width?'Cut '+cut+' needs '+rank(cut,cut)+' existing coordinates and '+
+    (width-rank(cut,cut))+' new ones. The assignment shown uses exactly '+width+' in total.':'The empty family needs no coordinates.';
+  const table=el('grid');
+  table.replaceChildren();
+  const top=make('tr','');
+  for(let i=0;i<=cells;i++) top.append(make('th',i?String(i):'i / j'));
+  table.append(top);
+  for(let i=1;i<=cells;i++) {
+    const tr=make('tr','');
+    tr.append(make('th',String(i)));
+    for(let j=1;j<=cells;j++) {
+      const td=make('td','');
+      if (i<=j) {
+        const picked=i===start && j===stop;
+        const close=(i===start||i===start-1)&&(j===stop||j===stop+1);
+        const button=action(String(rank(i,j)),()=>{
+          start=i;stop=j;render();
+          el('grid').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+        },'Cells '+i+' through '+j+', rank '+rank(i,j),close&&!picked?'neighbor':'');
+        button.setAttribute('aria-pressed',String(picked));
+        td.append(button);
+      }
+      tr.append(td);
+    }
+    table.append(tr);
+  }
+  const i=start, j=stop;
+  el('explain').replaceChildren(
+    make('p','How many bars start at '+i+' and end at '+j+'?'),
+    make('div',rank(i,j)+' − '+rank(i-1,j)+' − '+rank(i,j+1)+' + '+rank(i-1,j+1)+' = '+difference(i,j),'result'),
+    make('p','Start with every surviving bar. Remove the ones extending left, then those extending right. Restore the ones subtracted twice.')
+  );
+}
+for (const id of ['from','to']) {
+  for(let i=1;i<=cells;i++) el(id).append(make('option',String(i)));
+}
+el('from').value='1';el('to').value='3';
+el('edit').onsubmit=event=>{
+  event.preventDefault();
+  const a=Number(el('from').value), b=Number(el('to').value);
+  if (a>b) {el('message').textContent='The last cell must be at least the first cell.';return;}
+  bars.push([a,b]);active=-1;start=a;stop=b;render();
+};
+el('clear').onclick=()=>{bars=[];active=-1;render();};
+examples.forEach(([label],i)=>el('examples').append(action(label,()=>selectExample(i),label)));
+selectExample(0);
+</script>
+</body>
+</html>

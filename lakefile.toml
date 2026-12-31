@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -132,4 +132,24 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "ThresholdCost"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "NearSpan"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ProfileRank"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "BarRanks"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "CycleReturn"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ChargeMoments"
 srcDir = "lean"

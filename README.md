@@ -16,6 +16,10 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## Anonymous GLₙ submission
+
+**[From a crossing tensor to prime codes](preprints/gln/README.md)** follows five mathematical constructions in [constantterm/gln](https://github.com/constantterm/gln). Trace [two square-root estimates](preprints/gln/Codes.md), distinguish [three meanings of shtuka](preprints/gln/Shtukas.md), or try the [barcode laboratory](preprints/gln/bands.html). The [index](preprints/gln/Index.md) pairs 29 challenge statements with their solution declarations. Five Lean modules check selected finite arguments.
+
 ## Graduate proof studies
 
 **[Attempt the research problem without hints](textbook/trials/FirstAttempt.md)**. For an independent attempt, give a fresh reader only the contents of that file. Record the first proof before opening the [transfer problems](textbook/trials/Transfer.md) or the [examiner's key](textbook/trials/Examiner.md).
@@ -52,6 +56,7 @@ Eight seminars connect arithmetic tensor geometry to the BSD rank and leading co
 
 | Question | Reading path |
 | --- | --- |
+| Why does a Frobenius cycle contribute a local Euler factor? | [Cusp forms as covers](preprints/gln/Covers.md) · [Traces in Lean](lean/CycleReturn.lean) |
 | What fixes the BSD leading coefficient? | [Synthetic arithmetic cohomology and strong BSD](preprints/bsd/strong.md) · [Check the release log](preprints/bsd/updates.py) |
 | How does the proposed proof of the BSD rank conjecture work? | [Both rank inequalities](preprints/bsd/roadmap.md) · [Find any of the 177 results](preprints/bsd/atlas.html) |
 | Can a random Gram matrix produce a basis? | [Positive probability](preprints/bsd/paper.md) · [Sampling bounds](preprints/bsd/sampling.md) |
@@ -71,6 +76,6 @@ Eight seminars connect arithmetic tensor geometry to the BSD rank and leading co
 
 ## Scope
 
-Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math) and [Claude research](https://github.com/anthropics/formal-math). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md), [seminar](textbook/README.md#studying-the-lean-proofs) or [proof studies](textbook/deep/README.md). The full research claims remain with the cited authors.
+Independent, AI-assisted reading notes on selected [OpenAI manuscripts](https://github.com/openai/math), [Claude research](https://github.com/anthropics/formal-math) and the [anonymous GLₙ submission](https://github.com/constantterm/gln). The notes credit the original work, including classical arguments formalized by Claude. Each Lean proof checks the specific step or simplified model named in the [index](CONTENTS.md), [seminar](textbook/README.md#studying-the-lean-proofs), [proof studies](textbook/deep/README.md) or [GLₙ guide](preprints/gln/README.md). The full research claims remain with the cited authors.
 
 [Lean builds](https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/actions/workflows/lean.yml) · Lean 4.24.0 · Standard library only · Run `lake build`
