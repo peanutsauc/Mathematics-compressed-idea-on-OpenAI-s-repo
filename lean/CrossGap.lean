@@ -13,9 +13,13 @@ def Bound (x y c k : Int) : Prop :=
 The size condition only needs to be arranged under that contrary assumption. -/
 theorem nonnegAt (x y c k b : Int) (hk : 0 < k) (hb : 0 ≤ b) (hy : y ≤ b)
     (cost : x < 0 → c + b ≤ -(k*x)) (test : Bound x y c k) : 0 ≤ x := by
-  by_contra bad
+  by_cases bad : 0 ≤ x
+  · exact bad
   have hx : x < 0 := by omega
-  have neg : k*x < 0 := Int.mul_neg_of_pos_of_neg hk hx
+  have neg : k*x < 0 := by
+    have m := Int.mul_le_mul_of_nonneg_left (show x ≤ -1 by omega) (show 0 ≤ k by omega)
+    rw [Int.mul_neg, Int.mul_one] at m
+    omega
   have sq : 0 < k*k := Int.mul_pos hk hk
   have h : 2*(k*x) + c + b ≤ -1 := by have := cost hx; omega
   have h1 := Int.mul_le_mul_of_nonneg_right h (show 0 ≤ k*k by omega)
