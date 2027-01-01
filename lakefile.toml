@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments", "SumTransport", "RankGaps", "ProbeSchedule", "SegmentCuts", "LinkedTests", "UnitWindows", "BlockFaults", "IncidenceProbes", "TransferLoss", "NewtonTraces", "CrossingBudget", "PeriodCover", "LastIncrement", "SelectorCuts", "BallPatterns"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments", "SumTransport", "RankGaps", "ProbeSchedule", "SegmentCuts", "LinkedTests", "UnitWindows", "BlockFaults", "IncidenceProbes", "TransferLoss", "NewtonTraces", "CrossingBudget", "PeriodCover", "LastIncrement", "SelectorCuts", "BallPatterns", "HeckeRows", "ClosedLayers", "PoleBlocks", "SpectralWeights", "VolumeUnits"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -212,4 +212,24 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "BallPatterns"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "HeckeRows"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "ClosedLayers"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PoleBlocks"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "SpectralWeights"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "VolumeUnits"
 srcDir = "lean"
