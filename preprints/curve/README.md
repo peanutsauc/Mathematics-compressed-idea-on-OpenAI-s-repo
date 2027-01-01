@@ -1,6 +1,6 @@
 # The arithmetic tensor curve and the anonymous GLₙ proofs
 
-**Exploration 9 · 31 December 2026** · [Repository](../../README.md) · [Earlier GLₙ course](../gln/README.md) · [Arithmetic tensor geometry](../atg/README.md)
+**Explorations 9–10 · 31 December 2026 and 1 January 2027** · [Repository](../../README.md) · [Earlier GLₙ course](../gln/README.md) · [Arithmetic tensor geometry](../atg/README.md)
 
 A trace at one prime forgets the characteristic polynomial. Even all good Frobenius polynomials can forget a Kummer extension. Even the motion of three zeros can forget how much of a point's height lies on the stationary branch. What extra measurement repairs each loss?
 
@@ -16,7 +16,7 @@ This seminar follows that question across OpenAI's arithmetic tensor curve and t
 
 [OpenAI's history](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md) describes the scope and priority qualification. The [repository introduction](https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185) explains the different verification stages. An overlap in named conclusions does not establish a translation from the anonymous code.
 
-## Seven chapters
+## The curve and the anonymous proofs
 
 Each chapter includes a calculation to reproduce and an inference that would fail without an extra hypothesis.
 
@@ -30,7 +30,23 @@ Each chapter includes a calculation to reproduce and an inference that would fai
 | [6 · A point inside a multiple zero](Heights.md) | Why do four probes recover an axis while one exact share can distinguish rational point lines? | [SpectralWeights.lean](../../lean/SpectralWeights.lean) · [BranchCode.lean](../../lean/BranchCode.lean) |
 | [7 · Strong BSD and arithmetic volumes](Volume.md) | Which equality is imported into XV, Theorem 4.1? | [VolumeUnits.lean](../../lean/VolumeUnits.lean) |
 
-The sparse matrix classification, four-measurement exercise and degree-six precision bound are deductions in simplified models worked out here. Neither is attributed to the source papers. The model hypotheses matter. A prime is not an isolated matrix unit, and an arbitrary vector in height coordinates need not be a rational point.
+The sparse matrix classification, four-measurement exercise and degree-six precision bound are deductions in simplified models worked out here. These deductions are course exercises. The model hypotheses matter. A prime is not an isolated matrix unit, and an arbitrary vector in height coordinates need not be a rational point.
+
+## The leading coefficient
+
+**Exploration 10 · Chapters 8–12.** Paper XV uses a numerical result from the December 25 number-field paper. Follow its two deductions across the papers on synthetic arithmetic cohomology. All source links in these chapters are pinned to the same OpenAI revision as the first seven chapters. The names S2, S3 and S4 follow the titles on the manuscripts.
+
+| Chapter | Question to answer without looking | Companion |
+|---|---|---|
+| [8 · How the Euler product reaches the center](Ray.md) | How do the prime windows fix the phase of a unit known through its modulus? | [The closing argument](Ray.md#85-recover-the-unit-from-a-potential) |
+| [9 · Prime sums and two energies](Trace.md) | Why give every digit to a single Taylor coefficient? | [TraceBudget.lean](../../lean/TraceBudget.lean) |
+| [10 · The arithmetic inverse](Descent.md) | What can remain in an arithmetic cone if every local realization is invertible? | [ColumnOrder.lean](../../lean/ColumnOrder.lean) · [GraphLift.lean](../../lean/GraphLift.lean) |
+| [11 · The cost of a missing direction](Alphabet.md) | Which estimate works before descent, and what can be counted after it? | [CubeFibers.lean](../../lean/CubeFibers.lean) · [Projection lab](projection.html) |
+| [12 · Marked periods and the circle](Marked.md) | Where do the two powers of two go, and how does the zeta residue remove the torus? | [MarkedPeriods.lean](../../lean/MarkedPeriods.lean) |
+
+**Read with a pencil.** Begin with §8.5 and leave the harmonic value and the positive branch blank. Supply the positive branch from §§8.2–4 and Chapter 9. For the harmonic value, follow Chapters 10–11 through the geometric discrepancy or use the abelian part of descent and Chapter 12 through the circle. Return to §8.5, then attempt §12.7. The two deductions share inputs. Neither removes the need for finiteness, the comparison theorems or the smooth trace bound.
+
+[Download projection.html](https://raw.githubusercontent.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/main/preprints/curve/projection.html) and open it locally. Change the projection and the size of the square, then select an output to trace its fiber. The rectangular count, full histogram and inverse problem in §§11.5–6 are exercises developed here.
 
 ## Reading atlas
 
@@ -47,11 +63,14 @@ From the repository root, with the pinned Lean toolchain and a modern Node.js in
 ```sh
 lake build
 node preprints/curve/checks.js
+node preprints/curve/projection-check.js
 ```
 
-The seven Lean files import Std and check finite statements. Their scopes are identified at the point of use. The build does not import or compile the upstream Lean project.
+The twelve Lean modules in this seminar import Std and check finite statements. Their scopes are identified at the point of use. The build does not import or compile the upstream Lean project.
 
-The dependency-free script constructs the tensor-word maps directly and performs exact elimination with integers. It tests every loopless directed graph on one to three labeled vertices at lengths zero through five. Across **69 graphs** it compares **3,674** graph and weight cases and tests **854** explicit nonzero witnesses. For the height exercise it checks **577** unoriented primitive integer directions in the box of radius five, finds a collision for three probes and checks injectivity for four on this sample. In the opposite direction, the degree-six example produces 577 different exact shares for these points from one fixed axis. The script checks the recovered coefficients and the precision bound by integer arithmetic. The general proofs are in Chapters 3 and 6.
+[projection-check.js](projection-check.js) compares the closed formulas against independent enumeration of **12,660** boxes containing **334,380** words and all **832** settings of the lab. It checks **1,875** marked determinants plus the strict allocation boundaries, visibility example and adjugate obstruction.
+
+[checks.js](checks.js) constructs the tensor-word maps directly and performs exact elimination with integers. It tests every loopless directed graph on one to three labeled vertices at lengths zero through five. Across **69 graphs** it compares **3,674** graph and weight cases and tests **854** explicit nonzero witnesses. For the height exercise it checks **577** unoriented primitive integer directions in the box of radius five, finds a collision for three probes and checks injectivity for four on this sample. In the opposite direction, the degree-six example produces 577 different exact shares for these points from one fixed axis. The script checks the recovered coefficients and the precision bound by integer arithmetic. The general proofs are in Chapters 3 and 6.
 
 To check the index against the original guide files, run the following with a Git checkout or bare clone containing the pinned OpenAI commit.
 
@@ -61,7 +80,9 @@ node preprints/curve/audit.js /path/to/openai-math
 
 The audit reads two Git blobs and the embedded JSON, without executing upstream code. It verifies the titles, lengths, guide line numbers, labels, page hints, route coverage and destination counts. It does not check the mathematics behind a citation.
 
-## Final examination
+## Examination on Chapters 1–7
+
+The [second examination and answer key](Marked.md#127-reconstruct-the-proof-with-the-book-closed) cover Chapters 8–12.
 
 1. Remove the determinant condition at the one distinguished place. Explain which real exponent argument now has only a one-sided conclusion.
 2. Exhibit a family of pair tests that reads every multiplicity if the types are labeled. Explain why an unlabeled Gram matrix leaves a permutation ambiguity.

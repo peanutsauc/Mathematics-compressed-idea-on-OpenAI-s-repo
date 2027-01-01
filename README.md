@@ -16,6 +16,12 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## The strong BSD coefficient · Exploration 10
+
+**[Chapters 8–12](preprints/curve/README.md#the-leading-coefficient)** follow Paper XV's citation into the number-field proof. Start with [how the Euler product fixes the sign](preprints/curve/Ray.md), or work backward from [the regulator inside a period matrix](preprints/curve/Marked.md). The two proofs of the regular value share a subtle requirement. [Why do the local Lie coordinates need an arithmetic inverse?](preprints/curve/Descent.md)
+
+[Count every fiber of a projected box](preprints/curve/Alphabet.md) · [Five new Lean modules and reproducible checks](preprints/curve/README.md#reproducible-checks)
+
 ## The arithmetic tensor curve · Exploration 9
 
 **[Seven chapters on OpenAI's Family 389](preprints/curve/README.md)** follow the construction from tensor prices to [simultaneous Hecke equations](preprints/curve/Hecke.md), [local poles](preprints/curve/Reciprocity.md) and [heights of individual points](preprints/curve/Heights.md). Compare [the anonymous proof's sign estimate](preprints/curve/Sign.md) and audit [the use of the numerical BSD formula in XV](preprints/curve/Volume.md).

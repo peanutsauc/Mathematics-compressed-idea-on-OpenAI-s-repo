@@ -1,5 +1,7 @@
 # Tensor Geometry and Strong BSD
 
+**Further reading after the book.** [Follow the numerical coefficient over number fields](../../preprints/curve/README.md#the-leading-coefficient) and reconstruct the comparison with the arithmetic tensor curve. The later chapters contain solutions. Keep them separate from a blind attempt.
+
 **For a blind attempt**, send only the raw text of [FirstAttempt.md](../trials/FirstAttempt.md) to a fresh reader. Save the submission before showing this page, the book or the [five transfer problems](../trials/Transfer.md). The [examiner's notes](../trials/Examiner.md) contain a separate research rubric and complete solutions to those five problems. No independent participant results are reported here.
 
 **For a study group**, distribute [Tensor-Methods.pdf](../trials/Tensor-Methods.pdf) as a file before giving the same research question. This 56-page selection retains Chapters 1, 2, 8 and 9, omits the elliptic-curve argument and adds [a laboratory on singular matrices](../trials/Matrix.md). Page 50 contains the problem alone. Pages 51–56 recover a Taylor coefficient from arithmetic samples, compute it three ways and challenge the proof with four counterexamples. A reader of the full book can instead be assessed on reconstruction.

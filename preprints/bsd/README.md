@@ -2,6 +2,8 @@
 
 [Continue with the arithmetic tensor curve](../curve/Heights.md) for the point-level height comparison, then [track every factor of the arithmetic volume](../curve/Volume.md).
 
+[Trace the numerical coefficient](../curve/README.md#the-leading-coefficient) from the smooth prime estimate through Lie coordinates and the marked extension over the rationals.
+
 [Read the paper](paper.md) · [Exact examples](check.py) · [Finite Lean lemma](GramSupport.lean) · [Repository home](../../README.md)
 
 **Reading the full rank argument** · [Proof guide](roadmap.md) · [Find a theorem or lemma](atlas.html) · [Index generator](atlas.py)

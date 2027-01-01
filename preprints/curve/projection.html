@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One line through a square · Chapter 11</title>
+<style>
+:root{color-scheme:light;--ink:#17343d;--paper:#f6f5f0;--teal:#00665e;--edge:#cfdbd6;--hot:#fbba64}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.52 system-ui,sans-serif}main{max-width:1100px;padding:28px clamp(13px,3vw,32px);margin:auto}h1,h2,p{margin:0}h1{font:normal clamp(32px,5vw,55px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:.28em 0}h2{font-size:18px;margin-bottom:8px}header p{max-width:68ch;color:#425b61}small,.tag{font-size:12px;letter-spacing:.09em;font-weight:700;color:var(--teal);text-transform:uppercase}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:18px}.controls,.sheet{padding:19px;border:1px solid var(--edge);border-radius:16px;background:#fff}.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:22px 0 18px}label{display:grid;grid-template-columns:auto auto;flex:1;min-width:118px;font-size:14px}output{text-align:right;font-weight:bold;font-size:16px}input{grid-column:1/-1;accent-color:var(--teal);width:100%;margin:6px 0 0}button{background:#e9f1ed;color:var(--ink);border:1px solid transparent;border-radius:7px;font:600 14px system-ui;cursor:pointer;padding:8px 12px}button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #a25800;outline-offset:1px}button[aria-pressed=true]{background:var(--hot);color:#372512;border-color:#9b5000}button:disabled{cursor:default;color:#677679;border:1px dashed #b7c3bf;background:#fff;font-weight:400}#square{display:block;margin:auto;width:100%;max-width:415px;touch-action:manipulation}svg text{font:12px system-ui;fill:var(--ink)}#values{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;margin:14px 0;max-height:270px;overflow:auto;padding:4px}#values button{height:34px;padding:0;font-size:13px;font-variant-numeric:tabular-nums}#values .multi[aria-pressed=false]{background:var(--teal);color:#fff}.key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px}.key span:before{display:inline-block;content:"";vertical-align:-2px;height:12px;width:12px;margin-right:6px;border:1px solid var(--edge);background:#e9f1ed;border-radius:3px}.key .more:before{background:var(--teal)}.key .hole:before{background:#fff;border-style:dashed;border-color:#647e76}.key .chosen:before{background:var(--hot)}
+#focus{background:#fff2db;border-radius:10px;padding:12px;font-size:14px;min-height:73px;overflow-wrap:anywhere}#equation{font:normal 24px Georgia,serif}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}.stats strong{font-size:clamp(21px,3vw,30px);display:block;font-weight:550;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:#486469}.hint{font-size:14px;color:#415e63}.walk{margin-top:18px}.walk button{margin:4px 2px 6px 0}.walk p{font-size:15px;margin-top:10px}.bar{background:#e9f1ed;display:block;height:10px;border-radius:4px;overflow:hidden}.bar i{display:block;background:var(--teal);height:100%}.row{display:grid;grid-template-columns:82px 1fr 80px;gap:8px;align-items:center;font-size:14px;margin:7px 0}.row b{text-align:right}#proof{border-top:1px solid var(--edge);margin:14px 0;padding-top:13px}.details{font-variant-numeric:tabular-nums}a{color:var(--teal)}footer{margin-top:18px;font-size:13px} @media(max-width:720px){.layout{grid-template-columns:1fr}.controls,.sheet{padding:14px}.stats{grid-template-columns:1fr 1fr}.controls{gap:16px}.controls label{min-width:110px}main{padding-top:18px}}
+</style>
+<main>
+<header><div class="tag">Arithmetic tensor curve &nbsp; / &nbsp; Lab 11</div>
+<h1>One line through a square</h1>
+<p>Each dot is a pair of integers. Pick an output to highlight all pairs giving that value. These pairs form a single chain along the kernel of the projection.</p></header>
+<section class="controls" aria-label="Projection parameters">
+<label>Weight a <output id="oa" for="a"></output><input type="range" min="1" max="8" value="2" id="a"></label>
+<label>Weight b <output id="ob" for="b"></output><input type="range" min="1" max="8" value="3" id="b"></label>
+<label>Radius n <output id="on" for="n"></output><input type="range" min="0" max="12" value="4" id="n"></label>
+<button id="reset">Reset</button></section>
+<div class="layout"><section class="sheet"><h2 id="equation"></h2><p class="hint" id="step"></p>
+<svg viewBox="0 0 360 348" id="square" role="img" aria-label="Input lattice. The selected chain is highlighted."></svg>
+<div id="focus" aria-live="polite"></div></section>
+<section class="sheet"><div class="stats" id="stats"></div>
+<h2>Projected integers</h2>
+<div class="key"><span>One pair</span><span class="more">Multiple</span><span class="hole">Missing</span><span class="chosen">Selected</span></div>
+<div id="values" aria-label="Select a projected integer"></div>
+<h2>Fiber sizes</h2><div id="hist"></div>
+<p id="proof" class="details"></p><p class="hint" id="gaps"></p></section></div>
+<section class="sheet walk"><h2>Predict the next collision</h2>
+<button data-set="2,3,2">No collisions</button> <button data-set="2,3,3">First doubleton</button>
+<button data-set="2,3,6">First tripleton</button> <button data-set="4,6,6">Double both weights</button>
+<p id="challenge"></p><p class="hint">A<sub>j</sub> counts starts of j consecutive steps inside the square. Each chain of length L contributes max(L − j, 0). Take two differences to count chains of a specified length.</p>
+</section>
+<footer>Chapter 11, §§11.5–6 · The experiment runs entirely offline. <a href="https://github.com/peanutsauc/Mathematics-compressed-idea-on-OpenAI-s-repo/blob/main/preprints/curve/Alphabet.md">Read the proof on GitHub</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+function gcd(a,b){return b?gcd(b,a%b):a}
+let pick=6, table, n, a, b;
+function select(v){
+  pick=v;
+  const points=table[v], sx=x=>n?32+300*x/n:182, sy=y=>n?316-300*y/n:166;
+  const pos=([x,y])=>sx(x)+','+sy(y);
+  let svg='';
+  for(let i=0;i<=n;i++){
+    const p=sx(i),q=sy(i);
+    svg+='<path stroke="#e2e9e7" d="M'+p+' 16V316 M32 '+q+'H332"/>';
+    svg+='<text x="'+p+'" y="337" text-anchor="middle">'+i+'</text><text x="16" y="'+(q+4)+'" text-anchor="middle">'+i+'</text>';
+  }
+  svg+='<text x="347" y="337">x</text><text x="10" y="10">y</text>';
+  if(points.length>1)svg+='<polyline points="'+points.map(pos).join(' ')+'" fill="none" stroke="#b8690e" stroke-width="3"/>';
+  for(let x=0;x<=n;x++)for(let y=0;y<=n;y++){
+    const value=a*x+b*y, active=value===v;
+    svg+='<circle cx="'+sx(x)+'" cy="'+sy(y)+'" r="'+(active?8:4.5)+'" fill="'+(active?'#fbba64':'#297b78')+'" stroke="'+(active?'#874503':'#fff')+'" stroke-width="1.5"><title>('+x+', '+y+') → '+value+'</title></circle>';
+  }
+  el('square').innerHTML=svg;
+  el('focus').innerHTML='<strong>Output '+v+' · '+points.length+(points.length===1?' pair':' pairs')+'</strong><br>'+points.map(p=>'('+p.join(', ')+')').join(' &nbsp;→&nbsp; ');
+  el('values').querySelectorAll('button:enabled').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.value===pick)));
+}
+function render(){
+  [a,b,n]=['a','b','n'].map(id=>{el('o'+id).value=el(id).value;return +el(id).value});
+  const g=gcd(a,b),u=b/g,v=a/g,w=n+1,A=j=>Math.max(w-j*u,0)*Math.max(w-j*v,0);
+  table=Array.from({length:(a+b)*n+1},()=>[]);
+  for(let x=0;x<w;x++)for(let y=0;y<w;y++)table[a*x+b*y].push([x,y]);
+  const count=table.filter(t=>t.length).length, max=Math.max(...table.map(t=>t.length)), holes=(a+b)*n/g+1-count;
+  el('equation').textContent=a+'x + '+b+'y';
+  el('step').textContent='Primitive step ('+u+', −'+v+')  ·  0 ≤ x, y ≤ '+n;
+  el('stats').innerHTML=[[w*w,'Input pairs'],[count,'Distinct values'],[holes,'Lattice gaps'],[Math.log(count).toFixed(3),'Cost · ln N']].map(([x,l])=>'<div><strong>'+x+'</strong><span>'+l+'</span></div>').join('');
+  el('values').innerHTML=table.map((t,i)=>'<button value="'+i+'" class="'+(t.length>1?'multi':'')+'" aria-label="Output '+i+', '+t.length+' pairs" '+(t.length?'':'disabled')+'>'+i+'</button>').join('');
+  let bars='';
+  for(let k=1;k<=max;k++){
+    const h=A(k-1)-2*A(k)+A(k+1);
+    bars+='<div class="row"><span>'+k+(k===1?' pair':' pairs')+'</span><span class="bar"><i style="width:'+100*h/count+'%"></i></span><b>'+h+(h===1?' value':' values')+'</b></div>';
+  }
+  el('hist').innerHTML=bars;
+  el('proof').textContent='N = A₀ − A₁ = '+w*w+' − '+A(1)+' = '+count+'.';
+  el('gaps').textContent='The target lattice is '+(g===1?'ℤ':g+'ℤ')+'. Of '+(table.length-count)+' missing integers, '+holes+' belong to this lattice.';
+  el('challenge').textContent='At these weights the first doubleton appears at n = '+Math.max(u,v)+' and the first tripleton at n = '+2*Math.max(u,v)+'. The largest fiber now has '+max+(max===1?' point.':' points.');
+  select(table.findIndex(t=>t.length===max));
+}
+function preset(vals){['a','b','n'].forEach((id,i)=>el(id).value=vals[i]);render()}
+el('values').onclick=e=>{if(e.target.matches('button:enabled'))select(+e.target.value)};
+document.querySelectorAll('input').forEach(i=>i.oninput=render);
+document.querySelectorAll('[data-set]').forEach(btn=>btn.onclick=()=>preset(btn.dataset.set.split(',')));
+el('reset').onclick=()=>preset([2,3,4]);
+render();
+</script>
+</html>

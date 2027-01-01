@@ -1,6 +1,6 @@
 # 7. Strong BSD as a comparison of two volumes
 
-[Contents](README.md) · [Previous · Heights](Heights.md) · [Earlier BSD study](../bsd/README.md)
+[Contents](README.md) · [Previous · Heights](Heights.md) · [Next · The numerical input](Ray.md) · [Earlier BSD study](../bsd/README.md)
 
 What would it take to prove the leading coefficient formula *starting* with the arithmetic tensor curve? Paper XV is particularly useful because its Theorem 4.1 states both directions. We will keep two computations separate until their last line.
 
