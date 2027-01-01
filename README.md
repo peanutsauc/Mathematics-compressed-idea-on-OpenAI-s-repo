@@ -16,6 +16,10 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## [All sumset sizes of four integers](preprints/spectrum/README.md)
+
+**Research draft on Nathanson’s Problem 10.** For every positive order $`h`$, we give a recursive formula for the full range and its cardinality. A count of edges, triangles and parallelograms in each representation fiber leads to a short list of corrections. [Compute the range and witnesses](preprints/spectrum/spectrum.py) · [Orders 1–30](preprints/spectrum/sizes.txt) · [Local Lean proofs](lean/FourSpectrum.lean)
+
 ## [Seven below the maximum](preprints/seven/README.md)
 
 **Research note.** For a set of four integers, how many distinct sums of exactly $`h`$ elements can occur? We give a proof that for $`h\ge 6`$ the top twenty candidate sizes have exactly one gap, $`\binom{h+3}{3}-7`$. The exclusion holds already for $`h\ge4`$. The argument uses overlaps of lattice directions in a projected simplex.
