@@ -159,3 +159,33 @@ function examples() {
 examples();
 console.log(layers());
 console.log(testAxes());
+
+// Chapter 6.6. Convolve in Z[t] and reduce t^6=2. Recover the outer
+// product independently using the triangular equations in the text.
+function branchCode() {
+  const seen = new Set();
+  for (let x=-5; x<=5; ++x)
+    for (let y=-5; y<=5; ++y)
+      for (let z=-5; z<=5; ++z) {
+        const p = [x,y,z];
+        if (!(p.find(v => v !== 0) > 0) || p.map(BigInt).reduce(gcd) !== 1n) continue;
+        const v = [x,y,z,z], out = Array(7).fill(0);
+        for (let i=0; i<4; ++i) for (let j=0; j<4; ++j) out[i+j] += v[i]*v[j];
+        out[0] += 2*out.pop();
+        const c=out[5]/2, f=(out[4]-c)/2, e=out[3]/2-f;
+        const recovered = [out[0]-2*c, out[2]-2*e, c, out[1]/2, e, f];
+        const original = [x*x, y*y, z*z, x*y, x*z, y*z];
+        requireTrue(recovered.every((q,i)=>q===original[i]), {p,out,recovered});
+        if (p.join()==="1,2,-1") requireTrue(out.join()==="3,4,2,-6,-3,2",out);
+        // The same fixed factor u.u divides every share. Compare the six
+        // rational coefficients before division by that common factor.
+        const label = out.map(n=>fraction(n,x*x+y*y+z*z)).join();
+        requireTrue(!seen.has(label),{p,label});
+        seen.add(label);
+      }
+  const denom = 2n*324n*216n**5n*5n**24n;
+  requireTrue(2n**103n <= denom && denom < 2n**104n, "degree-six precision");
+  requireTrue(seen.size===577,"direction count");
+  return {distinctExactShares:seen.size, sufficientBitsAtFive:104};
+}
+console.log(branchCode());

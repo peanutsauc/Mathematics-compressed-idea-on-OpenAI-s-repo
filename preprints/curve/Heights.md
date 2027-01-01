@@ -89,3 +89,70 @@ has trace zero, rank at most two and $`p^{\mathsf T}Hp=0`$ on every probe. The f
 **Exercise.** Can the four displayed probes be used directly as rational points on a specified curve?
 
 **Solution.** One would need those vectors in the image of the point lattice in the chosen orthonormal coordinates, and would need access to their individual stationary masses. Neither follows from knowledge of the zeros. The theorem diagnoses the missing measurements in a real model. It supplies no algorithm for extracting heights from the scalar Euler product alone.
+
+## 6.5 Reverse the unknowns and one branch suffices
+
+The previous theorem held the probes fixed and varied the unknown axis over all real directions. Paper XVIII now asks a different inverse question. Fix an exceptionally well-chosen operator. Can one learn the **rational point line** from a single exact height share?
+
+[The proposition on the choice of eigenlines](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex#L5521-L5547) gives a positive answer for rank at least three. It applies to any one branch, including either moving line of a conjugate pair. In rank two both moving shares equal one half for every real point. We reconstruct the mechanism, then give an explicit three-dimensional arithmetic model.
+
+Let $`k_0`$ be a countable subfield containing the coordinates and pairings of a rational basis in the chosen real orthonormal frame. This order of operations matters. Choose the upper entries of a real skew matrix $`D`$ algebraically independent over that field. One can do this inside arbitrarily small intervals by successively avoiding countably many forbidden numbers. The characteristic discriminant is a nonzero polynomial, since separate rotation planes with distinct positive speeds and at most one stationary direction give an example with simple spectrum.
+
+Fix one orthogonal eigenprojector $`\Pi_j`$. The key claim is stronger than distinguishing points. The real-linear functional $`X\mapsto\operatorname{tr}(\Pi_j X)`$ is injective on the symmetric matrices **with entries in the initial real field**. Its real kernel is large, but can miss every nonzero matrix in that restricted domain.
+
+**Why every eigenline works at once.** Fix such a nonzero symmetric $`X`$. Introduce a variable skew matrix $`B`$ and polynomials
+
+```math
+ f_B(t)=\det(tI-B),\qquad
+ g_B(t)=\operatorname{tr}(\operatorname{adj}(tI-B)X).
+```
+
+In an orthonormal eigenbasis at a simple eigenvalue $`\lambda`$, only the diagonal cofactor belonging to $`\lambda`$ survives. Consequently $`g_B(\lambda)=f'_B(\lambda)\operatorname{tr}(\Pi_\lambda X)`$. Multiply over the eigenvalues by taking $`\det g_B(B)`$. This is a polynomial in the independent entries of $`B`$ over the initial field. It detects a vanishing measurement on *any* eigenline without having to choose algebraic labels for the roots.
+
+To prove the polynomial is nonzero, hold distinct rotation speeds fixed and rotate the orthonormal frame. On an axis the measurement is $`v^{\mathsf T}Xv`$. On either moving line in a plane with orthonormal basis $`v,w`$ it is half the sum of the two quadratic evaluations, since the skew cross terms cancel. The first can be made nonzero using a nonzero eigenvalue of $`X`$. The second can be made nonzero because in dimension at least three all pairwise sums of eigenvalues can vanish only if every eigenvalue is zero. The nonzero set for each measurement is open dense by real analyticity on the connected rotation group. The finite intersection is nonempty. This supplies one frame witnessing that the polynomial is nonzero.
+
+[The algebraic independence argument](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex#L5565-L5631) now excludes its vanishing at $`D`$ for each permitted $`X`$. Apply the result to differences of $`pp^{\mathsf T}`$ to recover a point up to sign, or differences of $`pp^{\mathsf T}/\|p\|^2`$ to recover its line. Enlarging the coefficient field by the entries of $`D`$ **before** this argument would invalidate the independence step.
+
+## 6.6 An explicit degree-six model
+
+Here is a separate finite construction for the stationary branch of an ordinary Euclidean space with point coordinates in $`\mathbb Q^3`$. It avoids a generic choice and gives a bound for finite precision. We make no assumption that the coordinates of a Mordell–Weil basis in a height-orthonormal frame are rational.
+
+Let $`t>0`$ satisfy $`t^6=2`$, set $`u=(1,t,t^2+t^3)`$ and take the stationary axis through $`u`$. The unit projector is $`uu^{\mathsf T}/(u^{\mathsf T}u)`$. The polynomial $`T^6-2`$ is Eisenstein at two, so $`1,t,\ldots,t^5`$ form a rational basis of the field.
+
+**Theorem.** The single number $`u^{\mathsf T}Xu/(u^{\mathsf T}u)`$ determines every rational symmetric three by three matrix $`X`$. Among number fields containing all the coefficients of a rational-linear scalar measurement that separates this entire matrix space, degree six is minimal.
+
+**Proof.** Use the six entries $`A,B,C,D,E,F`$ in §6.4. Multiply the output by the known squared length of $`u`$. Reducing the numerator by $`t^6=2`$ gives the coefficient vector
+
+```math
+ (A+2C,\ 2D,\ B+2E,\ 2E+2F,\ C+2F,\ 2C).
+```
+
+Read the entries in positions $`5,4,3,2,1,0`$, starting the index at zero. They recover $`C,F,E,B,D,A`$ in that order by subtraction and division by two. Thus the map is injective. The domain has dimension six over the rationals. A number field of smaller degree has smaller rational dimension, so it cannot receive an injective rational-linear map from this domain. The minimality statement concerns all symmetric matrices. It makes no lower-bound claim for the smaller set of point projectors.
+
+For $`p=(1,2,-1)`$, the numerator has coefficients $`(3,4,2,-6,-3,2)`$. To obtain the share, divide its value at $`t`$ by $`6(1+t^2+(t^2+t^3)^2)`$. On the two moving branches each share is half of one minus the stationary share, so either of them determines it as well.
+
+[BranchCode.lean](../../lean/BranchCode.lean) proves the reduction identity with the full multiple of $`T^6-2`$ retained, the equality of the outer-product quadratic form with a square, and injectivity of the six integer coefficients after clearing denominators. The number-field argument is proved here in prose.
+
+## 6.7 How much precision is enough on a bounded box?
+
+[The paper warns about exact data](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex#L313-L325). For independent rational points $`P,Q`$, the lines through $`mP+Q`$ tend to the line through $`P`$. All their shares converge to those of $`P`$. Exact uniqueness gives no global tolerance for numerical recovery.
+
+**Bound for the degree-six model.** Restrict to nonzero integer representatives with coordinate absolute values at most $`H\ge1`$. Distinct unoriented lines have stationary shares differing by at least
+
+```math
+ \Delta_H=\frac{1}{324\cdot216^5 H^{24}} .
+```
+
+To see this, subtract the shares for $`p,q`$. After clearing the common denominator, the numerator is the nonzero algebraic integer
+
+```math
+ N=\|q\|^2(u\cdot p)^2-\|p\|^2(u\cdot q)^2 .
+```
+
+Each conjugate of $`t`$ has modulus less than $`6/5`$. For every embedding $`\sigma`$, $`|\sigma(u)\cdot p|\le 6H`$ by the triangle inequality, and $`\|p\|^2\le3H^2`$. Hence every conjugate of $`N`$ has modulus at most $`216H^4`$. Its field norm is a nonzero integer. Bounding the other five factors gives $`|N|\ge(216H^4)^{-5}`$. The real denominator $`\|p\|^2\|q\|^2\|u\|^2`$ is at most $`324H^4`$. Division proves the bound.
+
+This conservative estimate gives a testable distinction. If the measured share has absolute error strictly below $`\Delta_H/2`$, at most one candidate line can be consistent with it. For $`H=5`$, 104 fractional binary digits with error bounded by $`2^{-104}`$ suffice. This is a sufficient guarantee, with no optimality assertion.
+
+**Exercise.** Give a reason that some loss of precision with growing $`H`$ is inevitable even for an ideal axis.
+
+**Solution.** The $`(H+1)^2`$ vectors $`(1,i,j)`$ for integers $`0\le i,j\le H`$ give distinct lines. Their shares lie in the unit interval. For integer $`H`$, either two coincide or a neighboring pair has distance at most $`1/(H^2+2H)`$. No fixed positive separation works for all boxes. This conclusion is compatible with exact injectivity.

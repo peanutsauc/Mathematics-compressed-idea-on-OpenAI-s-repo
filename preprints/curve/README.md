@@ -27,10 +27,10 @@ Each chapter includes a calculation to reproduce and an inference that would fai
 | [3 · Sparse matrix tests](Sparse.md) | Exactly which multiplicities survive a directed graph of insertions? | [ClosedLayers.lean](../../lean/ClosedLayers.lean) |
 | [4 · Local and global reciprocity](Reciprocity.md) | How can a pole count a length locally and prove existence globally? | [PoleBlocks.lean](../../lean/PoleBlocks.lean) |
 | [5 · A quantitative sign argument](Sign.md) | How can a fourth-order error leave a cubic cross term detectable? | [CrossGap.lean](../../lean/CrossGap.lean) |
-| [6 · A point inside a multiple zero](Heights.md) | Which four measurements recover an unoriented axis? | [SpectralWeights.lean](../../lean/SpectralWeights.lean) |
+| [6 · A point inside a multiple zero](Heights.md) | Why do four probes recover an axis while one exact share can distinguish rational point lines? | [SpectralWeights.lean](../../lean/SpectralWeights.lean) · [BranchCode.lean](../../lean/BranchCode.lean) |
 | [7 · Strong BSD and arithmetic volumes](Volume.md) | Which equality is imported into XV, Theorem 4.1? | [VolumeUnits.lean](../../lean/VolumeUnits.lean) |
 
-The sparse matrix classification and four-measurement exercise are deductions in simplified models worked out here. Neither is attributed to the source papers. The model hypotheses matter. A prime is not an isolated matrix unit, and an arbitrary vector in height coordinates need not be a rational point.
+The sparse matrix classification, four-measurement exercise and degree-six precision bound are deductions in simplified models worked out here. Neither is attributed to the source papers. The model hypotheses matter. A prime is not an isolated matrix unit, and an arbitrary vector in height coordinates need not be a rational point.
 
 ## Reading atlas
 
@@ -49,9 +49,9 @@ lake build
 node preprints/curve/checks.js
 ```
 
-The six Lean files import Std and check finite statements. Their scopes are identified at the point of use. The build does not import or compile the upstream Lean project.
+The seven Lean files import Std and check finite statements. Their scopes are identified at the point of use. The build does not import or compile the upstream Lean project.
 
-The dependency-free script constructs the tensor-word maps directly and performs exact elimination with integers. It tests every loopless directed graph on one to three labeled vertices at lengths zero through five. Across **69 graphs** it compares **3,674** graph and weight cases and tests **854** explicit nonzero witnesses. For the height exercise it checks **577** unoriented primitive integer directions in the box of radius five, finds a collision for three probes and checks injectivity for four on this sample. The general proofs are in Chapters 3 and 6.
+The dependency-free script constructs the tensor-word maps directly and performs exact elimination with integers. It tests every loopless directed graph on one to three labeled vertices at lengths zero through five. Across **69 graphs** it compares **3,674** graph and weight cases and tests **854** explicit nonzero witnesses. For the height exercise it checks **577** unoriented primitive integer directions in the box of radius five, finds a collision for three probes and checks injectivity for four on this sample. In the opposite direction, the degree-six example produces 577 different exact shares for these points from one fixed axis. The script checks the recovered coefficients and the precision bound by integer arithmetic. The general proofs are in Chapters 3 and 6.
 
 To check the index against the original guide files, run the following with a Git checkout or bare clone containing the pinned OpenAI commit.
 

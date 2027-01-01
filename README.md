@@ -20,7 +20,7 @@ theorem triangleCost (ab bc ca n : Nat)
 
 **[Seven chapters on OpenAI's Family 389](preprints/curve/README.md)** follow the construction from tensor prices to [simultaneous Hecke equations](preprints/curve/Hecke.md), [local poles](preprints/curve/Reciprocity.md) and [heights of individual points](preprints/curve/Heights.md). Compare [the anonymous proof's sign estimate](preprints/curve/Sign.md) and audit [the use of the numerical BSD formula in XV](preprints/curve/Volume.md).
 
-[Reading atlas for all 39 papers](preprints/curve/atlas.html) · [Six Lean modules and exact experiments](preprints/curve/README.md#reproducible-checks)
+[Reading atlas for all 39 papers](preprints/curve/atlas.html) · [Seven Lean modules and exact experiments](preprints/curve/README.md#reproducible-checks)
 
 ## Anonymous GLₙ submission
 
