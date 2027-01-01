@@ -19,6 +19,10 @@
 
 [Finite-cover companions](../gln/Companions.md) · [Geometry of the comparison](../gln/Boxes.md) · [Projective probes](../gln/Probes.md) · [Reversible recurrences](../gln/Precision.md) · [Virtual traces and genuine characters](../gln/Realization.md)
 
+**Exploration 8 · 31 December 2026**
+
+[Tensor codimension and prime crossing](../gln/PrimeCrossing.md) · [Covering by entropy](../gln/Filling.md) · [Coherence and rank](../gln/Coherence.md) · [Deterministic limits](../gln/Selectors.md) · [Approximation in measure](../gln/Stability.md)
+
 Start with three points on a line. A label shared at 0 and 1 has a geometric price of one unit per bit. Add a reader at 2 and the price doubles. Move the reader between the first two points and the price returns to one. Now multiply the tensor by 8. The diagram stays the same, but a measurement at the prime 2 detects three orders of divisibility.
 
 **How can one inequality see both the diagram and the integer?** The papers below approach this question from different directions.

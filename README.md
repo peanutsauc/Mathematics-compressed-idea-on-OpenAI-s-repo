@@ -18,6 +18,8 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## Anonymous GLₙ submission
 
+**[Why does a limiting law choose a single value?](preprints/gln/Selectors.md)** Chapters 16–20 trace [prime crossing](preprints/gln/PrimeCrossing.md), [overlapping cells](preprints/gln/Filling.md) and [the dimension argument](preprints/gln/Coherence.md). Then study a [sharp bound for approximate selections](preprints/gln/Stability.md) developed in these notes. [Offline experiments](preprints/gln/selectors.html) · [Exact checks](preprints/gln/rigidity.py) · [Guide to all 20 chapters and Lean files](preprints/gln/README.md)
+
 **[How can one cover supply every coefficient prime?](preprints/gln/Companions.md)** Trace [the geometry of digit shifts](preprints/gln/Boxes.md), [matrix detection](preprints/gln/Probes.md), [exact recovery from approximate readings](preprints/gln/Precision.md) and [the passage from virtual traces to representations](preprints/gln/Realization.md). Chapters 11–15 include five Lean modules, [finite checks](preprints/gln/companions.py) and [two offline experiments](preprints/gln/precision.html).
 
 **[What does reciprocity recover at a missing prime?](preprints/gln/Reciprocity.md)** Follow the [construction and uniqueness argument](preprints/gln/Assembly.md), see [how monodromy escapes the characteristic polynomial](preprints/gln/Monodromy.md), then derive the minimum rank tests for [block lengths](preprints/gln/RankTests.md) and [labelled segments](preprints/gln/Linked.md). [Try the offline laboratory](preprints/gln/ranks.html). Five new Lean modules check the finite arguments under explicit hypotheses.

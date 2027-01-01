@@ -106,4 +106,4 @@ The [two outputs](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fd
 
 **Checks.** A return requires expansion back to single steps and a common integral polynomial across the relevant conjugates. The field quantifier comes first. Virtual coefficients can be negative. Continuity uses the adic function algebra and translates. The final polynomial comparison is cofinite. [Chapter 8](Monodromy.md) explains the extra local input.
 
-[Return to the guide and verification boundary](README.md)
+[Next · Why a single prime inherits the bound](PrimeCrossing.md) · [Guide and verification boundary](README.md)

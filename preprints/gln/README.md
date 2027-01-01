@@ -1,5 +1,13 @@
 # The GLₙ submission, from tensors to reciprocity and companions
 
+**Exploration 8 · 31 December 2026** · [Start at Chapter 16](PrimeCrossing.md) · [Selection experiments](selectors.html) · [Exact checks](rigidity.py)
+
+Two arguments supply the inputs used in [Chapter 12](Boxes.md). Chapters [16](PrimeCrossing.md) and [17](Filling.md) explain why an average over many primes can bound every power at one prime. Chapters [18](Coherence.md) and [19](Selectors.md) show how a rank obstruction forces a limiting probability law to choose a single value. [Chapter 20](Stability.md) extends the selection argument in a separate approximation problem and proves a sharp formula for the worst error.
+
+**Try it.** Open [selectors.html](selectors.html) offline. Change a single fixed coordinate into a choice between zero and one. Then compare the dimensions before and after taking translates. In the second experiment increase the number of pieces with dimension held fixed. [The proof](Stability.md#203-two-finite-estimates) explains how the error bounds are calculated.
+
+## Compatible systems from a single cover
+
 **Exploration 7 · 31 December 2026** · [Start at Chapter 11](Companions.md) · [Interactive experiments](precision.html) · [Reproduce the finite checks](companions.py)
 
 How can approximate measurements at many places lead to a single exact action? We return to the compatibility step in [Chapter 7](Assembly.md). The proof first transfers a polynomial relation. A separate geometric estimate gives accuracy at large powers. A reversible recurrence then forces equality at all powers. [Chapter 15](Realization.md) explains why that still leaves a representation to construct, and what the source means by a motive.
@@ -41,6 +49,11 @@ These independent, AI-assisted notes work through selected definitions, proof te
 | Can one valuation shell expose a nonzero matrix? | [13. Matrix probes](Probes.md) | The largest-entry argument and an optimal finite sampling distribution |
 | When does an approximate tail imply an identity? | [14. Precision](Precision.md) | Reversibility, a sharp erasure threshold and a two-candidate error bound |
 | Why is a virtual trace insufficient? | [15. Realization](Realization.md) | The source's definition of a motive, weight separation, continuity and Newton identities |
+| Why is the power absent from the error bound? | [16. Prime crossing](PrimeCrossing.md) | Two endpoint comparisons, the tensor codimension identity and the grid constants |
+| Why can the cells overlap? | [17. Filling](Filling.md) | A Shearer inequality, a signed integral correction and a two-scale argument |
+| How does integrality force a dimension bound? | [18. Coherence](Coherence.md) | The incompatible estimates for removal of one index |
+| When is a random limit deterministic? | [19. Selectors](Selectors.md) | Splicing, uniqueness modulo null sets and the continuous representative |
+| What if every fit may have errors? | [20. Stability](Stability.md) | A sharp bound in measure for ultrametric targets, with a finite-menu formula |
 
 For a first pass with linear algebra, start with Chapter 4. Download [bands.html](bands.html) and open it offline. Choose **Touching**, then **A free cell**. Both have peak dimension one. Only the second can reuse its first coordinate. In **Twin A** and **Twin B** even adjacent ranks agree. Select the cell $`(1,3)`$ to identify the missing information.
 
@@ -81,9 +94,10 @@ For the other two paths, begin at [the exported shtuka declaration](https://gith
 
 ## Connections with arithmetic tensor geometry
 
-Three comparisons with the [earlier textbook](../../textbook/deep/README.md) are useful for a seminar.
+Four comparisons with the [earlier textbook](../../textbook/deep/README.md) are useful for a seminar.
 
 * In [Chapter 26](../../textbook/deep/Vertical.md) disjoint coordinates must survive reconstruction. In the present `World`, disjoint support is recorded using stabilizers of sites. It is the hypothesis under which tensor ranks multiply.
+* [Chapter 16](PrimeCrossing.md) computes how an excess changes after adjoining a tensor factor on separate sites. [Chapter 17](Filling.md) uses submodularity of projected ranks instead. The first identity needs independence. The second estimate survives dependencies.
 * In [Chapter 55](../../textbook/deep/Minimax.md) a choice must work against many tests. In the present volume lemma the test is a full matrix, and block sums combine tests before minimax is applied.
 * In [Chapter 57](../../textbook/deep/FlagLaws.md) mixed differences recover a joint law from simultaneous thresholds. Here a mixed difference of **interval** ranks counts births and deaths with prescribed endpoints. The nonnegativity proof uses a quotient of an intersection by the sum of two larger-interval intersections.
 
@@ -91,7 +105,7 @@ These are connections between operations. Inferring that either development supp
 
 ## What is checked here?
 
-Explorations 5, 6 and 7 contribute 27, 36 and 43 named Lean theorems respectively in fifteen standard-library modules. They build in **this repository's Lean 4.24.0 project**. They are independent of the submitted Mathlib project.
+Explorations 5 through 8 contribute 27, 36, 43 and 32 named Lean theorems respectively in twenty standard-library modules. They build in **this repository's Lean 4.24.0 project**. They are independent of the submitted Mathlib project.
 
 | Local Lean file | Scope |
 | --- | --- |
@@ -110,6 +124,11 @@ Explorations 5, 6 and 7 contribute 27, 36 and 43 named Lean theorems respectivel
 | [IncidenceProbes.lean](../../lean/IncidenceProbes.lean) | Double counting and rigidity of equal-mass designs with specified pair incidences |
 | [TransferLoss.lean](../../lean/TransferLoss.lean) | Two nested counts of exceptions, a shell contradiction and a defect estimate |
 | [NewtonTraces.lean](../../lean/NewtonTraces.lean) | Newton identities and recovery through any fixed degree for integer roots |
+| [CrossingBudget.lean](../../lean/CrossingBudget.lean) | Conditional pair, grid and model bounds after clearing denominators |
+| [PeriodCover.lean](../../lean/PeriodCover.lean) | Weighted incidence proof with marginal inputs and a signed two-period estimate |
+| [LastIncrement.lean](../../lean/LastIncrement.lean) | A jump in a deletion chain and the incompatible flatness estimate |
+| [SelectorCuts.lean](../../lean/SelectorCuts.lean) | Independence of spliced differences for integer functions with exceptional sets |
+| [BallPatterns.lean](../../lean/BallPatterns.lean) | Exact Hamming savings and the error bound given a list of covering predictions |
 
 Run from the root of this repository with Lean and Python 3.10 or later.
 
@@ -118,6 +137,7 @@ lake build
 python preprints/gln/checks.py
 python preprints/gln/monodromy.py
 python preprints/gln/companions.py
+python preprints/gln/rigidity.py
 ```
 
 [checks.py](checks.py) uses rational row reduction, explicit sign enumeration, determinants and matrix powers. Its 26,122 cases include 3,876 interval multisets on five cells, 729 triples of subspaces over the rationals, 4,282 signed permutations and a rank-two example with noncommuting steps. The general vector-space proofs in Chapter 4 are written proofs. The finite checks exercise the formulas on both sides of the construction.
@@ -140,6 +160,19 @@ python preprints/gln/companions.py
 | Integer allocations on projective directions | 2,223 |
 | Compensated register shifts | 1,989,898 |
 | Integer root multisets for Newton recovery | 3,432 |
+
+[rigidity.py](rigidity.py) tests the finite arguments in Chapters 16–20. The analytic compactness, arithmetic inputs and the general approximation theorems are outside the local Lean build. The finite checks include the following.
+
+| Experiment | Cases |
+| --- | ---: |
+| Scale and approximation bounds | 2,703 |
+| Coordinate covers and binary subspaces through dimension four | 282,960 |
+| Signed period examples | 65,536 |
+| Deletion chains meeting the growth condition | 87,933 |
+| Complete binary selection families on one to five sites | 363 |
+| Affine parameter tests at three primes | 9,216 |
+| Prediction lists and thresholds | 1,008 |
+| Balanced choices with one to four target balls per site | 10,000 |
 
 ## Source audit and verification boundary
 
