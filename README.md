@@ -16,6 +16,12 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## The arithmetic tensor curve · Exploration 9
+
+**[Seven chapters on OpenAI's Family 389](preprints/curve/README.md)** follow the construction from tensor prices to [simultaneous Hecke equations](preprints/curve/Hecke.md), [local poles](preprints/curve/Reciprocity.md) and [heights of individual points](preprints/curve/Heights.md). Compare [the anonymous proof's sign estimate](preprints/curve/Sign.md) and audit [the use of the numerical BSD formula in XV](preprints/curve/Volume.md).
+
+[Reading atlas for all 39 papers](preprints/curve/atlas.html) · [Six Lean modules and exact experiments](preprints/curve/README.md#reproducible-checks)
+
 ## Anonymous GLₙ submission
 
 **[Why does a limiting law choose a single value?](preprints/gln/Selectors.md)** Chapters 16–20 trace [prime crossing](preprints/gln/PrimeCrossing.md), [overlapping cells](preprints/gln/Filling.md) and [the dimension argument](preprints/gln/Coherence.md). Then study a [sharp bound for approximate selections](preprints/gln/Stability.md) developed in these notes. [Offline experiments](preprints/gln/selectors.html) · [Exact checks](preprints/gln/rigidity.py) · [Guide to all 20 chapters and Lean files](preprints/gln/README.md)

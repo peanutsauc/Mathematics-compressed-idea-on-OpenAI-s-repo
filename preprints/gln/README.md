@@ -1,5 +1,7 @@
 # The GLₙ submission, from tensors to reciprocity and companions
 
+[Exploration 9](../curve/README.md) compares the anonymous declarations with OpenAI's arithmetic tensor curve. [Follow the sign estimate](../curve/Sign.md) from the readable account back to Lean.
+
 **Exploration 8 · 31 December 2026** · [Start at Chapter 16](PrimeCrossing.md) · [Selection experiments](selectors.html) · [Exact checks](rigidity.py)
 
 Two arguments supply the inputs used in [Chapter 12](Boxes.md). Chapters [16](PrimeCrossing.md) and [17](Filling.md) explain why an average over many primes can bound every power at one prime. Chapters [18](Coherence.md) and [19](Selectors.md) show how a rank obstruction forces a limiting probability law to choose a single value. [Chapter 20](Stability.md) extends the selection argument in a separate approximation problem and proves a sharp formula for the worst error.

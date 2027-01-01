@@ -1,5 +1,7 @@
 # 386 · From a central zero to a random basis
 
+[Continue with the arithmetic tensor curve](../curve/Heights.md) for the point-level height comparison, then [track every factor of the arithmetic volume](../curve/Volume.md).
+
 [Read the paper](paper.md) · [Exact examples](check.py) · [Finite Lean lemma](GramSupport.lean) · [Repository home](../../README.md)
 
 **Reading the full rank argument** · [Proof guide](roadmap.md) · [Find a theorem or lemma](atlas.html) · [Index generator](atlas.py)

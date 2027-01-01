@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry across mathematics
 
+[Continue to the arithmetic tensor curve](../curve/Geometry.md) for the role of tensor price in the construction of a stack with time flow.
+
 **Exploration 3 · 22 December 2026**  
 [Field guide](routes.md) · [Research paper](height.md) · [Interactive example](explorer.html) · [Python](checks.py) · [Lean](TwoCuts.lean) · [Repository](../../README.md)
 
