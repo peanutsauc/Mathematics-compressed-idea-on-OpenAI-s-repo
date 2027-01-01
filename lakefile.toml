@@ -1,6 +1,6 @@
 name = "proofideas"
 version = "0.1.0"
-defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments", "SumTransport", "RankGaps", "ProbeSchedule", "SegmentCuts", "LinkedTests"]
+defaultTargets = ["Ideas", "Seminar", "Deep", "Motion", "Newton", "Discovery", "MatrixLab", "Anchors", "Central", "Isogeny", "Periods", "Layers", "Repetition", "CutBalance", "Packing", "Vertical", "Terms", "Readings", "Probes", "Degree", "Delays", "Bins", "Shells", "Area", "GaussianLimit", "Witness", "Menu", "Mixture", "Differences", "Excess", "Ramps", "Losses", "ThresholdCost", "NearSpan", "ProfileRank", "BarRanks", "CycleReturn", "ChargeMoments", "SumTransport", "RankGaps", "ProbeSchedule", "SegmentCuts", "LinkedTests", "UnitWindows", "BlockFaults", "IncidenceProbes", "TransferLoss", "NewtonTraces"]
 
 [[lean_lib]]
 name = "Ideas"
@@ -172,4 +172,24 @@ srcDir = "lean"
 
 [[lean_lib]]
 name = "LinkedTests"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "UnitWindows"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "BlockFaults"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "IncidenceProbes"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "TransferLoss"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "NewtonTraces"
 srcDir = "lean"

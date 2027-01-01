@@ -42,6 +42,8 @@ flowchart TD
 
 For instance $`X^2-2X+5`$ has roots $`1\pm2i`$. At $`q=5,w=1`$ the normalized entries multiply to one. This calculation checks one normalization. A compatible system needs the same $`E`$ and the required representations across the entire cofinite set. The passage from the cover to this much stronger conclusion is a major input to scrutinize.
 
+**Read the inner argument.** [Chapters 11–15](Companions.md) follow the forward compatibility branch through the geometric estimates, the exact recurrence and the construction of the continuous companion.
+
 ## 7.2 Irreducible existence in each direction
 
 **Galois to automorphic.** In [exists_form](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/Main.lean#L27-L44) the code uses induction and transfer to obtain the descent laws. A cyclotomic twist gives an arithmetic object to which descent attaches a unitary cusp. Descent initially produces some rank $`n`$. At one place satisfying both the unitarity and matching conditions, evaluate the trace at the identity and count the matched entries. This forces $`n=r`$. Only then is the cusp recast in the required dimension. The exponential shift in [Chapter 6](Reciprocity.md) gives L-algebraicity. Exact comparisons are invoked separately for places above and away from $`\ell`$.

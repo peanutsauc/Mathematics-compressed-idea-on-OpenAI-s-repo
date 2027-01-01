@@ -18,6 +18,8 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## Anonymous GLₙ submission
 
+**[How can one cover supply every coefficient prime?](preprints/gln/Companions.md)** Trace [the geometry of digit shifts](preprints/gln/Boxes.md), [matrix detection](preprints/gln/Probes.md), [exact recovery from approximate readings](preprints/gln/Precision.md) and [the passage from virtual traces to representations](preprints/gln/Realization.md). Chapters 11–15 include five Lean modules, [finite checks](preprints/gln/companions.py) and [two offline experiments](preprints/gln/precision.html).
+
 **[What does reciprocity recover at a missing prime?](preprints/gln/Reciprocity.md)** Follow the [construction and uniqueness argument](preprints/gln/Assembly.md), see [how monodromy escapes the characteristic polynomial](preprints/gln/Monodromy.md), then derive the minimum rank tests for [block lengths](preprints/gln/RankTests.md) and [labelled segments](preprints/gln/Linked.md). [Try the offline laboratory](preprints/gln/ranks.html). Five new Lean modules check the finite arguments under explicit hypotheses.
 
 **[From a crossing tensor to prime codes](preprints/gln/README.md)** follows five mathematical constructions in [constantterm/gln](https://github.com/constantterm/gln). Trace [two square-root estimates](preprints/gln/Codes.md), distinguish [three meanings of shtuka](preprints/gln/Shtukas.md), or try the [barcode laboratory](preprints/gln/bands.html). The [index](preprints/gln/Index.md) pairs 29 challenge statements with their solution declarations. The first five Lean modules check selected finite arguments.

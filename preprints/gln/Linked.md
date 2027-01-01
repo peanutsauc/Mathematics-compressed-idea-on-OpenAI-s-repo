@@ -122,4 +122,4 @@ On the other hand, putting each of those two length-three segments on its own li
 
 Run [monodromy.py](monodromy.py) to compare the rule to all rivals on two small grids. The oracle forms the labelled cuts directly, groups by support and compares all pairs within each group. Although the enumeration starts with at most four segments, no upper rival is lost. On each line the difference in cardinalities between cuts zero and one is the number of segments. An upward move cannot increase it. Equality of support confines the endpoints to the original grid.
 
-[Try the laboratory](ranks.html) · [Return to the guide](README.md)
+[Next · What makes a family compatible?](Companions.md) · [Try the laboratory](ranks.html) · [Return to the guide](README.md)

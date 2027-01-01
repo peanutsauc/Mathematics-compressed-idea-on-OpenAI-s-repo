@@ -1,4 +1,12 @@
-# The GLₙ submission, from crossing tensors to local monodromy
+# The GLₙ submission, from tensors to reciprocity and companions
+
+**Exploration 7 · 31 December 2026** · [Start at Chapter 11](Companions.md) · [Interactive experiments](precision.html) · [Reproduce the finite checks](companions.py)
+
+How can approximate measurements at many places lead to a single exact action? We return to the compatibility step in [Chapter 7](Assembly.md). The proof first transfers a polynomial relation. A separate geometric estimate gives accuracy at large powers. A reversible recurrence then forces equality at all powers. [Chapter 15](Realization.md) explains why that still leaves a representation to construct, and what the source means by a motive.
+
+**Try it.** Download [precision.html](precision.html) and open it offline. Compare the three coordinate vectors with all seven directions. Then remove the last observation of a periodic sequence and see why two starting blocks can fit the very same readings.
+
+## Global reciprocity and local monodromy
 
 **Exploration 6 · 31 December 2026** · [Start at Chapter 6](Reciprocity.md) · [Monodromy laboratory](ranks.html) · [Reproduce the experiments](monodromy.py)
 
@@ -28,6 +36,11 @@ These independent, AI-assisted notes work through selected definitions, proof te
 | What can all characteristic polynomials miss? | [8. Monodromy](Monodromy.md) | A formula for rank excess in an extension and reconstruction by labelled cuts |
 | How many rank measurements suffice? | [9. The scalar problem](RankTests.md) | A sharp criterion, a filtered matrix witness and a minimum sampling algorithm |
 | What does knowing the endpoints buy? | [10. Linked segments](Linked.md) | The first positive rectangle, exact intervals of strict rank increase and the labelled optimum |
+| How can a single cover supply every coefficient prime? | [11. Companions](Companions.md) | An induced trace, a common translated recurrence and the degree bound |
+| Where does the geometry enter? | [12. Boxes](Boxes.md) | A real frame, an integral module, controlled digit shifts and the cost of removing an auxiliary coordinate |
+| Can one valuation shell expose a nonzero matrix? | [13. Matrix probes](Probes.md) | The largest-entry argument and an optimal finite sampling distribution |
+| When does an approximate tail imply an identity? | [14. Precision](Precision.md) | Reversibility, a sharp erasure threshold and a two-candidate error bound |
+| Why is a virtual trace insufficient? | [15. Realization](Realization.md) | The source's definition of a motive, weight separation, continuity and Newton identities |
 
 For a first pass with linear algebra, start with Chapter 4. Download [bands.html](bands.html) and open it offline. Choose **Touching**, then **A free cell**. Both have peak dimension one. Only the second can reuse its first coordinate. In **Twin A** and **Twin B** even adjacent ranks agree. Select the cell $`(1,3)`$ to identify the missing information.
 
@@ -78,7 +91,7 @@ These are connections between operations. Inferring that either development supp
 
 ## What is checked here?
 
-The two explorations contribute 27 and 36 named Lean theorems respectively in ten standard-library modules. They build in **this repository's Lean 4.24.0 project**. They are independent of the submitted Mathlib project.
+Explorations 5, 6 and 7 contribute 27, 36 and 43 named Lean theorems respectively in fifteen standard-library modules. They build in **this repository's Lean 4.24.0 project**. They are independent of the submitted Mathlib project.
 
 | Local Lean file | Scope |
 | --- | --- |
@@ -92,6 +105,11 @@ The two explorations contribute 27 and 36 named Lean theorems respectively in te
 | [ProbeSchedule.lean](../../lean/ProbeSchedule.lean) | Adjacent intervals, executable scan and minimum cardinality for sorted positive lengths |
 | [SegmentCuts.lean](../../lean/SegmentCuts.lean) | Count inversion, the rectangle identity and the strict window of a weighted move |
 | [LinkedTests.lean](../../lean/LinkedTests.lean) | Optimal interval tests given the two first-step properties proved on paper in Chapter 10 |
+| [UnitWindows.lean](../../lean/UnitWindows.lean) | Reversible congruences for integer recurrences and equality from accurate blocks |
+| [BlockFaults.lean](../../lean/BlockFaults.lean) | Failure counts, the erasure threshold, a periodic witness and the two-candidate bound |
+| [IncidenceProbes.lean](../../lean/IncidenceProbes.lean) | Double counting and rigidity of equal-mass designs with specified pair incidences |
+| [TransferLoss.lean](../../lean/TransferLoss.lean) | Two nested counts of exceptions, a shell contradiction and a defect estimate |
+| [NewtonTraces.lean](../../lean/NewtonTraces.lean) | Newton identities and recovery through any fixed degree for integer roots |
 
 Run from the root of this repository with Lean and Python 3.10 or later.
 
@@ -99,6 +117,7 @@ Run from the root of this repository with Lean and Python 3.10 or later.
 lake build
 python preprints/gln/checks.py
 python preprints/gln/monodromy.py
+python preprints/gln/companions.py
 ```
 
 [checks.py](checks.py) uses rational row reduction, explicit sign enumeration, determinants and matrix powers. Its 26,122 cases include 3,876 interval multisets on five cells, 729 triples of subspaces over the rationals, 4,282 signed permutations and a rank-two example with noncommuting steps. The general vector-space proofs in Chapter 4 are written proofs. The finite checks exercise the formulas on both sides of the construction.
@@ -110,6 +129,17 @@ python preprints/gln/monodromy.py
 | Partitions in dimensions 0 through 12 | 272 | 5,492 | 497,043 |
 | Five positions on one line, up to four segments | 3,876 | 6,153 | 62,016 |
 | Three positions on each of two lines of degrees 1 and 2, up to four segments | 1,820 | 983 | 7,280 |
+
+[companions.py](companions.py) checks the following finite models against independently computed states, counts or products. The projective sampling optimum and the error-tolerance results are consequences developed in these notes. The analytic and arithmetic inputs in the source remain separate.
+
+| Experiment | Cases |
+| --- | ---: |
+| Reversible recurrence and initial state, orders 1–4 modulo 2, 3 and 4 | 40,042 |
+| Erasure and corruption boundary witnesses | 144 |
+| Nonzero matrices over six small field and dimension choices | 86,447 |
+| Integer allocations on projective directions | 2,223 |
+| Compensated register shifts | 1,989,898 |
+| Integer root multisets for Newton recovery | 3,432 |
 
 ## Source audit and verification boundary
 
@@ -125,4 +155,4 @@ python preprints/gln/audit.py /path/to/gln
 
 The script compares the 29 declaration headers after whitespace normalization, checks the [index](Index.md) against both trees of declarations and validates cited files and line ranges. All 29 headers matched at this snapshot. Text comparisons cannot resolve notation or check the semantics of the definitions. The audit never evaluates code from that clone.
 
-[Andrew V. Sutherland's verification report](https://math.mit.edu/~drew/gln/) concerns the upstream Lean 4.34.1 library. Its 30 December 2026 update records six checks passing, including comparator after a change to memory allocation settings. Two checks produced no verdict because of the export size. Sutherland distinguishes checking the challenge from deciding whether the formal statements capture the intended mathematics. We have not replayed that library or audited all its definitions.
+[Andrew V. Sutherland's verification report](https://math.mit.edu/~drew/gln/) concerns the upstream Lean 4.34.1 library. Its 31 December 2026 update records six checks passing, including comparator after a change to memory allocation settings. Two checks produced no verdict because of the export size. Sutherland distinguishes checking the challenge from deciding whether the formal statements capture the intended mathematics. We have not replayed that library or audited all its definitions.

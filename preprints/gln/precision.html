@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much evidence is enough? · Companion experiments</title>
+<style>
+:root{--ink:#142840;--muted:#475c71;--rule:#d6e0e5;--teal:#006959;--rust:#993813;--blue:#235598;--sage:#e6f5ef;--peach:#fff0e3}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:38px 24px}
+h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:500;letter-spacing:-.03em;margin:6px 0 16px}h1{font-size:clamp(33px,5vw,56px)}h2{font-size:30px}p{margin:8px 0 15px}header{max-width:760px}
+section{border:1px solid var(--rule);border-radius:16px;padding:clamp(15px,3vw,28px);background:white;margin:22px 0}
+.tag{font-size:12px;font-weight:720;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+.sub,small,footer{color:var(--muted);font-size:14px}label{display:grid;font-size:14px;font-weight:600;gap:4px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:white;border:1px solid #a8bbc8;border-radius:7px;padding:8px 12px;font-size:14px;font-weight:600}
+button:hover,select:hover{background:#eaf2fa}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c0750a;outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.readout{padding:14px 17px;border-left:4px solid var(--teal);background:var(--sage);border-radius:6px;margin:14px 0}
+.warn{background:var(--peach);border-color:var(--rust)}.scroll{overflow-x:auto}.strip{display:grid;gap:5px;font-variant-numeric:tabular-nums;align-items:center;padding:5px 4px;font-size:14px}
+.cell{min-width:30px;padding:6px 0;text-align:center;border-radius:5px;background:#eef2f6}
+button.cell{color:var(--blue);background:white}.cell.hot{color:var(--rust);background:var(--peach);font-weight:700}.cell.on{background:var(--sage);color:var(--teal)}
+.edge{box-shadow:inset 3px 0 #8499ac}.head{text-align:center;font-size:12px;color:var(--muted)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:32px}.row{display:grid;grid-template-columns:42px 1fr 30px;gap:9px;align-items:center;min-height:34px;font:15px ui-monospace,monospace}
+input{min-width:0;width:100%;accent-color:var(--teal)}.meter{background:#eef2f6;border-radius:5px;overflow:hidden}.meter span{display:block;height:16px;background:var(--blue)}.meter .worst{background:var(--rust)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}output{font-variant-numeric:tabular-nums}
+@media(max-width:670px){main{padding:20px 10px}.twocol{grid-template-columns:1fr;gap:16px}h2{font-size:26px}}
+</style>
+</head>
+<body><main>
+<header><div class="tag">Finite covers · Chapters 13 &amp; 14</div><h1>How much evidence is enough?</h1>
+<p>Try two finite questions behind the companion argument. Can a hidden matrix escape every measurement? Can two reversible sequences explain the same corrupted readings?</p></header>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; A leading digit</div>
+<h2>Which matrix is hardest to see?</h2>
+<p>A three-bit vector represents a direction over the field with two elements. Set its sampling weight on the left. A row on the right misses a direction when their dot product is even.</p>
+<div class="controls"><button id="uniform">All seven equally</button><button id="basis">Three basis vectors</button><button id="single">One direction</button></div>
+<div class="twocol">
+<div><div class="sub">Probe weights</div><div id="weights"></div></div>
+<div><div class="sub">Missed weight for each row</div><div id="losses"></div></div>
+</div>
+<div id="score" class="readout" role="status"></div>
+<details><summary>Why are seven rows enough?</summary>
+<p>Each nonzero matrix contains a nonzero row. Anything that detects the row detects the matrix. A matrix with just that row can be chosen by the opponent. Each direction is missed by three rows, so the average missed fraction is 3/7. Uniform weights attain that bound for every row.</p></details>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; A reversible recurrence</div>
+<h2>One reading short</h2>
+<p>Every candidate repeats its first d bits forever. You know at most t observations were changed. Compare the worst-case sample length with the same experiment one position short.</p>
+<div class="controls">
+<label>Order d<select id="d"></select></label><label>Error budget t<select id="t"></select></label>
+<button id="short">One short</button><button id="full">Full guarantee</button><button id="reset">Reset readings</button>
+</div>
+<p class="sub" id="formula"></p>
+<div class="scroll"><div class="strip" id="grid"></div></div>
+<p class="sub">Click any observed bit to flip it. Orange marks a mismatch. A missing last position is shown as a dot. The vertical stripes mark block starts.</p>
+<div id="result" class="readout" role="status"></div>
+<details><summary>Reconstruct the lower bound</summary>
+<p>Before edits, one candidate is all zero. A second has a pulse at the end of every block. With one position missing they differ at 2t positions. The first t pulses appear in the observation, and the others are hidden. Both candidates fit within the error budget. One additional reading splits the tie.</p>
+<p>For any two different periodic sequences, every complete block contains at least one disagreement. In 2t+1 complete blocks they cannot both lie within t flips of one observation. The chapter proves the same upper bound for general reversible recurrences.</p>
+</details>
+</section>
+<footer>Exact finite arithmetic · Works offline · These experiments assume the indicated linear models and make no arithmetic realization claim.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const bits=i=>i.toString(2).padStart(3,"0");
+const even=x=>((x&1)^((x>>1)&1)^((x>>2)&1))===0;
+const vs=seq(7).map(i=>i+1);
+for(const i of vs){
+ const bar=document.createElement("div");bar.className="row";
+ bar.innerHTML='<label for="w'+i+'">'+bits(i)+'</label><input type="range" min="0" max="10" id="w'+i+'"><output id="num'+i+'"></output>';
+ $("weights").append(bar);$("w"+i).oninput=score;
+}
+function score(){
+ const w=vs.map(i=>+$("w"+i).value),total=w.reduce((a,b)=>a+b,0);
+ vs.forEach(i=>$("num"+i).textContent=w[i-1]);
+ const loss=vs.map(i=>vs.reduce((a,j)=>a+(even(i&j)?w[j-1]:0),0));
+ const worst=Math.max(...loss);
+ $("losses").innerHTML=loss.map((a,i)=>'<div class="row"><span>'+bits(i+1)+'</span><div class="meter"><span class="'+(a===worst?"worst":"")+'" style="width:'+(100*a/(total||1))+'%"></span></div>'+a+'</div>').join("");
+ $("score").className="readout"+(!total||7*worst!==3*total?" warn":"");
+ $("score").textContent=total?"Worst-case detection is "+(total-worst)+"/"+total+" ("+(100*(total-worst)/total).toFixed(1)+"%). "+(7*worst===3*total?"This achieves the optimum.":"A hardest row is "+bits(loss.indexOf(worst)+1)+". The optimum is 4/7."):"Give at least one direction positive weight.";
+}
+function distribution(test){vs.forEach(i=>$("w"+i).value=test(i)?1:0);score();}
+$("uniform").onclick=()=>distribution(()=>true);
+$("basis").onclick=()=>distribution(i=>(i&(i-1))===0);
+$("single").onclick=()=>distribution(i=>i===1);
+$("uniform").click();
+for(let i=1;i<=6;i++)$("d").add(new Option(i,i));
+for(let i=0;i<=3;i++)$("t").add(new Option(i,i));
+$("d").value=3;$("t").value=1;
+let full=false,d,t,n,observed=[];
+function initial(){
+ d=+$("d").value;t=+$("t").value;n=d*(2*t+1);
+ observed=seq(n).map(i=>+(i%d===d-1 && i<d*t));
+ render();
+}
+function render(){
+ const len=n-(full?0:1);
+ $("full").setAttribute("aria-pressed",full);$("short").setAttribute("aria-pressed",!full);
+ $("formula").textContent="Guaranteed length d(2t+1) = "+n+". Using "+len+" readings. All "+(1<<d)+" possible starting blocks are tested.";
+ const grid=$("grid");grid.replaceChildren();
+ grid.style.gridTemplateColumns="112px repeat("+n+",minmax(32px,1fr))";
+ function row(title,fn){
+  const label=document.createElement("strong");label.textContent=title;grid.append(label);
+  for(let i=0;i<n;i++){
+   const el=fn(i);if(i%d===0)el.classList.add("edge");grid.append(el);
+  }
+ }
+ function cell(s,c){const el=document.createElement("div");el.className=c;el.textContent=s;return el;}
+ row("Position",i=>cell(i+1,"head"));
+ row("Observed",i=>{
+  if(i>=len)return cell("·","cell");
+  const b=document.createElement("button");b.className="cell";b.textContent=observed[i];b.id="edit"+i;
+  b.setAttribute("aria-label","Reading "+(i+1)+" is "+observed[i]+". Flip bit");
+  b.onclick=()=>{const scroll=grid.parentElement.scrollLeft;observed[i]^=1;render();$("edit"+i).focus({preventScroll:true});grid.parentElement.scrollLeft=scroll;};
+  return b;
+ });
+ const fits=[];
+ function bit(m,i){return (m>>(i%d))&1;}
+ function errors(m){return seq(len).reduce((a,i)=>a+(bit(m,i)!==observed[i]),0);}
+ for(let m=0;m<(1<<d);m++)if(errors(m)<=t)fits.push(m);
+ const pulse=1<<(d-1);
+ for(const m of new Set([0,pulse,...fits.slice(0,4)])){
+  const e=errors(m);
+  row((m===0?"Zero":m===pulse?"Pulse":seq(d).map(i=>bit(m,i)).join(""))+" · "+e+" off",i=>cell(bit(m,i),"cell"+(i>=len?"":bit(m,i)!==observed[i]?" hot":" on")));
+ }
+ $("result").className="readout"+(fits.length===1?"":" warn");
+ $("result").textContent=fits.length===0?"No candidate fits. The edits exceed the model’s error budget.":fits.length===1?"Unique starting block "+seq(d).map(i=>bit(fits[0],i)).join("")+". It extends to exactly one sequence.":fits.length+" possible starting blocks. "+(fits.length>4?"The table includes the first four matches.":"The observations do not determine one sequence.");
+}
+$("full").onclick=()=>{full=true;render();};$("short").onclick=()=>{full=false;render();};
+$("d").onchange=initial;$("t").onchange=initial;$("reset").onclick=initial;
+initial();
+</script>
+</body></html>
