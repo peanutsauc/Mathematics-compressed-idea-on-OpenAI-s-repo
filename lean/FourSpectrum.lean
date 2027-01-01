@@ -2,7 +2,7 @@ import Std
 
 /-! Local proofs for the four-point spectrum formula in preprints/spectrum.
 The signed overlap rules and termination below work with any list length.
-The planar incidence identity and the global parametrization are on paper. -/
+The global proof in Spectrum uses a translation identity in place of the planar argument. -/
 set_option warningAsError true
 
 namespace FourSpectrum

@@ -18,7 +18,7 @@ theorem triangleCost (ab bc ca n : Nat)
 
 ## [All sumset sizes of four integers](preprints/spectrum/README.md)
 
-**Research draft on Nathanson’s Problem 10.** For every positive order $`h`$, we give a recursive formula for the full range and its cardinality. A count of edges, triangles and parallelograms in each representation fiber leads to a short list of corrections. [Compute the range and witnesses](preprints/spectrum/spectrum.py) · [Orders 1–30](preprints/spectrum/sizes.txt) · [Local Lean proofs](lean/FourSpectrum.lean)
+**Research draft on Nathanson’s Problem 10.** For every positive order $`h`$, we give a recursive formula for the full range and its cardinality. A count of edges, triangles and parallelograms in each representation fiber leads to a short list of corrections. [Compute the range and witnesses](preprints/spectrum/spectrum.py) · [Orders 1–30](preprints/spectrum/sizes.txt) · [Lean proof of the complete range and count](preprints/spectrum/Lean.md)
 
 ## [Seven below the maximum](preprints/seven/README.md)
 

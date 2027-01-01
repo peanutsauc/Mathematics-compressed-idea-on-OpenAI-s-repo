@@ -2,13 +2,15 @@
 
 **Research draft · 1 January 2027**
 
-[Python evaluator](spectrum.py) · [Batch evaluator](batch.cpp) · [Complete rows for orders 1–30](sizes.txt) · [Independent checks](check.py) · [Lean lemmas](../../lean/FourSpectrum.lean)
+[Python evaluator](spectrum.py) · [Batch evaluator](batch.cpp) · [Complete rows for orders 1–30](sizes.txt) · [Independent checks](check.py) · [Lean proof and guide](Lean.md)
 
 For a set $`A`$ of four distinct integers, let $`hA`$ consist of sums of exactly $`h`$ terms of $`A`$, with repetitions allowed. [Nathanson, Problem 10, p. 16](https://arxiv.org/pdf/2411.02365#page=16) asks for the full set of possible cardinalities and its own cardinality. We give a finite arithmetic formula for both, for every positive integer $`h`$. The formula is recursive. Each term in the rank-two part uses six bounded integers and second differences of tetrahedral numbers. No sumset needs to be formed.
 
 The main difficulty is a fiber with many representations. Subtracting one for every colliding pair overcounts its loss. Instead, in each two-dimensional fiber we count primitive edges, unimodular triangles and parallelograms. Organizing their contributions by addition of adjacent lattice directions groups them into a short list of nonnegative corrections. The same list works at **every order** for the corresponding set.
 
-**Scope.** This is a proposed exact parametrization and counting procedure. It does not give a simple polynomial in $`h`$ for the answer. Finite computability and polynomial search bounds for four elements were already known. Sections 3–5 prove the formula independently of such bounds. Section 7 explains prior work and verification. We make no priority claim.
+**Verification.** The [combined Lean theorem](../../lean/Spectrum/Count.lean) proves the range and count for every positive order, starting from repeated addition. The [proof guide](Lean.md) explains the translation argument and gives the build and axiom checks.
+
+**Scope.** This is a recursive parametrization and counting procedure. It does not give a simple polynomial in $`h`$ for the answer. Finite computability and polynomial search bounds for four elements were already known. Sections 3–5 prove the formula independently of such bounds. Section 7 explains prior work and verification. We make no priority claim.
 
 ## 1. Formula for the range and its cardinality
 
@@ -334,7 +336,7 @@ g++ -std=c++14 -O3 batch.cpp -o batch
 
 The C++ program implements the same formula with a different row loop. Each line in [sizes.txt](sizes.txt) gives the order, the number of distinct sizes, then all sizes compressed into disjoint inclusive intervals. The file ends at order 30 for illustration. The theorem and Python method have no such cutoff. The C++ sample limits batches to 100 as an implementation choice. It can be slow well before that limit.
 
-[FourSpectrum.lean](../../lean/FourSpectrum.lean) proves local shift formulas, the descent budget, termination and a bound for the actual two-child recursion, cutoff propagation, an obstruction to intermediate rays, and the local list-count identity. The global lattice argument, the parametrization and the programs are **not** fully formalized.
+The [Lean development](../../lean/Spectrum.lean) proves Equations (1)–(3) for the stated rank-two parameters and the full range and count, including the cases of active rank at most one. It uses a direct count of preferred successors in place of Lemma 2. The planar proof of Lemma 2, the runtime estimate and the separate Python and C++ code have not been formally verified.
 
 ### Context
 
@@ -342,4 +344,4 @@ The C++ program implements the same formula with a different row loop. Each line
 * H. Shin, [Iterated-sumset spectra](https://arxiv.org/abs/2609.01690), especially Lemma 3.1 and Proposition 3.3 for the diameter bound and the low-rank terms. E. Zhang, [Exact diameter compression for four-point sumset cardinalities](https://arxiv.org/abs/2610.02216), determines the optimal universal interval. Our formula uses the individual relation degrees and corrections instead of looping over that interval.
 * [Sumsets and Projective Curves](https://doi.org/10.1007/s00009-022-02108-0) gives the Hilbert-function interpretation. I. Peeva and B. Sturmfels, [Syzygies of codimension 2 lattice ideals](https://doi.org/10.1007/PL00004645), give important prior work on codimension-two lattice geometry. Equation (6) is a Hilbert series. The incidence proof here does not require a minimal free resolution.
 
-**Disclosure.** OpenAI ChatGPT (Codex) developed this draft, proof and code in response to the repository owner's request. The calculation and the accompanying Lean lemmas provide checks on the argument. The full proof and its relationship to prior results still need independent review.
+**Disclosure.** OpenAI ChatGPT (Codex) developed this draft, proof and code in response to the repository owner's request. Lean checks the stated range and count. The exposition and the relationship to prior results still need independent review.
