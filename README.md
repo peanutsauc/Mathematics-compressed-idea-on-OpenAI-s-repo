@@ -16,6 +16,12 @@ theorem triangleCost (ab bc ca n : Nat)
 
 [From this example to arithmetic tensor geometry](preprints/geometry.md#382-how-far-does-one-bit-travel)
 
+## [Seven below the maximum](preprints/seven/README.md)
+
+**Research note.** For a set of four integers, how many distinct sums of exactly $`h`$ elements can occur? We give a proof that for $`h\ge 6`$ the top twenty candidate sizes have exactly one gap, $`\binom{h+3}{3}-7`$. The exclusion holds already for $`h\ge4`$. The argument uses overlaps of lattice directions in a projected simplex.
+
+[Proof](preprints/seven/README.md) · [Constructions](preprints/seven/Witnesses.md) · [Lean lemmas](lean/SevenGap.lean) · [Finite certificates](preprints/seven/small.csv)
+
 ## The strong BSD coefficient · Exploration 10
 
 **[Chapters 8–12](preprints/curve/README.md#the-leading-coefficient)** follow Paper XV's citation into the number-field proof. Start with [how the Euler product fixes the sign](preprints/curve/Ray.md), or work backward from [the regulator inside a period matrix](preprints/curve/Marked.md). The two proofs of the regular value share a subtle requirement. [Why do the local Lie coordinates need an arithmetic inverse?](preprints/curve/Descent.md)

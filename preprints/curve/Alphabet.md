@@ -109,6 +109,8 @@ Count length-$`j`$ moves, including their starting point, by requiring both endp
 
 **A pitfall.** Replacing $`v=(1,1)`$ by $`2v`$ preserves the rational line but breaks the proof of integral parameters. The box of width two has three fibers modulo that line. The doubled step would incorrectly predict four.
 
+**Research application.** Replace the box by a simplex and retain two independent relation directions. [Seven below the maximum](../seven/README.md) uses the overlap of their starting sets to prove a gap for four-element sumsets.
+
 ## 11.6 Two coefficients and the holes they leave
 
 Project by $`(x,y)\mapsto ax+by`$ with coprime positive integers $`a,b`$. The kernel step is $`(b,-a)`$. For the square $`0\le x,y\le n`$ one gets
